@@ -4,13 +4,17 @@ import { MINIMUM_QUALITY, clickbaitScore, finalScore, popularityScore, qualitySc
 /**
  * @typedef {import('./score.js').Video} Video
  * @typedef {import('./score.js').Channel} Channel
- * @typedef {'trusted' | 'liked-similar' | 'outside-interests' | 'cites-sources' | 'channel-standout'} Reason
+ * @typedef {'trusted' | 'listed' | 'small-creator' | 'liked-similar' | 'outside-interests' | 'cites-sources' | 'channel-standout'} Reason
  * @typedef {{ video: Video, channelId: string, topic: string, isWildcard: boolean, reasons: Reason[] }} Pick
  * @typedef {{ video: Video, channel: Channel, topic: string, isWildcard: boolean, score: number, feedback: number, popularity: number }} Scored
  */
 
 const WILDCARD_MINIMUM_QUALITY = 0.55
+const SMALL_CREATOR_SUBSCRIBERS = 100_000
+/** Stands in for the subscriber count until that is known. */
 const LESSER_KNOWN_VIEWS = 50_000
+const SMALL_CREATOR_SHARE = 1 / 3
+const SMALL_CREATOR_MINIMUM_PICKS = 3
 const LONG_VIDEO_SECONDS = 40 * 60
 const SHORT_SECONDS = 60
 const MAXIMUM_CLICKBAIT = 0.5
@@ -20,8 +24,18 @@ const LIKED = 0.65
 const STANDOUT = 0.75
 
 const isLong = ({ video }) => video.lengthSeconds > LONG_VIDEO_SECONDS
-const isLesserKnown = ({ channel }) => channel.medianViews != null && channel.medianViews < LESSER_KNOWN_VIEWS
-const isEstablished = ({ channel }) => channel.medianViews != null && channel.medianViews >= LESSER_KNOWN_VIEWS
+
+/**
+ * @param {Channel} channel
+ * @returns {boolean | null} null when nothing is known about its size
+ */
+function isSmall({ subscribers, medianViews }) {
+  if (subscribers != null) { return subscribers < SMALL_CREATOR_SUBSCRIBERS }
+  return medianViews == null ? null : medianViews < LESSER_KNOWN_VIEWS
+}
+
+const isSmallCreator = ({ channel }) => isSmall(channel) === true
+const isEstablished = ({ channel }) => isSmall(channel) === false
 
 /**
  * Turns candidates into a day's picks. The same input always gives the same result.
@@ -94,15 +108,19 @@ export function choosePicks(options) {
     return false
   }
 
-  if (chosen.length >= MIXED_DAY_SIZE) {
-    if (!chosen.some(isLesserKnown)) { swap(() => true, isLesserKnown) }
-    if (!chosen.some(isEstablished)) { swap(() => true, isEstablished, picks => picks.some(isLesserKnown)) }
+  const wantedSmall = chosen.length >= SMALL_CREATOR_MINIMUM_PICKS ? Math.ceil(chosen.length * SMALL_CREATOR_SHARE) : 0
+  while (chosen.filter(isSmallCreator).length < wantedSmall) {
+    if (!swap(scored => !isSmallCreator(scored), isSmallCreator)) { break }
   }
 
-  const hadLesserKnown = chosen.some(isLesserKnown)
+  if (chosen.length >= MIXED_DAY_SIZE && !chosen.some(isEstablished)) {
+    swap(() => true, isEstablished, picks => picks.filter(isSmallCreator).length >= wantedSmall)
+  }
+
+  const smallCount = Math.min(wantedSmall, chosen.filter(isSmallCreator).length)
   const hadEstablished = chosen.some(isEstablished)
   const keepsMix = (picks) => {
-    return (!hadLesserKnown || picks.some(isLesserKnown)) && (!hadEstablished || picks.some(isEstablished))
+    return picks.filter(isSmallCreator).length >= smallCount && (!hadEstablished || picks.some(isEstablished))
   }
   while (chosen.filter(isLong).length > chosen.length / 2) {
     if (!swap(isLong, scored => !isLong(scored), keepsMix)) { break }
@@ -149,7 +167,7 @@ function isEligible({ video, channel }, { blocked, excludedVideoIds, subscribedI
  */
 function rankForTopic(eligible, topic, isWildcard, { dayKey, now, feedbackFor, popularityWeight, recentChannelIds }) {
   return eligible
-    .filter(({ channel }) => channel.topics.includes(topic))
+    .filter(({ channel }) => channel.topics.includes(topic) && !(isWildcard && channel.tier === 'listed'))
     .map(({ video, channel }) => {
       const feedback = feedbackFor(channel.id, topic)
       const quality = qualityScore({ video, channel, topic: isWildcard ? null : topic, feedback })
@@ -195,7 +213,8 @@ function toPick({ video, channel, topic, isWildcard, feedback, popularity }) {
   /** @type {Reason[]} */
   const reasons = []
   if (isWildcard) { reasons.push('outside-interests') }
-  if (channel.trusted !== false) { reasons.push('trusted') }
+  if (channel.trusted !== false) { reasons.push(channel.tier === 'listed' ? 'listed' : 'trusted') }
+  if (isSmall(channel)) { reasons.push('small-creator') }
   if (feedback >= LIKED) { reasons.push('liked-similar') }
   if (video.hasSources) { reasons.push('cites-sources') }
   if (popularity >= STANDOUT) { reasons.push('channel-standout') }

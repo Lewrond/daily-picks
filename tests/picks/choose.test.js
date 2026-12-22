@@ -88,13 +88,33 @@ test('a blocked topic never appears, even as a wildcard or a channel\'s second t
   assert.deepEqual(result.picks, [])
 })
 
-test('four or more picks include a lesser-known and an established channel', () => {
+test('at least a third of the picks come from creators with under 100,000 subscribers', () => {
+  const large = many(12, 'history', { hasSources: true }, { subscribers: 2e6 })
+  const small = many(4, 'history', { hasSources: false }, { subscribers: 99999 })
+  const smallCount = (count) => choose([...large, ...small], { topicSlots: Array(count).fill('history') }).picks
+    .filter(({ channelId }) => small.some(({ channel }) => channel.id === channelId)).length
+  assert.deepEqual([2, 3, 5, 6, 10].map(smallCount), [0, 1, 2, 2, 4])
+})
+
+test('small creators still have to be good enough', () => {
+  const poor = many(5, 'history', { hasSources: false }, { subscribers: 500, trusted: false })
+  const result = choose([...many(6, 'history', {}, { subscribers: 2e6 }), ...poor], { topicSlots: Array(5).fill('history') })
+  assert.equal(result.picks.length, 5)
+  assert.ok(result.picks.every(({ channelId }) => !poor.some(({ channel }) => channel.id === channelId)))
+})
+
+test('views stand in for subscribers until those are known, and an established channel is included too', () => {
   const small = candidate('history', { hasSources: false }, { medianViews: 2000 })
   const result = choose([...many(8, 'history', { hasSources: true }), small], { topicSlots: Array(4).fill('history') })
   assert.ok(ids(result).includes(small.video.videoId))
   const large = candidate('history', { hasSources: false }, { medianViews: 9e5 })
   const other = choose([...many(8, 'history', { hasSources: true }, { medianViews: 2000 }), large], { topicSlots: Array(4).fill('history') })
   assert.ok(ids(other).includes(large.video.videoId))
+})
+
+test('a small creator is said to be one', () => {
+  assert.ok(choose([candidate('history', {}, { subscribers: 4000 })]).picks[0].reasons.includes('small-creator'))
+  assert.ok(!choose([candidate('history', {}, { subscribers: 4e6 })]).picks[0].reasons.includes('small-creator'))
 })
 
 test('no more than half the picks run over 40 minutes when shorter ones are good enough', () => {
@@ -163,4 +183,10 @@ test('channels offered lately wait behind others, but are used when nothing else
   const recentChannelIds = new Set(['recent'])
   assert.deepEqual(ids(choose([recent, other], { recentChannelIds })), [other.video.videoId])
   assert.deepEqual(ids(choose([recent], { recentChannelIds })), [recent.video.videoId])
+})
+
+test('listed channels can be picks but never wildcards, and are not called trusted', () => {
+  const listed = (topic) => candidate(topic, { hasSources: true }, { tier: 'listed' })
+  assert.deepEqual(choose([listed('puppetry')], { topicSlots: [], wildcardTopics: ['puppetry'] }).picks, [])
+  assert.deepEqual(choose([listed('history')]).picks[0].reasons, ['listed', 'cites-sources'])
 })

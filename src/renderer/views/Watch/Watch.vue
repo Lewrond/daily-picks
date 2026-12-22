@@ -49,7 +49,7 @@
           class="videoPlayer"
           @error="handlePlayerError"
           @loaded="handleVideoLoaded"
-          @timeupdate="updateCurrentChapter"
+          @timeupdate="handleTimeUpdate"
           @ended="handleVideoEnded"
           @toggle-theatre-mode="useTheatreMode = !useTheatreMode"
           @toggle-autoplay="toggleAutoplay"
@@ -131,6 +131,13 @@
       v-if="!thumbnailOnly && (isFamilyFriendly || !showFamilyFriendlyOnly)"
       class="infoArea"
     >
+      <PickWorthPrompt
+        v-if="!isLoading && videoLengthSeconds > 0"
+        :video-id="videoId"
+        :progress="playbackProgress"
+        class="watchVideo"
+        :class="{ theatreWatchVideo: useTheatreMode }"
+      />
       <watch-video-info
         v-if="!isLoading"
         :id="videoId"

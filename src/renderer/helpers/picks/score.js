@@ -24,14 +24,17 @@ import { getTopic } from './topics.js'
  * @property {string[]} topics
  * @property {string} reason
  * @property {boolean} beginnerFriendly
+ * @property {'trusted' | 'listed'} [tier] listed channels were recommended by others but not reviewed one by one
  * @property {boolean} [trusted] false only for channels the app found by itself
  * @property {number | null} medianViews
+ * @property {number | null} [subscribers]
  */
 
 export const MINIMUM_QUALITY = 0.45
 export const MAXIMUM_POPULARITY_WEIGHT = 0.4
 
 const WEIGHTS = { vouching: 0.4, match: 0.25, feedback: 0.2, care: 0.15 }
+const LISTED_VOUCHING = 0.6
 const CLICKBAIT_PENALTY = 0.3
 const NEW_VIDEO_DAYS = 7
 const GOOD_LIKE_RATE = 0.05
@@ -103,6 +106,15 @@ function care(video) {
 }
 
 /**
+ * @param {Channel} channel
+ * @returns {number} how strongly people have vouched for a channel, from 0 to 1
+ */
+function vouching(channel) {
+  if (channel.trusted === false) { return 0 }
+  return channel.tier === 'listed' ? LISTED_VOUCHING : 1
+}
+
+/**
  * How good a video is likely to be. Popularity plays no part.
  * @param {object} options
  * @param {Video} options.video
@@ -111,7 +123,7 @@ function care(video) {
  * @param {number} options.feedback 0 to 1, where 0.5 is neutral
  */
 export function qualityScore({ video, channel, topic, feedback }) {
-  let score = WEIGHTS.vouching * (channel.trusted === false ? 0 : 1) +
+  let score = WEIGHTS.vouching * vouching(channel) +
     WEIGHTS.feedback * feedback +
     WEIGHTS.care * care(video)
 

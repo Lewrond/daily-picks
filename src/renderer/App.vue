@@ -650,4 +650,5 @@ async function getClip(clipId) {
 </script>
 
 <style src="./themes.css" />
+<style src="./picks-theme.css" />
 <style scoped src="./App.css" />

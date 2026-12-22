@@ -7,6 +7,10 @@ import { showExternalPlayerUnsupportedActionToast, showToast } from './helpers/u
 import { library } from './fontawesome-minimal'
 // import the styles
 import '@fortawesome/fontawesome-svg-core/styles.css'
+import '@fontsource/libron/400.css'
+import '@fontsource/libron/400-italic.css'
+import '@fontsource/libron/700.css'
+import '@fontsource/libron/700-italic.css'
 
 import { register as registerSwiper } from 'swiper/element'
 
@@ -27,6 +31,7 @@ import {
   faBarsProgress,
   faBorderAll,
   faBookmark,
+  faBookOpen,
   faCheck,
   faChevronRight,
   faCircleExclamation,
@@ -105,6 +110,7 @@ import {
   faSortDown,
   faStepBackward,
   faStepForward,
+  faSun,
   faSync,
   faThumbsDown,
   faThumbsUp,
@@ -156,6 +162,7 @@ library.add(
   faBarsProgress,
   faBorderAll,
   faBookmark,
+  faBookOpen,
   faCheck,
   faChevronRight,
   faCircleExclamation,
@@ -234,6 +241,7 @@ library.add(
   faSortDown,
   faStepBackward,
   faStepForward,
+  faSun,
   faSync,
   faThumbsDown,
   faThumbsUp,

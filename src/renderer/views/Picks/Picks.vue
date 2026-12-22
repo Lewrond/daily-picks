@@ -1,0 +1,161 @@
+<template>
+  <main class="page">
+    <header>
+      <h1 class="title">
+        {{ t('Picks.Title', { day: dayName }) }}
+      </h1>
+      <p
+        v-if="picks.length > 0"
+        class="intro"
+      >
+        {{ summary }}
+      </p>
+    </header>
+
+    <p
+      v-if="status === 'stale'"
+      class="notice"
+      role="status"
+    >
+      {{ t('Picks.Refresh failed') }}
+      <button
+        type="button"
+        class="textButton"
+        @click="load"
+      >
+        {{ t('Picks.Retry') }}
+      </button>
+    </p>
+
+    <div
+      v-if="status === 'loading'"
+      class="message"
+      role="status"
+    >
+      <FtLoader />
+      <p>{{ t('Picks.Choosing') }}</p>
+      <p class="hint">
+        {{ t('Picks.Choosing hint') }}
+      </p>
+    </div>
+
+    <div
+      v-else-if="status === 'error'"
+      class="message"
+      role="alert"
+    >
+      <h2>{{ t('Picks.YouTube unreachable') }}</h2>
+      <p>{{ t('Picks.Check your connection') }}</p>
+      <button
+        type="button"
+        class="mainButton"
+        @click="load"
+      >
+        {{ t('Picks.Retry') }}
+      </button>
+    </div>
+
+    <template v-else>
+      <PickCard
+        v-for="(pick, index) in picks"
+        :key="pick.video.videoId"
+        :pick="pick"
+        :is-lead="index === 0"
+      />
+
+      <footer class="ending">
+        <p class="endingTitle">
+          {{ endingTitle }}
+        </p>
+        <p
+          v-if="isUnlimited && status !== 'short'"
+          class="hint"
+        >
+          <button
+            type="button"
+            class="mainButton"
+            :disabled="isLoadingMore"
+            @click="loadMore"
+          >
+            {{ isLoadingMore ? t('Picks.Choosing') : t('Picks.Load more') }}
+          </button>
+        </p>
+        <p
+          v-else
+          class="hint"
+        >
+          {{ t('Picks.More at 4 am') }}
+        </p>
+      </footer>
+    </template>
+  </main>
+</template>
+
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+
+import FtLoader from '../../components/FtLoader/FtLoader.vue'
+import PickCard from '../../components/PickCard/PickCard.vue'
+
+import store from '../../store/index'
+
+import { dayKey } from '../../helpers/picks/day'
+
+const { t, locale } = useI18n()
+const router = useRouter()
+
+/** @type {import('vue').ComputedRef<import('../../helpers/picks/engine').Pick[]>} */
+const picks = computed(() => store.getters.getTodaysPicks)
+
+/** @type {import('vue').ComputedRef<string>} */
+const status = computed(() => store.getters.getPicksStatus)
+
+const isUnlimited = computed(() => store.getters.getPicksDailyLimit === 0)
+
+const dayName = computed(() => {
+  // Noon avoids the date slipping to a neighbouring day
+  const date = new Date(`${store.getters.getPicksDay ?? dayKey(new Date())}T12:00:00`)
+  return new Intl.DateTimeFormat(locale.value, { weekday: 'long' }).format(date)
+})
+
+const summary = computed(() => {
+  const minutes = Math.round(picks.value.reduce((total, { video }) => total + video.lengthSeconds, 0) / 60)
+  return t('Picks.Summary', { count: picks.value.length, minutes }, picks.value.length)
+})
+
+const endingTitle = computed(() => {
+  if (status.value !== 'short') { return t('Picks.End of picks') }
+  return picks.value.length === 0
+    ? t('Picks.Nothing good enough')
+    : t('Picks.Only so many were good enough', { count: picks.value.length }, picks.value.length)
+})
+
+function load() {
+  return store.dispatch('loadTodaysPicks')
+}
+
+const isLoadingMore = ref(false)
+
+async function loadMore() {
+  isLoadingMore.value = true
+  try {
+    await store.dispatch('loadMorePicks')
+  } finally {
+    isLoadingMore.value = false
+  }
+}
+
+onMounted(async () => {
+  if (!store.getters.getPicksSetupDone) {
+    router.replace('/setup')
+    return
+  }
+
+  await load()
+  if (status.value === 'setup') { router.replace('/setup') }
+})
+</script>
+
+<style scoped src="./Picks.css" />

@@ -165,6 +165,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTem
 import { useI18n } from 'vue-i18n'
 
 import GeneralSettings from '../../components/GeneralSettings/GeneralSettings.vue'
+import PicksSettings from '../../components/PicksSettings/PicksSettings.vue'
 import ThemeSettings from '../../components/ThemeSettings.vue'
 import PlayerSettings from '../../components/PlayerSettings/PlayerSettings.vue'
 import ExternalPlayerSettings from '../../components/ExternalPlayerSettings.vue'
@@ -218,6 +219,12 @@ const settingsSectionSortEnabled = computed(() => store.getters.getSettingsSecti
 
 const settingsComponentsData = computed(() => {
   return [
+    {
+      type: 'picks',
+      title: t('Picks.Daily picks'),
+      icon: ['fas', 'circle-play'],
+      component: PicksSettings
+    },
     {
       type: 'theme',
       title: t('Settings.Theme Settings.Theme Settings'),

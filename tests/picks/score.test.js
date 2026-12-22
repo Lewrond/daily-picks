@@ -71,3 +71,9 @@ test('missing numbers, zero views and new videos are neutral', () => {
   assert.equal(popularityScore(video({ viewCount: 0, likeCount: 0 }), channel({ medianViews: 0 }), NOW), 0.5)
   assert.equal(popularityScore(video({ viewCount: 9e6, published: NOW - 2 * 864e5 }), channel({ medianViews: 100 }), NOW), 0.5)
 })
+
+test('a listed channel counts for less than a trusted one, but more than an unknown one', () => {
+  const [trusted, listed, unknown] = [{}, { tier: 'listed' }, { trusted: false }].map(extra => quality({}, extra))
+  assert.ok(trusted > listed && listed > unknown)
+  assert.ok(listed >= 0.45)
+})

@@ -53,8 +53,15 @@ function setup(options = {}) {
     },
     fetchChannel: id => request(id, world.channelCalls, () => ({
       videos: Array.from({ length: world.videosPerChannel }, (_, n) => ({
-        videoId: `${id}-${n}`, title: `A quiet look at part ${n}`, authorId: id, author: id, lengthSeconds: 600,
-        viewCount: 1000 * (n + 1), published: world.now - 400 * DAY, liveNow: false, isUpcoming: false
+        videoId: `${id}-${n}`,
+        title: `A quiet look at part ${n}`,
+        authorId: id,
+        author: id,
+        lengthSeconds: 600,
+        viewCount: 1000 * (n + 1),
+        published: world.now - 400 * DAY,
+        liveNow: false,
+        isUpcoming: false
       }))
     })),
     fetchDetails: id => request(id, world.detailCalls, () => world.unavailable.has(id) ? null : { hasSources: true, likeCount: 50 }),

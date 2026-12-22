@@ -279,36 +279,22 @@ function updateBackendPreference(value) {
 /** @type {import('vue').ComputedRef<boolean>} */
 const hidePlaylists = computed(() => store.getters.getHidePlaylists)
 
-/** @type {import('vue').ComputedRef<boolean>} */
-const hidePopularVideos = computed(() => store.getters.getHidePopularVideos)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideTrendingVideos = computed(() => store.getters.getHideTrendingVideos)
-
 const INCLUDED_DEFAULT_PAGE_NAMES = [
+  'today',
   'subscriptions',
   'subscribedChannels',
-  'popular',
+  'library',
   'userPlaylists',
   'history',
   'settings',
-  'about',
-  ...(process.env.SUPPORTS_LOCAL_API ? ['trending'] : [])
+  'about'
 ]
 
 const defaultPages = computed(() => {
   let includedPageNames = INCLUDED_DEFAULT_PAGE_NAMES
 
-  if (hideTrendingVideos.value || !backendFallback.value || backendPreference.value !== 'local') {
-    includedPageNames = includedPageNames.filter((pageName) => pageName !== 'trending')
-  }
-
   if (hidePlaylists.value) {
     includedPageNames = includedPageNames.filter((pageName) => pageName !== 'userPlaylists')
-  }
-
-  if (!(!hidePopularVideos.value && (backendFallback.value || backendPreference.value === 'invidious'))) {
-    includedPageNames = includedPageNames.filter((pageName) => pageName !== 'popular')
   }
 
   return router.getRoutes().filter((route) => includedPageNames.includes(route.name))
@@ -321,11 +307,11 @@ const defaultPageValues = computed(() => {
   return defaultPages.value.map((route) => route.path.slice(1))
 })
 
-/** @type {import('vue').ComputedRef<'subscriptions' | 'subscribedChannels' | 'popular' | 'userPlaylists' | 'history' | 'settings' | 'about' | 'trending'>} */
+/** @type {import('vue').ComputedRef<'today' | 'subscriptions' | 'subscribedChannels' | 'library' | 'userPlaylists' | 'history' | 'settings' | 'about'>} */
 const landingPage = computed(() => store.getters.getLandingPage)
 
 /**
- * @param {'subscriptions' | 'subscribedChannels' | 'popular' | 'userPlaylists' | 'history' | 'settings' | 'about' | 'trending'} value
+ * @param {'today' | 'subscriptions' | 'subscribedChannels' | 'library' | 'userPlaylists' | 'history' | 'settings' | 'about'} value
  */
 function updateLandingPage(value) {
   store.dispatch('updateLandingPage', value)

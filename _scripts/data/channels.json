@@ -1,0 +1,8359 @@
+[
+ {
+  "name": "3Blue1Brown",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Explains hard maths through careful animation",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Numberphile",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Mathematicians explain one idea at a time on brown paper",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Mathologer",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Full, patient proofs with clear visuals",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stand-up Maths",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Playful maths problems worked through properly",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ben Sparks",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Clear visual demonstrations by a working maths teacher",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "PBS Space Time",
+  "topics": [
+   "physics",
+   "astronomy"
+  ],
+  "reason": "Goes deeper into physics than most popular channels",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Sixty Symbols",
+  "topics": [
+   "physics",
+   "astronomy"
+  ],
+  "reason": "Physicists at Nottingham answer questions in plain words",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "minutephysics",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Short, precise answers drawn by hand",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Steve Mould",
+  "topics": [
+   "physics",
+   "engineering"
+  ],
+  "reason": "Builds see-through models to show how things work",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Veritasium",
+  "topics": [
+   "physics",
+   "engineering"
+  ],
+  "reason": "Well-researched science stories with expert interviews",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Royal Institution",
+  "topics": [
+   "physics",
+   "biology",
+   "chemistry"
+  ],
+  "reason": "Full public lectures by leading researchers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Periodic Videos",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "University chemists film every element and reaction",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "NileRed",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Long, methodical chemistry projects, failures included",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Explosions&Fire",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "A trained chemist narrates messy real lab work",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Journey to the Microcosmos",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Slow, beautiful microscope footage with calm narration",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Anton Petrov",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Regular plain summaries of new astronomy papers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Dr. Becky",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "An astrophysicist explains new research and how it was done",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Scott Manley",
+  "topics": [
+   "astronomy",
+   "aviation"
+  ],
+  "reason": "Detailed, calm explanations of rockets and spaceflight",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Deep Sky Videos",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Astronomers introduce objects in the night sky",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Institute of Human Anatomy",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Real anatomy explained clearly by educators",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Osmosis from Elsevier",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Structured medical teaching animations",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ninja Nerd",
+  "topics": [
+   "medicine",
+   "neuroscience"
+  ],
+  "reason": "Full whiteboard lectures on how the body works",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Neuroscientifically Challenged",
+  "topics": [
+   "neuroscience"
+  ],
+  "reason": "Two-minute accurate introductions to brain topics",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Artem Kirsanov",
+  "topics": [
+   "neuroscience",
+   "computing"
+  ],
+  "reason": "Computational neuroscience with excellent animation",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Nick Zentner",
+  "topics": [
+   "geology"
+  ],
+  "reason": "A geology lecturer teaches outdoors and in the classroom",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Myron Cook",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Reads real landscapes step by step in the field",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "GeologyHub",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Short daily explanations of volcanoes and earthquakes",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Shawn Willsey",
+  "topics": [
+   "geology"
+  ],
+  "reason": "A geology professor explains rocks and roadside outcrops",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Crime Pays But Botany Doesn't",
+  "topics": [
+   "botany"
+  ],
+  "reason": "Deep field botany with real expertise and rough edges",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "In Defense of Plants",
+  "topics": [
+   "botany"
+  ],
+  "reason": "Plant science told by a botanist who loves it",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Summer Rayne Oakes",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Visits growers and botanists around the world",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Royal Botanic Gardens, Kew",
+  "topics": [
+   "botany",
+   "gardening",
+   "fungi"
+  ],
+  "reason": "Scientists and gardeners at Kew share their work",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Deep Look",
+  "topics": [
+   "insects",
+   "wildlife"
+  ],
+  "reason": "Tiny animals filmed in very high detail by KQED",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "BBC Earth",
+  "topics": [
+   "wildlife",
+   "oceans"
+  ],
+  "reason": "Clips from landmark natural history films",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Animalogic",
+  "topics": [
+   "wildlife"
+  ],
+  "reason": "One animal at a time, well researched",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Robert E Fuller",
+  "topics": [
+   "wildlife",
+   "birds"
+  ],
+  "reason": "Nest cameras and patient wildlife watching in Yorkshire",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Cornell Lab of Ornithology",
+  "topics": [
+   "birds"
+  ],
+  "reason": "Research-led films and live nest cameras",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Lesley the Bird Nerd",
+  "topics": [
+   "birds"
+  ],
+  "reason": "Close, long-term observation of wild birds",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "British Trust for Ornithology (BTO)",
+  "topics": [
+   "birds"
+  ],
+  "reason": "British bird identification from the national bird trust",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "AntsCanada",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Long-running stories from living ant colonies",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Thomas Shahan",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Macro photography of jumping spiders and insects",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "MBARI (Monterey Bay Aquarium Research Institute)",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Deep-sea animals filmed by the scientists who find them",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "EVNautilus",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Live exploration of the sea floor with scientists talking",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Natural World Facts",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Quiet documentaries about life in the deep sea",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Fungi Perfecti",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Mushroom science from growers and mycologists",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Learn Your Land",
+  "topics": [
+   "fungi",
+   "botany"
+  ],
+  "reason": "Careful identification of wild plants and mushrooms",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "FreshCap Mushrooms",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Practical, clear mushroom growing and biology",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Pecos Hank",
+  "topics": [
+   "weather",
+   "wildlife"
+  ],
+  "reason": "Storm science and photography with real care",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Met Office - UK Weather",
+  "topics": [
+   "weather"
+  ],
+  "reason": "Forecasters explain the weather in depth",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "PBS Terra",
+  "topics": [
+   "weather",
+   "geology",
+   "wildlife"
+  ],
+  "reason": "Climate and earth science with expert interviews",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "PBS Eons",
+  "topics": [
+   "dinosaurs",
+   "biology"
+  ],
+  "reason": "The history of life, checked by palaeontologists",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ben G Thomas",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Careful summaries of new palaeontology",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Your Dinosaurs Are Wrong",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Compares toy dinosaurs with the real evidence",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Baumgartner Restoration",
+  "topics": [
+   "restoration",
+   "painting"
+  ],
+  "reason": "Calm, complete paintings conservation from start to finish",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCvZe6ZCbF9xgbbbdkiodPKQ"
+ },
+ {
+  "name": "Draw Mix Paint",
+  "topics": [
+   "painting"
+  ],
+  "reason": "A working painter teaches seeing and mixing colour",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Andrew Tischler",
+  "topics": [
+   "painting"
+  ],
+  "reason": "Full landscape and portrait painting process",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Paul Foxton",
+  "topics": [
+   "painting"
+  ],
+  "reason": "Thoughtful practice of colour and still life",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Virtual Instructor",
+  "topics": [
+   "drawing",
+   "painting"
+  ],
+  "reason": "Structured drawing lessons for all levels",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Proko",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Clear figure drawing and anatomy teaching",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stephen Travers",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Relaxed, honest teaching of pen and pencil drawing",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Alphonso Dunn",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Methodical pen and ink lessons",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stan Winston School of Character Arts",
+  "topics": [
+   "sculpture",
+   "puppetry",
+   "film"
+  ],
+  "reason": "Effects artists show how creatures are made",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Victoria and Albert Museum",
+  "topics": [
+   "sculpture",
+   "textiles",
+   "art-history",
+   "ceramics"
+  ],
+  "reason": "Makers and curators show how objects were made",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Met",
+  "topics": [
+   "sculpture",
+   "art-history"
+  ],
+  "reason": "Curators and artists look closely at single works",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Sean Tucker",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Photography as a thoughtful way of seeing",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Thomas Heaton",
+  "topics": [
+   "photography",
+   "travel"
+  ],
+  "reason": "Landscape photography, including the failures",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Photographic Eye",
+  "topics": [
+   "photography"
+  ],
+  "reason": "What to learn from great photographers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Smarter Every Day",
+  "topics": [
+   "physics",
+   "photography",
+   "engineering"
+  ],
+  "reason": "Curious, honest engineering often shown in slow motion",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Every Frame a Painting",
+  "topics": [
+   "film"
+  ],
+  "reason": "Short essays on how films are put together",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Thomas Flight",
+  "topics": [
+   "film"
+  ],
+  "reason": "Close reading of filmmaking craft",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Lessons from the Screenplay",
+  "topics": [
+   "film",
+   "literature"
+  ],
+  "reason": "How scripts work, taken scene by scene",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "StudioBinder",
+  "topics": [
+   "film"
+  ],
+  "reason": "Detailed explanations of film technique",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "British Film Institute",
+  "topics": [
+   "film",
+   "history"
+  ],
+  "reason": "Archive films and conversations with filmmakers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Aardman Animations",
+  "topics": [
+   "animation"
+  ],
+  "reason": "Clay animation and glimpses of how it is made",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Alan Becker",
+  "topics": [
+   "animation"
+  ],
+  "reason": "Animation and clear lessons on its principles",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "National Film Board of Canada",
+  "topics": [
+   "animation",
+   "film"
+  ],
+  "reason": "Decades of award-winning short animation",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Royal Ballet and Opera",
+  "topics": [
+   "dance",
+   "classical-music",
+   "theatre"
+  ],
+  "reason": "Rehearsals and insights from Covent Garden",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "New York City Ballet",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Dancers explain the works they perform",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Sadler's Wells",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Contemporary dance from many traditions",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jacob's Pillow Dance",
+  "topics": [
+   "dance"
+  ],
+  "reason": "A deep archive of dance performance",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "National Theatre",
+  "topics": [
+   "theatre"
+  ],
+  "reason": "How plays are staged, lit, designed and acted",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Shakespeare's Globe",
+  "topics": [
+   "theatre",
+   "poetry"
+  ],
+  "reason": "Actors and scholars explore the plays",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Royal Shakespeare Company",
+  "topics": [
+   "theatre"
+  ],
+  "reason": "Rehearsal rooms and close work on the text",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Handspring Puppet Company",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "The makers of War Horse on giving objects life",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Barnaby Dixon",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "Inventive hand-made puppets by one maker",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Center for Puppetry Arts",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "Puppet history and building from a dedicated museum",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Overly Sarcastic Productions",
+  "topics": [
+   "mythology",
+   "literature",
+   "history"
+  ],
+  "reason": "Quick, well-read tours of myths and classics",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Climb the Stacks",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Thoughtful talk about books and reading",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Better Than Food",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Serious reviews of demanding fiction",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "CodeX Cantina",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Two readers work through short stories and novels",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Poetry Foundation",
+  "topics": [
+   "poetry"
+  ],
+  "reason": "Animated and read poems from a poetry archive",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Button Poetry",
+  "topics": [
+   "poetry"
+  ],
+  "reason": "Spoken word performances by living poets",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ours Poetica",
+  "topics": [
+   "poetry"
+  ],
+  "reason": "Poems read aloud by people who love them",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "DW Classical Music",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Full concerts and documentaries, free to watch",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Inside the Score",
+  "topics": [
+   "classical-music",
+   "music-theory"
+  ],
+  "reason": "What to listen for in famous works",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Netherlands Bach Society",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Every Bach work, superbly filmed",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Wigmore Hall",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Chamber music from one of the best small halls",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jazz at Lincoln Center",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Performances and lessons from working jazz players",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jazz Night in America",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Concerts with the stories behind them",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Aimee Nolte Music",
+  "topics": [
+   "jazz",
+   "music-theory"
+  ],
+  "reason": "Warm, practical jazz piano teaching",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Adam Neely",
+  "topics": [
+   "music-theory",
+   "jazz"
+  ],
+  "reason": "Honest questions about how music works",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "12tone",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Songs analysed in hand-drawn notation",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "David Bennett Piano",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Theory explained through songs you know",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Early Music Sources",
+  "topics": [
+   "music-theory",
+   "classical-music"
+  ],
+  "reason": "Scholarly, funny films on old music",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Driftwood Guitars",
+  "topics": [
+   "instrument-making",
+   "woodworking"
+  ],
+  "reason": "A luthier builds and repairs guitars",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "twoodfrd",
+  "topics": [
+   "instrument-making",
+   "restoration"
+  ],
+  "reason": "Skilled, quiet guitar repair",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Smithsonian Folkways",
+  "topics": [
+   "folk-music",
+   "anthropology"
+  ],
+  "reason": "Field recordings and musicians from many cultures",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Paul Sellers",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Hand-tool woodworking taught over a lifetime",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Rex Krueger",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Woodworking for people with few tools",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ishitani Furniture",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Wordless films of fine Japanese furniture making",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Wood by Wright",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Hand tools tested and explained",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Mr. Chickadee",
+  "topics": [
+   "woodworking",
+   "architecture"
+  ],
+  "reason": "Silent timber framing with traditional tools",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Clickspring",
+  "topics": [
+   "clocks",
+   "metalwork",
+   "ancient-world"
+  ],
+  "reason": "Superb clockmaking and the Antikythera mechanism",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCworsKCR-Sx6R6-BnIjS2MA"
+ },
+ {
+  "name": "This Old Tony",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Machine shop skills with dry humour",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UC5NO8MgTQKHAWXp6z8Xl7yQ"
+ },
+ {
+  "name": "Black Bear Forge",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Patient blacksmithing lessons",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Alec Steele",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Ambitious forging projects",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCWizIdwZdmr43zfxlCktmNw"
+ },
+ {
+  "name": "Torbjörn Åhman",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Quiet, skilled blacksmithing",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Florian Gadsby",
+  "topics": [
+   "ceramics"
+  ],
+  "reason": "A potter narrates every step of his work",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Hsinchuen Lin",
+  "topics": [
+   "ceramics"
+  ],
+  "reason": "A generous library of pottery lessons",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Goldmark Gallery",
+  "topics": [
+   "ceramics",
+   "painting"
+  ],
+  "reason": "Documentary portraits of potters and printmakers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Bernadette Banner",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Historical dress made by hand with real sources",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Morgan Donner",
+  "topics": [
+   "textiles",
+   "medieval-world"
+  ],
+  "reason": "Medieval clothing recreated and tested",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Nicole Rudolph",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Dress history by a trained historical shoemaker",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Engineering with Rosie",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Clean energy explained by an engineer",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Corning Museum of Glass",
+  "topics": [
+   "glass",
+   "art-history"
+  ],
+  "reason": "Live glassmaking with expert commentary",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Museum of Glass",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Visiting artists at work in the hot shop",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Hand Tool Rescue",
+  "topics": [
+   "restoration",
+   "metalwork"
+  ],
+  "reason": "Old tools brought back with humour and skill",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "my mechanics",
+  "topics": [
+   "restoration",
+   "metalwork"
+  ],
+  "reason": "Wordless, exact restoration of old machines",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Wristwatch Revival",
+  "topics": [
+   "clocks",
+   "restoration"
+  ],
+  "reason": "Watch repair explained for beginners",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Nekkid Watchmaker",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Honest watch servicing at the bench",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Tasting History with Max Miller",
+  "topics": [
+   "cooking",
+   "history"
+  ],
+  "reason": "Old recipes cooked alongside their history",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Townsends",
+  "topics": [
+   "cooking",
+   "history"
+  ],
+  "reason": "Eighteenth-century food and daily life",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Chinese Cooking Demystified",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Regional Chinese cooking with proper context",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Adam Ragusea",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "The reasons behind recipes, clearly told",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Charles Dowding",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "No-dig gardening shown over many seasons",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Huw Richards",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Growing food in small spaces",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "RHS - Royal Horticultural Society",
+  "topics": [
+   "gardening",
+   "botany"
+  ],
+  "reason": "Reliable seasonal advice from RHS gardeners",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "GrowVeg",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Clear, practical vegetable growing",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Fall of Civilizations",
+  "topics": [
+   "history",
+   "ancient-world"
+  ],
+  "reason": "Long, atmospheric documentaries on lost societies",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Historia Civilis",
+  "topics": [
+   "ancient-world",
+   "history"
+  ],
+  "reason": "Roman politics told with simple shapes and care",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Histocrat",
+  "topics": [
+   "archaeology",
+   "ancient-world"
+  ],
+  "reason": "Prehistory explained from academic sources",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stefan Milo",
+  "topics": [
+   "archaeology",
+   "anthropology"
+  ],
+  "reason": "Human origins, with interviews with researchers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Time Team Official",
+  "topics": [
+   "archaeology"
+  ],
+  "reason": "Real digs, past and present",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "World of Antiquity",
+  "topics": [
+   "ancient-world",
+   "archaeology"
+  ],
+  "reason": "A historian tests popular claims about the past",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The British Museum",
+  "topics": [
+   "ancient-world",
+   "art-history",
+   "archaeology"
+  ],
+  "reason": "Curators handle and explain real objects",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "toldinstone",
+  "topics": [
+   "ancient-world"
+  ],
+  "reason": "Small, good questions about Greece and Rome",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Modern History TV",
+  "topics": [
+   "medieval-world"
+  ],
+  "reason": "Medieval life tested in practice",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Lindybeige",
+  "topics": [
+   "history",
+   "medieval-world"
+  ],
+  "reason": "Rambling, thoughtful talks on the past",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Tod's Workshop",
+  "topics": [
+   "medieval-world",
+   "metalwork"
+  ],
+  "reason": "Medieval weapons built and measured properly",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "English Heritage",
+  "topics": [
+   "history",
+   "medieval-world",
+   "cooking"
+  ],
+  "reason": "Castles, kitchens and daily life in old England",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Great Art Explained",
+  "topics": [
+   "art-history",
+   "painting"
+  ],
+  "reason": "One great work explained in fifteen minutes",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The National Gallery",
+  "topics": [
+   "art-history",
+   "painting"
+  ],
+  "reason": "Curators talk through paintings in the room",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Smarthistory",
+  "topics": [
+   "art-history",
+   "sculpture"
+  ],
+  "reason": "Two art historians look and talk together",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Nerdwriter1",
+  "topics": [
+   "art-history",
+   "film"
+  ],
+  "reason": "Tight visual essays on art and culture",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Perspective",
+  "topics": [
+   "art-history"
+  ],
+  "reason": "Full-length art documentaries",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Drachinifel",
+  "topics": [
+   "maritime",
+   "history"
+  ],
+  "reason": "Naval history in unusual depth",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Oceanliner Designs",
+  "topics": [
+   "maritime"
+  ],
+  "reason": "Careful stories of ships and shipwrecks",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Casual Navigation",
+  "topics": [
+   "maritime"
+  ],
+  "reason": "A ship's officer explains how the sea works",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Tally Ho (Sampson Boat Co)",
+  "topics": [
+   "maritime",
+   "woodworking"
+  ],
+  "reason": "A 1910 yacht rebuilt by hand over years",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Philosophy Tube",
+  "topics": [
+   "philosophy",
+   "theatre"
+  ],
+  "reason": "Philosophy staged as theatre",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Michael Sugrue",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Classic lectures on great thinkers",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Closer To Truth",
+  "topics": [
+   "philosophy",
+   "physics"
+  ],
+  "reason": "Long interviews on the biggest questions",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Carneades.org",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Short, exact definitions of philosophical ideas",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The School of Life",
+  "topics": [
+   "psychology",
+   "philosophy"
+  ],
+  "reason": "Short films on emotions and relationships",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "SciShow Psych",
+  "topics": [
+   "psychology",
+   "neuroscience"
+  ],
+  "reason": "Short, sourced answers about the mind",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "NativLang",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "How languages work, warmly animated",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Tom Scott",
+  "topics": [
+   "linguistics",
+   "engineering",
+   "geography"
+  ],
+  "reason": "Clear, checked explanations from real places",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Langfocus",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "One language at a time, fairly described",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "RobWords",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "Where English words come from",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Dr Geoff Lindsey",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "A phonetics expert on how people really speak",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Economics Explained",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Introductions to how national economies work",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Marginal Revolution University",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Proper economics teaching in short lessons",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Unlearning Economics",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Long critical essays that cite their sources",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Crecganford",
+  "topics": [
+   "mythology",
+   "anthropology"
+  ],
+  "reason": "Myths traced back through scholarship",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jackson Crawford",
+  "topics": [
+   "mythology",
+   "linguistics"
+  ],
+  "reason": "A Norse specialist translates and explains",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Religion for Breakfast",
+  "topics": [
+   "anthropology",
+   "history"
+  ],
+  "reason": "Religious studies by a scholar, without preaching",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Let's Talk Religion",
+  "topics": [
+   "anthropology",
+   "history",
+   "philosophy"
+  ],
+  "reason": "Careful introductions to religious traditions",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Primitive Technology",
+  "topics": [
+   "anthropology",
+   "ceramics"
+  ],
+  "reason": "Silent, skilled making from raw materials",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCAL3JXZSzSm8AlZyD3nQdBA"
+ },
+ {
+  "name": "Practical Engineering",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Civil engineering shown with garage models",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The Engineering Mindset",
+  "topics": [
+   "engineering",
+   "electronics"
+  ],
+  "reason": "How everyday machines work, step by step",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Real Engineering",
+  "topics": [
+   "engineering",
+   "aviation"
+  ],
+  "reason": "Engineering decisions behind famous machines",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Technology Connections",
+  "topics": [
+   "electronics",
+   "engineering"
+  ],
+  "reason": "Deep, dry-witted looks at ordinary appliances",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCy0tKL1T7wFoYcxCe0xjN6Q"
+ },
+ {
+  "name": "bigclivedotcom",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Takes cheap electronics apart and explains them",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "EEVblog",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Electronics engineering without polish or fuss",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Ben Eater",
+  "topics": [
+   "electronics",
+   "computing"
+  ],
+  "reason": "Builds a computer from logic chips, wire by wire",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Computerphile",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Computer scientists explain ideas on paper",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Sebastian Lague",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Coding experiments, beautifully narrated",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCmtyQOKKmrMVaKuRXz02jbQ"
+ },
+ {
+  "name": "Reducible",
+  "topics": [
+   "computing",
+   "maths"
+  ],
+  "reason": "Algorithms explained with careful animation",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The 8-Bit Guy",
+  "topics": [
+   "computing",
+   "restoration"
+  ],
+  "reason": "Old computers repaired and explained",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "James Bruton",
+  "topics": [
+   "robotics",
+   "engineering"
+  ],
+  "reason": "Unusual robots built in the open",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stuff Made Here",
+  "topics": [
+   "robotics",
+   "engineering"
+  ],
+  "reason": "Difficult inventions, with the failures left in",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Boston Dynamics",
+  "topics": [
+   "robotics"
+  ],
+  "reason": "Robots at the edge of what is possible",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Mentour Pilot",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "An airline captain explains accidents calmly",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Mustard",
+  "topics": [
+   "aviation",
+   "trains",
+   "maritime"
+  ],
+  "reason": "Forgotten vehicles, beautifully modelled",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UC1ZBQ-F-yktYD4m5AzM6pww"
+ },
+ {
+  "name": "Paper Skies",
+  "topics": [
+   "aviation",
+   "history"
+  ],
+  "reason": "Untold aviation stories from the archives",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jago Hazzard",
+  "topics": [
+   "trains",
+   "urban-design"
+  ],
+  "reason": "Dry, well-read London railway history",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Geoff Marshall",
+  "topics": [
+   "trains",
+   "travel"
+  ],
+  "reason": "Cheerful railway journeys and details",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Hyce",
+  "topics": [
+   "trains",
+   "restoration"
+  ],
+  "reason": "A museum railwayman explains steam engines",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Train of Thought",
+  "topics": [
+   "trains"
+  ],
+  "reason": "Railway disasters and history, well researched",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Stewart Hicks",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "An architecture professor on why buildings look as they do",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Never Too Small",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Small homes with clever design",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "DamiLee",
+  "topics": [
+   "architecture",
+   "urban-design"
+  ],
+  "reason": "An architect on buildings, cities and stories",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "The B1M",
+  "topics": [
+   "architecture",
+   "engineering"
+  ],
+  "reason": "Major construction projects explained",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Not Just Bikes",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "How street design shapes daily life",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "City Beautiful",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "A city planner explains planning",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "About Here",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "Clear stories about housing and cities",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Jay Foreman",
+  "topics": [
+   "geography",
+   "trains"
+  ],
+  "reason": "Funny, researched films on maps and London",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Atlas Pro",
+  "topics": [
+   "geography",
+   "wildlife"
+  ],
+  "reason": "How geography shapes life on Earth",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Geography Now",
+  "topics": [
+   "geography"
+  ],
+  "reason": "A long-running tour of every country",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Rare Earth",
+  "topics": [
+   "travel",
+   "history"
+  ],
+  "reason": "Quiet, uncomfortable stories from many places",
+  "tier": "trusted",
+  "url": "https://www.youtube.com/channel/UCtGG8ucQgEJPeUPhJZ4M4jA"
+ },
+ {
+  "name": "Beau Miles",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Odd, thoughtful adventures close to home",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Kraig Adams",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Long walks filmed with almost no talking",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Alan Lomax Archive",
+  "topics": [
+   "folk-music",
+   "anthropology"
+  ],
+  "reason": "Historic field recordings of traditional musicians",
+  "tier": "trusted",
+  "url": null
+ },
+ {
+  "name": "Lemmino",
+  "topics": [
+   "physics",
+   "philosophy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Top10Memes"
+ },
+ {
+  "name": "melodysheep",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/melodysheep"
+ },
+ {
+  "name": "Ze Frank",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/zefrank"
+ },
+ {
+  "name": "Applied Science",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/bkraz333"
+ },
+ {
+  "name": "Vagrant Holiday",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/VagrantHoliday"
+ },
+ {
+  "name": "Exurb1a",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/willunicycleforfood"
+ },
+ {
+  "name": "styropyro",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/styropyro"
+ },
+ {
+  "name": "Kurzgesagt - In a Nutshell",
+  "topics": [
+   "physics",
+   "philosophy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/inanutshell"
+ },
+ {
+  "name": "EngineerGuy",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/engineerguyvideo"
+ },
+ {
+  "name": "Dictionary of Obscure Sorrows",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/obscuresorrows"
+ },
+ {
+  "name": "Indigo Traveller",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/IndigoTraveller"
+ },
+ {
+  "name": "Armando Hasudungan",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/armandohasudungan"
+ },
+ {
+  "name": "Wendy Riggs",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/wendogg1"
+ },
+ {
+  "name": "Medicosis Perfectionalis",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MedicosisPerfectionalis"
+ },
+ {
+  "name": "Chubbyemu",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ChubbyemuGames"
+ },
+ {
+  "name": "Alice Roberts",
+  "topics": [
+   "medicine",
+   "anthropology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCjo9QNb33VTPVfHPq5oFVxQ"
+ },
+ {
+  "name": "Sam Webster",
+  "topics": [
+   "medicine"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SamWebster"
+ },
+ {
+  "name": "Fraser Valley Rose Farm",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/FraserValleyRoseFarm"
+ },
+ {
+  "name": "Dr. Plants",
+  "topics": [
+   "botany"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DrPlantsChannel"
+ },
+ {
+  "name": "Basin79",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Basin79"
+ },
+ {
+  "name": "Andrew Millison",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/amillison"
+ },
+ {
+  "name": "Anthill Art",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Anthillart"
+ },
+ {
+  "name": "TierZoo",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TierZoo"
+ },
+ {
+  "name": "Made in the Wild",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MadeintheWild"
+ },
+ {
+  "name": "Stated Clearly",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/StatedClearly"
+ },
+ {
+  "name": "Anthöny Pain",
+  "topics": [
+   "botany"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Anth%C3%B6nyPain"
+ },
+ {
+  "name": "Nature on PBS",
+  "topics": [
+   "wildlife"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/naturepbs"
+ },
+ {
+  "name": "Microbehunter",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Microbehunter"
+ },
+ {
+  "name": "Quaoar Power",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/QuaoarPower"
+ },
+ {
+  "name": "Animal Fact Files",
+  "topics": [
+   "wildlife"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AnimalFactFiles"
+ },
+ {
+  "name": "Planet Fungi",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PlanetFungi"
+ },
+ {
+  "name": "Amoeba Sisters",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AmoebaSisters"
+ },
+ {
+  "name": "InsecthausTV",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/InsecthausTV"
+ },
+ {
+  "name": "Plants Insider",
+  "topics": [
+   "botany"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PlantsInsider"
+ },
+ {
+  "name": "Biologybyme",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Biologybyme"
+ },
+ {
+  "name": "This Glorious Clockwork",
+  "topics": [
+   "insects",
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ThisGloriousClockwork"
+ },
+ {
+  "name": "Simon Clark",
+  "topics": [
+   "weather"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SimonOxfPhys"
+ },
+ {
+  "name": "OceanVizion",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@oceanvizion"
+ },
+ {
+  "name": "Project Farm",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ProjectFarm"
+ },
+ {
+  "name": "Essential Craftsman",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/essentialcraftsman"
+ },
+ {
+  "name": "RR Buildings",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RRBuildings"
+ },
+ {
+  "name": "Perkins Builder Brothers",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PerkinsBuilderBrothers"
+ },
+ {
+  "name": "Insider Carpentry",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/InsiderCarpentry"
+ },
+ {
+  "name": "Fix This Build That",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Fixthisbuildthat"
+ },
+ {
+  "name": "Tyler DeWitt",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/tdewitt451"
+ },
+ {
+  "name": "NurdRage",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/NurdRage"
+ },
+ {
+  "name": "NileBlue",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/NileRed2"
+ },
+ {
+  "name": "Extractions&Ire",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ExtractionsIre"
+ },
+ {
+  "name": "ChemicalForce",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ChemicalForce"
+ },
+ {
+  "name": "Chemdelic",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@chemdelic"
+ },
+ {
+  "name": "Rhodanide",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Rhodanide"
+ },
+ {
+  "name": "Tom's Lab",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TomsLab"
+ },
+ {
+  "name": "ReactiveChem",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC76v7IV2VacsYmQ2DcNMEUg"
+ },
+ {
+  "name": "David Sherrill",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DavidSherrill1"
+ },
+ {
+  "name": "TMP Chem",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TMPChem"
+ },
+ {
+  "name": "Chemistry in a Nutshell",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ChemistryinaNutshell"
+ },
+ {
+  "name": "The Organic Chemistry Tutor",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheOrganicChemistryTutor"
+ },
+ {
+  "name": "Reid Gower",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/damewse"
+ },
+ {
+  "name": "Ingleton Pottery",
+  "topics": [
+   "ceramics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/IngletonPottery"
+ },
+ {
+  "name": "Yukikawae",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCLGSpxD0XXHnbXtDJJqMqDw"
+ },
+ {
+  "name": "Macro Room",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MacroRoom"
+ },
+ {
+  "name": "Two Minute Papers",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/keeroyz"
+ },
+ {
+  "name": "jdh",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/jdhvideo"
+ },
+ {
+  "name": "javidx9",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/javidx9"
+ },
+ {
+  "name": "Welch Labs",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WelchLabsVideo"
+ },
+ {
+  "name": "CodeParade",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CodeParade"
+ },
+ {
+  "name": "ExplainingComputers",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/explainingcomputers"
+ },
+ {
+  "name": "The Coding Train",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheCodingTrain"
+ },
+ {
+  "name": "Code Bullet",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CodeBullet"
+ },
+ {
+  "name": "Creel",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WhatsACreel"
+ },
+ {
+  "name": "J. Kenji López-Alt",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/JKenjiLopezAlt"
+ },
+ {
+  "name": "Yeung Man Cooking",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WILYEUNG"
+ },
+ {
+  "name": "Babish Culinary Universe",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/bingingwithbabish"
+ },
+ {
+  "name": "MinuteFood",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MINUTEFOOD"
+ },
+ {
+  "name": "History of the Earth",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/HistoryoftheEarth"
+ },
+ {
+  "name": "Kate Tectonics",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/katetectonics"
+ },
+ {
+  "name": "The Budget Museum",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@TheBudgetMuseum"
+ },
+ {
+  "name": "Climate Town",
+  "topics": [
+   "weather"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ClimateTown"
+ },
+ {
+  "name": "Animal Origins",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@animalorigins"
+ },
+ {
+  "name": "Moth Light Media",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCOh5Ht3eB4914hMUfJkKa9g"
+ },
+ {
+  "name": "NORTH 02",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/NORTH02"
+ },
+ {
+  "name": "Past Eons Productions",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@PastEons"
+ },
+ {
+  "name": "GeologyUpSkill",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@GeologyUpSkill"
+ },
+ {
+  "name": "Mr Carlson's Lab",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/MrCarlsonsLab"
+ },
+ {
+  "name": "SeanHodgins",
+  "topics": [
+   "robotics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCE-bw6PRKuDlH6fP1mP4nOw"
+ },
+ {
+  "name": "How To Mechatronics",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/DejanNedelkovski"
+ },
+ {
+  "name": "DiodeGoneWild",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCQak2_fXZ_9yXI5vB_Kd54g"
+ },
+ {
+  "name": "GreatScott!",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/greatscottlab"
+ },
+ {
+  "name": "Afrotechmods",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Afrotechmods"
+ },
+ {
+  "name": "ElectroBOOM",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Electroboom"
+ },
+ {
+  "name": "The Signal Path",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Thesignalpath"
+ },
+ {
+  "name": "Techmoan",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Techmoan"
+ },
+ {
+  "name": "EdisonTechCenter",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/EdisonTechCenter"
+ },
+ {
+  "name": "Moritz Klein",
+  "topics": [
+   "electronics",
+   "instrument-making"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MoritzKlein0"
+ },
+ {
+  "name": "w2aew",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/w2aew"
+ },
+ {
+  "name": "CuriousMarc",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CuriousMarc"
+ },
+ {
+  "name": "Tesla500",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/tesla500"
+ },
+ {
+  "name": "Mikeselectricstuff",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/mikeselectricstuff"
+ },
+ {
+  "name": "Jeri Ellsworth",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/jeriellsworth"
+ },
+ {
+  "name": "FesZ Electronics",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/FesZElectronics"
+ },
+ {
+  "name": "Ali Hajimiri",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AliHajimiriChannel"
+ },
+ {
+  "name": "Marco Reps",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MarcoReps"
+ },
+ {
+  "name": "The Efficient Engineer",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheEfficientEngineer"
+ },
+ {
+  "name": "Ziroth",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@ZirothTech"
+ },
+ {
+  "name": "Engineering Explained",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/EngineeringExplained"
+ },
+ {
+  "name": "AgentJayZ",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AgentJayZ"
+ },
+ {
+  "name": "Undecided with Matt Ferrell",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/UndecidedMF"
+ },
+ {
+  "name": "Found And Explained",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/FoundAndExplained"
+ },
+ {
+  "name": "Lesics",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Lesics"
+ },
+ {
+  "name": "Art of rendering",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCROzjj9Mpr4RifkGH0UPxTQ"
+ },
+ {
+  "name": "WolfShaft",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WolfShaft"
+ },
+ {
+  "name": "Wendover Productions",
+  "topics": [
+   "engineering",
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Wendoverproductions"
+ },
+ {
+  "name": "Half as Interesting",
+  "topics": [
+   "engineering",
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/halfasinteresting"
+ },
+ {
+  "name": "Primer",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PrimerLearning"
+ },
+ {
+  "name": "New Mind",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC5_Y-BKzq1uW_2rexWkUzlA"
+ },
+ {
+  "name": "Atomic Frontier",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AtomicFrontier"
+ },
+ {
+  "name": "Facts in Motion",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCoanlfeXEit_vI83VlE709A"
+ },
+ {
+  "name": "Jared Owen",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/captainranic"
+ },
+ {
+  "name": "Art of the Problem",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ArtOfTheProblem"
+ },
+ {
+  "name": "RealLifeLore",
+  "topics": [
+   "geography"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RealLifeLore"
+ },
+ {
+  "name": "Geographics",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCHKRfxkMTqiiv4pF99qGKIw"
+ },
+ {
+  "name": "Biographics",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Biographics"
+ },
+ {
+  "name": "Domain of Science",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/dominicwalliman"
+ },
+ {
+  "name": "The Action Lab",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheActionLab"
+ },
+ {
+  "name": "Be Smart",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/itsokaytobesmart"
+ },
+ {
+  "name": "Branch Education",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/BranchEducation"
+ },
+ {
+  "name": "Sci Show",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/scishow"
+ },
+ {
+  "name": "Minute Earth",
+  "topics": [
+   "weather"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/minuteearth"
+ },
+ {
+  "name": "Real Science",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/realscience"
+ },
+ {
+  "name": "Alpha Phoenix",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AlphaPhoenixChannel"
+ },
+ {
+  "name": "Arxiv Insights",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCNIkB2IeJ-6AmZv7bQ1oBYg"
+ },
+ {
+  "name": "Nottinghamscience",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/nottinghamscience"
+ },
+ {
+  "name": "BackstageScience",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/BackstageScience"
+ },
+ {
+  "name": "World Science Festival",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WorldScienceFestival"
+ },
+ {
+  "name": "Up and Atom",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/UpandAtom"
+ },
+ {
+  "name": "History Matters",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TenMinuteHistory"
+ },
+ {
+  "name": "TimeGhost History",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TimeGhost"
+ },
+ {
+  "name": "Kings and Generals",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/KingsandGenerals"
+ },
+ {
+  "name": "The History Guy",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheHistoryGuyChannel"
+ },
+ {
+  "name": "The Operations Room",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheOperationsRoom"
+ },
+ {
+  "name": "Dan Davis History",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DanDavisAuthorChannel"
+ },
+ {
+  "name": "History Buffs",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/HistoryBuffsLondon"
+ },
+ {
+  "name": "Military History Visualized",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MilitaryHistory"
+ },
+ {
+  "name": "HistoryMarche",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/HistoryMarche"
+ },
+ {
+  "name": "OverSimplified",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/OverSimplified"
+ },
+ {
+  "name": "Fire of Learning",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Fireoflearning"
+ },
+ {
+  "name": "The Great War",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheGreatWarSeries"
+ },
+ {
+  "name": "Invicta",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/InvictaHistory"
+ },
+ {
+  "name": "Knowledgia",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Knowledgia"
+ },
+ {
+  "name": "Rex's Hangar",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RexsHangar"
+ },
+ {
+  "name": "PLANTERINA",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Planterina"
+ },
+ {
+  "name": "Nick Pileggi",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/NickPileggiPlants"
+ },
+ {
+  "name": "SerpaDesign",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SerpaDesign"
+ },
+ {
+  "name": "Asu",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AsuGreen11"
+ },
+ {
+  "name": "Jartopia",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Jartopia"
+ },
+ {
+  "name": "Harvard Physics",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/harvardphysics"
+ },
+ {
+  "name": "PBS Infinite Series",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/pbsinfiniteseries"
+ },
+ {
+  "name": "Eddie Woo",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/misterwootube"
+ },
+ {
+  "name": "Vihart",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Vihart"
+ },
+ {
+  "name": "patrickJMT",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/patrickJMT"
+ },
+ {
+  "name": "Tipping Point Math",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/TippingPointMath"
+ },
+ {
+  "name": "Think Twice",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ThinkTwiceLtu"
+ },
+ {
+  "name": "blackpenredpen",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/blackpenredpen"
+ },
+ {
+  "name": "MindYourDecisions",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MindYourDecisions"
+ },
+ {
+  "name": "Richard E. BORCHERDS",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCIyDqfi_cbkp-RU20aBF-MQ"
+ },
+ {
+  "name": "Dr. Trefor Bazett",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DrTreforBazett"
+ },
+ {
+  "name": "Professor Leonard",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ProfessorLeonard"
+ },
+ {
+  "name": "Tibees",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/tibees"
+ },
+ {
+  "name": "Michael Penn",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MichaelPennMath"
+ },
+ {
+  "name": "Alex Ball",
+  "topics": [
+   "electronics",
+   "instrument-making"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/AlexBallMusic"
+ },
+ {
+  "name": "DOMi & JD Beck",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DOMiJDBeck"
+ },
+ {
+  "name": "David Bruce Composer",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/DBruce"
+ },
+ {
+  "name": "Sideways",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Sideways440"
+ },
+ {
+  "name": "8-bit Music Theory",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/8bitMusicTheory"
+ },
+ {
+  "name": "Listening In",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ListeningIn"
+ },
+ {
+  "name": "Tantacrul",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Tantacrul"
+ },
+ {
+  "name": "Charles Cornell",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CharlesCornellStudios"
+ },
+ {
+  "name": "Self Sufficient Me",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Selfsufficientme"
+ },
+ {
+  "name": "Bertram - Craft and Wilderness",
+  "topics": [
+   "anthropology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RuneMalteBertramNielsen"
+ },
+ {
+  "name": "Paul Stamets",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/paulstametsofficial"
+ },
+ {
+  "name": "Bound For Nowhere",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/BoundForNowhere"
+ },
+ {
+  "name": "Sisyphus 55",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Sisyphus55"
+ },
+ {
+  "name": "Pursuit of Wonder",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PursuitofWonder"
+ },
+ {
+  "name": "Fermilab",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/fermilab"
+ },
+ {
+  "name": "The Science Asylum",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/TheScienceAsylum"
+ },
+ {
+  "name": "Physics with Elliot",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PhysicswithElliot"
+ },
+ {
+  "name": "Physics Girl",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/physicsgirl"
+ },
+ {
+  "name": "Physics Videos by Eugene",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/EugeneKhutoryansky"
+ },
+ {
+  "name": "ScienceClic English",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ScienceClicEN"
+ },
+ {
+  "name": "braintruffle",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/braintruffle"
+ },
+ {
+  "name": "DrPhysicsA",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/DrPhysicsA"
+ },
+ {
+  "name": "For the Allure of Physics",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCliSRiiRVQuDfgxI_QN_Fmw"
+ },
+ {
+  "name": "ViaScience",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/viascience"
+ },
+ {
+  "name": "XylyXylyX",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/XylyXylyX"
+ },
+ {
+  "name": "PhysicsHigh",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PhysicsHigh"
+ },
+ {
+  "name": "Parth G",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ParthGChannel"
+ },
+ {
+  "name": "Looking Glass Universe",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/LookingGlassUniverse"
+ },
+ {
+  "name": "Arvin Ash",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ArvinAsh"
+ },
+ {
+  "name": "Physics Explained",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PhysicsExplainedVideos"
+ },
+ {
+  "name": "Eigenchris",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/eigenchris"
+ },
+ {
+  "name": "Flipping Physics",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Flippingphysics2013"
+ },
+ {
+  "name": "Professor M does Science",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ProfessorMdoesScience"
+ },
+ {
+  "name": "Thought Emporium",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/TheChemlife"
+ },
+ {
+  "name": "Jeremy Fielding",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/JeremyFieldingSr"
+ },
+ {
+  "name": "Tech Ingredients",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/TechIngredients"
+ },
+ {
+  "name": "Sam Zeloof",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SamZeloof"
+ },
+ {
+  "name": "Mark Rober",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/onemeeeliondollars"
+ },
+ {
+  "name": "Cody's Lab",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/theCodyReeder"
+ },
+ {
+  "name": "The Post Apocalyptic Inventor",
+  "topics": [
+   "restoration"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCDbWmfrwmzn1ZsGgrYRUxoA"
+ },
+ {
+  "name": "Tom Stanton",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TomStantonEngineering"
+ },
+ {
+  "name": "PeterSripol",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PeterSripol"
+ },
+ {
+  "name": "rctestflight",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/rctestflight"
+ },
+ {
+  "name": "Huygens Optics",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/HuygensOptics"
+ },
+ {
+  "name": "Breaking Taps",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/BreakingTaps"
+ },
+ {
+  "name": "Robert Murray-Smith",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RobertMurraySmith"
+ },
+ {
+  "name": "Everyday Astronaut",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC6uKrU_WqJ1R2HMTY3LIx5Q"
+ },
+ {
+  "name": "John Michael Godier",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/JohnMichaelGodier"
+ },
+ {
+  "name": "Marcus House",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MarcusHouse"
+ },
+ {
+  "name": "SEA",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCG9ShGbASoiwHwFcLcAh9EA"
+ },
+ {
+  "name": "Isaac Arthur",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCZFipeZtQM5CKUjx6grh54g"
+ },
+ {
+  "name": "Sci Show Space",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/scishowspace"
+ },
+ {
+  "name": "Astrum",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/astrumspace"
+ },
+ {
+  "name": "Cool Worlds",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CoolWorldsLab"
+ },
+ {
+  "name": "David Butler",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/howfarawayisit"
+ },
+ {
+  "name": "History of the Universe",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/HistoryoftheUniverse"
+ },
+ {
+  "name": "Event Horizon",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/EventHorizonShow"
+ },
+ {
+  "name": "Launch Pad Astronomy",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ChristianReady"
+ },
+ {
+  "name": "Chandra X-ray Observatory",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/cxcpub"
+ },
+ {
+  "name": "Primal Space",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UClZbmi9JzfnB2CEb0fG8iew"
+ },
+ {
+  "name": "ParallaxNick",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC0QdW-H7_l0zh_CoNhlwoBw"
+ },
+ {
+  "name": "Gabriel Traveler",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/gabejedmo"
+ },
+ {
+  "name": "Christoph Rehage",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ChristophRehage"
+ },
+ {
+  "name": "Only in Japan",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/JohnDaub"
+ },
+ {
+  "name": "The Tim Traveller",
+  "topics": [
+   "geography"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TheTimTraveller"
+ },
+ {
+  "name": "Rick Steves' Europe",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/ricksteves"
+ },
+ {
+  "name": "Matthias Wandel",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Matthiaswandel"
+ },
+ {
+  "name": "Blondihacks",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Blondihacks"
+ },
+ {
+  "name": "Dan Gelbart",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/dgelbart"
+ },
+ {
+  "name": "Simone Giertz",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/simonegiertz"
+ },
+ {
+  "name": "Mrpete222",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/mrpete222"
+ },
+ {
+  "name": "Myfordboy",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/myfordboy"
+ },
+ {
+  "name": "Luckygen1001",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/luckygen1001"
+ },
+ {
+  "name": "Tips from a Shipwright",
+  "topics": [
+   "woodworking",
+   "maritime"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/TipsfromaShipwrightvideos"
+ },
+ {
+  "name": "EngelsCoachShop",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/EngelsCoachShop1"
+ },
+ {
+  "name": "Machine Thinking",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/machinethinking"
+ },
+ {
+  "name": "Joe Pieczynski",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCpp6lgdc_XO_FZYJppaFa5w"
+ },
+ {
+  "name": "WhyKnot",
+  "topics": [
+   "maritime"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/WhyKnot"
+ },
+ {
+  "name": "Steve Cutts",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/steviecutts"
+ },
+ {
+  "name": "The Slow Mo Guys",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/theslowmoguys"
+ },
+ {
+  "name": "Simply Explained",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Savjee"
+ },
+ {
+  "name": "Captain Disillusion",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CaptainDisillusion"
+ },
+ {
+  "name": "hochelaga",
+  "topics": [
+   "history",
+   "mythology"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/hochelaga"
+ },
+ {
+  "name": "blancolirio",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/blancolirio"
+ },
+ {
+  "name": "Biblaridion",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCMjTcpv56G_W0FRIdPHBn4A"
+ },
+ {
+  "name": "Fran Blanche",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/FranBlanche"
+ },
+ {
+  "name": "Strange Parts",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/StrangeParts"
+ },
+ {
+  "name": "Louis Rossmann",
+  "topics": [
+   "restoration"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/rossmanngroup"
+ },
+ {
+  "name": "Calum",
+  "topics": [
+   "trains"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CalumRaasay"
+ },
+ {
+  "name": "Jarett Gross",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCqjRIH8FlI9jpTy74hv-r8w"
+ },
+ {
+  "name": "William Osman",
+  "topics": [
+   "robotics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/williamosman"
+ },
+ {
+  "name": "Allen Pan",
+  "topics": [
+   "robotics"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SufficientlyAdvanced"
+ },
+ {
+  "name": "CNC Kitchen",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/CNCKitchen"
+ },
+ {
+  "name": "Maker's Muse",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MakersMuse"
+ },
+ {
+  "name": "Jazza",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Jazza"
+ },
+ {
+  "name": "acapellascience",
+  "topics": [
+   "biology",
+   "maths"
+  ],
+  "reason": "Recommended in PrejudiceNeutrino/YouTube_Channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/acapellascience"
+ },
+ {
+  "name": "Katerina Visnjic - Physics4Life",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@Physics4Life"
+ },
+ {
+  "name": "Three Twentysix",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@ThreeTwentysix"
+ },
+ {
+  "name": "Posy",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@PosyMusic"
+ },
+ {
+  "name": "Mars Guy",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@MarsGuy"
+ },
+ {
+  "name": "BlueJay",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@BlueJayYT"
+ },
+ {
+  "name": "Inheritance Machining",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@InheritanceMachining"
+ },
+ {
+  "name": "3DprintedLife",
+  "topics": [
+   "robotics"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@3DprintedLife"
+ },
+ {
+  "name": "Hugh Jeffreys",
+  "topics": [
+   "restoration"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@HughJeffreys"
+ },
+ {
+  "name": "DIY Perks",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@DIYPerks"
+ },
+ {
+  "name": "How To Make Everything",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@htme"
+ },
+ {
+  "name": "Plasma Channel",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@PlasmaChannel"
+ },
+ {
+  "name": "Hyperspace Pirate",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@HyperspacePirate"
+ },
+ {
+  "name": "Carl Bugeja",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@CarlBugeja"
+ },
+ {
+  "name": "Greg Johnston",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in Splarkszter/awesome-creators",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@gbjxc"
+ },
+ {
+  "name": "Computer history",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/ComputerHistory"
+ },
+ {
+  "name": "Sucker pinch",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/suckerpinch"
+ },
+ {
+  "name": "Tested",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/testedcom"
+ },
+ {
+  "name": "Wintergatan",
+  "topics": [
+   "instrument-making"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/wintergatan2000"
+ },
+ {
+  "name": "Asap science",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/AsapSCIENCE"
+ },
+ {
+  "name": "Big Think",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/bigthink"
+ },
+ {
+  "name": "Brain craft",
+  "topics": [
+   "neuroscience"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/braincraftvideo"
+ },
+ {
+  "name": "It's Okay To Be Smart",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/itsokaytobesmart"
+ },
+ {
+  "name": "The Catsters",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/TheCatsters"
+ },
+ {
+  "name": "PhysicsEH",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in learn-anything/youtube",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/PhysicsEH"
+ },
+ {
+  "name": "WilliamFiset",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCD8yeTczadqdARzQUp29PJw"
+ },
+ {
+  "name": "Abdul Bari",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCZCFT11CWBi3MHNlGf019nw"
+ },
+ {
+  "name": "CS50",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCcabW7890RKJzL968QWEykA"
+ },
+ {
+  "name": "CNLohr",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCG7yIWtVwcENg_ZS-nahg5g"
+ },
+ {
+  "name": "Andreas Kling",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC3ts8coMP645hZw9JSD3pqQ"
+ },
+ {
+  "name": "Computer History Museum",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCHDr4RtxwA1KqKGwxgdK4Vg"
+ },
+ {
+  "name": "LeiosOS",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCd0dc7kQA1FUpJ76o1EjLqQ"
+ },
+ {
+  "name": "Bitwise",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCguWV1bZg1QiWbY32vGnOLw"
+ },
+ {
+  "name": "Coding Math",
+  "topics": [
+   "maths",
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCF6F8LdCSWlRwQm_hfA2bcQ"
+ },
+ {
+  "name": "Bisqwit",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCKTehwyGCKF-b2wo0RKwrcg"
+ },
+ {
+  "name": "mathantics",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCBuMwlP7kHkNxdPAqtFSJTw"
+ },
+ {
+  "name": "The Math Sorcerer",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCr7lmzIk63PZnBw3bezl-Mg"
+ },
+ {
+  "name": "MyWhyU",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCWWPKhD0fbAHHMg9_i6JQ5A"
+ },
+ {
+  "name": "Insights into Mathematics",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCXl0Zbk8_rvjyLwAR-Xh9pQ"
+ },
+ {
+  "name": "MathTheBeautiful",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCr22xikWUK2yUW4YxOKXclQ"
+ },
+ {
+  "name": "MathsStatsUNSW",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCJgDMH0vbMaZW7T7OG5xl5A"
+ },
+ {
+  "name": "The Mathmagic Show",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCd2SfkpYdCcZb4BKTpMz-CQ"
+ },
+ {
+  "name": "Vital Sine",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC1DfsDE3pLl4XU4cTLjNzBA"
+ },
+ {
+  "name": "Taylor Dupuy",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCHWnZ1NtJ4WvE5AHmNVXziw"
+ },
+ {
+  "name": "EconplusDal",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCQbBh9Jn2IjcSPZOiNKJu0g"
+ },
+ {
+  "name": "Jacob Clifford",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCCQEbqDL8i40d83Au55lYMQ"
+ },
+ {
+  "name": "New Economic Thinking",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCp5hG8rt1z2MJ9aNVxY2Xdg"
+ },
+ {
+  "name": "One Minute Economics",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCpsroJwsVKQvRH3ZqdvRetQ"
+ },
+ {
+  "name": "LSE",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCK08_B5SZwoEUk2hDPMOijQ"
+ },
+ {
+  "name": "ProfSteveKeen",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCM1ubsbE-tG9ru61mc3zX8A"
+ },
+ {
+  "name": "Ashley Hodgson",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCJGZli0VhF5AwTU6YTi8OFA"
+ },
+ {
+  "name": "Jason Welker",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCqfPqpkvs1gaDNfrmwtlUpA"
+ },
+ {
+  "name": "EconTalk",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCKAu-mTq7iZtKHK6QiBqKPA"
+ },
+ {
+  "name": "The Economics Detective",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC5a61ychNIt2VI7CZ1pGnJA"
+ },
+ {
+  "name": "Scientific American",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC_xYMXx_-mAzheKyEtwtCAQ"
+ },
+ {
+  "name": "Reactions",
+  "topics": [
+   "chemistry"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCdJ9oJ2GUF8Vmb-G63ldGWg"
+ },
+ {
+  "name": "Science Magazine",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCv0aU2eKry3kdSTnFa8QAWA"
+ },
+ {
+  "name": "National Science Foundation",
+  "topics": [
+   "physics",
+   "biology"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCRuCgmzhczsm89jzPtN2Wuw"
+ },
+ {
+  "name": "Gross Science",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in topicplay/youtubelist",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCHiZFOa_ZrLwYmxbTaUaKEA"
+ },
+ {
+  "name": "The Brain Scoop",
+  "topics": [
+   "biology"
+  ],
+  "reason": "Recommended in etmoore/awesome-media",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCkyfHZ6bY2TjqbJhiH8Y2QQ"
+ },
+ {
+  "name": "StatQuest with Josh Starmer",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/joshstarmer"
+ },
+ {
+  "name": "Socratica",
+  "topics": [
+   "maths"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Socratica"
+ },
+ {
+  "name": "Ryoya Takashima",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/RyoyaTakashima"
+ },
+ {
+  "name": "日食记 Daily Cuisine",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/dailycuisine"
+ },
+ {
+  "name": "小高姐的 Magic Ingredients",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MagicIngredients"
+ },
+ {
+  "name": "Doobydobap",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Doobydobap"
+ },
+ {
+  "name": "Made With Lau",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/MadeWithLau"
+ },
+ {
+  "name": "Gawx Art",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/GawxArt"
+ },
+ {
+  "name": "Peter Draws",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PeterDraws1"
+ },
+ {
+  "name": "Andymation",
+  "topics": [
+   "animation"
+  ],
+  "reason": "Recommended in RemyLau/awesome_ytcnl",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/andymation"
+ },
+ {
+  "name": "James Gurney",
+  "topics": [
+   "painting",
+   "drawing"
+  ],
+  "reason": "Outdoor painting by the Dinotopia artist",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Florent Farges - arts",
+  "topics": [
+   "painting"
+  ],
+  "reason": "Classical oil painting method explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Vladimir Volegov",
+  "topics": [
+   "painting"
+  ],
+  "reason": "Portrait and figure painting in oils",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Marco Bucci",
+  "topics": [
+   "painting",
+   "drawing"
+  ],
+  "reason": "Clear lessons on light, colour and design",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Sinix Design",
+  "topics": [
+   "drawing",
+   "painting"
+  ],
+  "reason": "Digital painting and anatomy tips",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Sycra",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Drawing fundamentals talked through honestly",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Love Life Drawing",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Figure drawing taught step by step",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Drawabox",
+  "topics": [
+   "drawing"
+  ],
+  "reason": "Structured exercises for drawing basics",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Aaron Blaise",
+  "topics": [
+   "animation",
+   "drawing"
+  ],
+  "reason": "A former Disney animator teaches animals and motion",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Art Assignment",
+  "topics": [
+   "art-history"
+  ],
+  "reason": "Art history and making, from PBS",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Tate",
+  "topics": [
+   "art-history",
+   "painting",
+   "sculpture"
+  ],
+  "reason": "Artists at work and films about the collection",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Museum of Modern Art",
+  "topics": [
+   "art-history",
+   "painting"
+  ],
+  "reason": "Techniques of modern painters, tried by hand",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Getty Museum",
+  "topics": [
+   "art-history",
+   "sculpture",
+   "ceramics"
+  ],
+  "reason": "How historical art objects were made",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rijksmuseum",
+  "topics": [
+   "art-history",
+   "painting"
+  ],
+  "reason": "Curators and conservators on Dutch masterpieces",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Frick Collection",
+  "topics": [
+   "art-history",
+   "painting"
+  ],
+  "reason": "Curators talk about one work at a time",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Louisiana Channel",
+  "topics": [
+   "art-history",
+   "literature",
+   "architecture"
+  ],
+  "reason": "Long interviews with artists and writers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Art21",
+  "topics": [
+   "art-history",
+   "sculpture"
+  ],
+  "reason": "Documentary portraits of living artists",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Royal Academy of Arts",
+  "topics": [
+   "art-history",
+   "architecture"
+  ],
+  "reason": "Artists and curators on exhibitions",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Philadelphia Museum of Art",
+  "topics": [
+   "art-history"
+  ],
+  "reason": "Collections and conservation up close",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Kirsten Dirksen",
+  "topics": [
+   "architecture",
+   "travel"
+  ],
+  "reason": "Quiet visits to unusual homes and their makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Open Space",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Architect-led tours of houses",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "ArchDaily",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Interviews with architects",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "30X40 Design Workshop",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "A small architecture practice, shown honestly",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Show It Better",
+  "topics": [
+   "architecture",
+   "drawing"
+  ],
+  "reason": "Architectural drawing and presentation",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "RMTransit",
+  "topics": [
+   "urban-design",
+   "trains"
+  ],
+  "reason": "How good public transport works",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Strong Towns",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "Why towns and streets succeed or fail",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "CityNerd",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "A transport planner compares cities",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Oh The Urbanity!",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "Evidence-led talk about city life",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Eco Gecko",
+  "topics": [
+   "urban-design"
+  ],
+  "reason": "Suburbs and city form explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "All The Stations",
+  "topics": [
+   "trains",
+   "travel"
+  ],
+  "reason": "A journey to every British railway station",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Paul and Rebecca Whitewick",
+  "topics": [
+   "trains",
+   "history",
+   "geography"
+  ],
+  "reason": "Walking lost railways, canals and Roman roads",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Martin Zero",
+  "topics": [
+   "history",
+   "engineering"
+  ],
+  "reason": "Hidden tunnels, rivers and industrial history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ruairidh MacVeigh",
+  "topics": [
+   "trains",
+   "aviation"
+  ],
+  "reason": "Detailed transport history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "74 Gear",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "A cargo pilot answers questions",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Kermit Weeks",
+  "topics": [
+   "aviation"
+  ],
+  "reason": "Flying and restoring historic aircraft",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Curious Droid",
+  "topics": [
+   "aviation",
+   "engineering"
+  ],
+  "reason": "Aerospace history well told",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Vintage Space",
+  "topics": [
+   "aviation",
+   "history"
+  ],
+  "reason": "Early spaceflight history from archives",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Greg's Airplanes and Automobiles",
+  "topics": [
+   "aviation",
+   "engineering"
+  ],
+  "reason": "Very detailed aircraft engineering history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Acorn to Arabella",
+  "topics": [
+   "maritime",
+   "woodworking"
+  ],
+  "reason": "Two friends build a wooden yacht from trees",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Off Center Harbor",
+  "topics": [
+   "maritime",
+   "woodworking"
+  ],
+  "reason": "Wooden boats and the people who build them",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bad Obsession Motorsport",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Meticulous car engineering with dry humour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Part-Time Explorer",
+  "topics": [
+   "maritime",
+   "history"
+  ],
+  "reason": "Shipwrecks and lost ships researched in depth",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Battleship New Jersey",
+  "topics": [
+   "maritime",
+   "history"
+  ],
+  "reason": "A curator explores every corner of a warship",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mystic Seaport Museum",
+  "topics": [
+   "maritime"
+  ],
+  "reason": "Shipwright skills and maritime history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "National Maritime Museum",
+  "topics": [
+   "maritime",
+   "history"
+  ],
+  "reason": "Curators on ships and the sea",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Voices of the Past",
+  "topics": [
+   "history",
+   "ancient-world"
+  ],
+  "reason": "Historical sources read aloud",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "History Time",
+  "topics": [
+   "history",
+   "medieval-world"
+  ],
+  "reason": "Long documentaries on early peoples",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Armchair Historian",
+  "topics": [
+   "history"
+  ],
+  "reason": "Animated history with clear narrative",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Epic History",
+  "topics": [
+   "history"
+  ],
+  "reason": "Well-made military and political history",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCvPXiKxH-eH9xq-80vpgmKQ"
+ },
+ {
+  "name": "Real Time History",
+  "topics": [
+   "history"
+  ],
+  "reason": "Researched documentaries on modern wars",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "World War Two",
+  "topics": [
+   "history"
+  ],
+  "reason": "The war told week by week from sources",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Simon Roper",
+  "topics": [
+   "linguistics",
+   "archaeology"
+  ],
+  "reason": "Old English and archaeology by a gentle amateur scholar",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Miniminuteman",
+  "topics": [
+   "archaeology"
+  ],
+  "reason": "An archaeologist tests wild claims",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ancient Architects",
+  "topics": [
+   "ancient-world",
+   "archaeology"
+  ],
+  "reason": "Talks through ancient sites",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Penn Museum",
+  "topics": [
+   "archaeology",
+   "anthropology"
+  ],
+  "reason": "University museum lectures",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Oriental Institute",
+  "topics": [
+   "ancient-world",
+   "archaeology"
+  ],
+  "reason": "Academic lectures on the ancient Near East",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "American School of Classical Studies",
+  "topics": [
+   "ancient-world"
+  ],
+  "reason": "Lectures on ancient Greece",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Digital Hammurabi",
+  "topics": [
+   "ancient-world",
+   "linguistics"
+  ],
+  "reason": "Scholars introduce ancient Mesopotamia",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Scorpio Martianus",
+  "topics": [
+   "ancient-world",
+   "linguistics"
+  ],
+  "reason": "Spoken Latin and ancient pronunciation",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "polýMATHY",
+  "topics": [
+   "linguistics",
+   "ancient-world"
+  ],
+  "reason": "Latin and Greek as living languages",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Linfamy",
+  "topics": [
+   "history",
+   "mythology"
+  ],
+  "reason": "Japanese history and folklore with humour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Matt Easton scholagladiatoria",
+  "topics": [
+   "medieval-world",
+   "history"
+  ],
+  "reason": "Historical swordsmanship and arms",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Medievalists.net",
+  "topics": [
+   "medieval-world"
+  ],
+  "reason": "Medieval research made accessible",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Absolute History",
+  "topics": [
+   "history"
+  ],
+  "reason": "Full-length history documentaries",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Timeline - World History Documentaries",
+  "topics": [
+   "history"
+  ],
+  "reason": "Full-length history documentaries",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Weird Explorer",
+  "topics": [
+   "cooking",
+   "botany"
+  ],
+  "reason": "Unusual fruits tasted and explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Glen And Friends Cooking",
+  "topics": [
+   "cooking",
+   "history"
+  ],
+  "reason": "Old cookbooks tested in a home kitchen",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Food Wishes",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Dependable recipes with a dry wit",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Internet Shaquille",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Short, honest cooking advice",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ethan Chlebowski",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Tests why cooking methods work",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bread Code",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Sourdough explained like an experiment",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bake with Jack",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Calm, simple bread teaching",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Maangchi",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Korean home cooking taught warmly",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Pasta Grannies",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Italian grandmothers make pasta by hand",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "JunsKitchen",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Slow, careful Japanese cooking films",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Cooking with Dog",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Precise Japanese home cooking",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Almazan Kitchen",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Outdoor cooking filmed without talk",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "James Hoffmann",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Coffee explained with rigour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Epic Gardening",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Practical growing for beginners",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Gardeners' World",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Seasonal gardening from the long-running show",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Liz Zorab - Byther Farm",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Gentle small-farm growing in Wales",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Garden Answer",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Large garden projects through the seasons",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "UK Here We Grow",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Allotment growing without fuss",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rob's Allotment",
+  "topics": [
+   "gardening"
+  ],
+  "reason": "Small-space vegetable growing",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mossy Bottom",
+  "topics": [
+   "gardening",
+   "architecture"
+  ],
+  "reason": "Self-built home and garden in Ireland",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Edible Acres",
+  "topics": [
+   "gardening",
+   "botany"
+  ],
+  "reason": "Permaculture nursery shown honestly",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jonna Jinton",
+  "topics": [
+   "folk-music",
+   "photography"
+  ],
+  "reason": "Swedish landscape, light and herding calls",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Liziqi",
+  "topics": [
+   "cooking",
+   "textiles"
+  ],
+  "reason": "Traditional Chinese crafts and food, near wordless",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Dianxi Xiaoge",
+  "topics": [
+   "cooking"
+  ],
+  "reason": "Yunnan country cooking",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "TA Outdoors",
+  "topics": [
+   "woodworking",
+   "history"
+  ],
+  "reason": "Building with traditional methods",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Wood and Shop",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Traditional hand-tool woodworking",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The English Woodworker",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Dry, clear hand-tool teaching",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Fine Woodworking",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Technique from experienced makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Matt Estlea",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Careful furniture-making lessons",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Frank Howarth",
+  "topics": [
+   "woodworking",
+   "animation"
+  ],
+  "reason": "Inventive woodworking films",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UC3_VCOJMaivgcGqPCTePLBA"
+ },
+ {
+  "name": "Pask Makes",
+  "topics": [
+   "woodworking",
+   "metalwork"
+  ],
+  "reason": "Making things from salvaged material",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rob Cosman Woodworking",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Hand-cut joinery by an expert teacher",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jimmy DiResta",
+  "topics": [
+   "woodworking",
+   "metalwork"
+  ],
+  "reason": "Fast, skilled making across materials",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCiEk4xHBbz0hZNIBBpowdYQ"
+ },
+ {
+  "name": "Laura Kampf",
+  "topics": [
+   "woodworking",
+   "metalwork"
+  ],
+  "reason": "Resourceful building with reused parts",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "April Wilkerson",
+  "topics": [
+   "woodworking",
+   "metalwork"
+  ],
+  "reason": "Clear building projects from the ground up",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Walter Sorrells",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Knife and sword making techniques",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Man at Arms",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Weapons rebuilt by professional smiths",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Abom79",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Large-scale machining by a career machinist",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Keith Rucker - VintageMachinery.org",
+  "topics": [
+   "metalwork",
+   "restoration"
+  ],
+  "reason": "Old industrial machines restored",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mark Lovick - Watch Repair Channel",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Watch repair lessons by a professional",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Simon Leach Pottery",
+  "topics": [
+   "ceramics"
+  ],
+  "reason": "Generous, informal pottery teaching",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bullseye Glass",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Kiln-glass techniques from a maker of glass",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Pilchuck Glass School",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Artists and teaching at a glass school",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Prior Attire",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Historical dressing and costume making",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "CrowsEyeProductions",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Short films on getting dressed through history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Karolina Żebrowska",
+  "topics": [
+   "textiles",
+   "history",
+   "film"
+  ],
+  "reason": "Dress history with sharp humour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Abby Cox",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Dress history from museum experience",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rachel Maksy",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Vintage sewing and thrifted making",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Roxanne Richardson",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Knitting technique and its history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Kelly Casanova Weaving Lessons",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Weaving taught for beginners",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jillian Eve",
+  "topics": [
+   "textiles",
+   "history"
+  ],
+  "reason": "Spinning and fibre history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Sally Pointer",
+  "topics": [
+   "textiles",
+   "archaeology"
+  ],
+  "reason": "Prehistoric textiles made from wild plants",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Royal School of Needlework",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Hand embroidery from a historic school",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Voces8",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Choral singing of the highest quality",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The King's Singers",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Ensemble singing across six centuries",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "London Symphony Orchestra",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Performances and instrument lessons from players",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Berliner Philharmoniker",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Concerts and interviews from Berlin",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Philharmonia Orchestra",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Films introducing instruments and works",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "TwoSet Violin",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Classical musicians joking with real knowledge",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Tonebase Piano",
+  "topics": [
+   "classical-music",
+   "music-theory"
+  ],
+  "reason": "Concert pianists teach great works",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Josh Wright",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "A concert pianist's careful lessons",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Nahre Sol",
+  "topics": [
+   "classical-music",
+   "music-theory"
+  ],
+  "reason": "Composer-pianist breaks down styles",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Voices of Music",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Early music on original instruments",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Brandon Acker",
+  "topics": [
+   "classical-music",
+   "instrument-making"
+  ],
+  "reason": "Lutes and early guitars introduced",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rob Scallon",
+  "topics": [
+   "instrument-making",
+   "music-theory"
+  ],
+  "reason": "Learning unusual instruments from experts",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rick Beato",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Why great songs work, with interviews",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jacob Collier",
+  "topics": [
+   "music-theory",
+   "jazz"
+  ],
+  "reason": "Harmony explored at high speed",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Open Studio",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Jazz piano lessons from working players",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jens Larsen",
+  "topics": [
+   "jazz",
+   "music-theory"
+  ],
+  "reason": "Jazz guitar theory in clear steps",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Emmet Cohen",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Live jazz sessions with great players",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Smalls Jazz Club",
+  "topics": [
+   "jazz"
+  ],
+  "reason": "Live sets from a New York jazz club",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jazz Duets",
+  "topics": [
+   "jazz",
+   "music-theory"
+  ],
+  "reason": "Jazz practice ideas explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Polyphonic",
+  "topics": [
+   "music-theory",
+   "film"
+  ],
+  "reason": "Essays on albums and songwriters",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Trash Theory",
+  "topics": [
+   "music-theory",
+   "history"
+  ],
+  "reason": "The making and influence of songs",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "NPR Music",
+  "topics": [
+   "folk-music",
+   "jazz"
+  ],
+  "reason": "Small desk concerts from every tradition",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rosa String Works",
+  "topics": [
+   "instrument-making",
+   "restoration"
+  ],
+  "reason": "Violins and guitars repaired with humour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "StewMac",
+  "topics": [
+   "instrument-making"
+  ],
+  "reason": "Guitar building and repair techniques",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Leaf by Leaf",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Deep reading of difficult novels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Steve Donoghue",
+  "topics": [
+   "literature"
+  ],
+  "reason": "A lifelong critic talks books daily",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Benjamin McEvoy",
+  "topics": [
+   "literature",
+   "poetry"
+  ],
+  "reason": "Close reading of great books",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Eric Karl Anderson",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Thoughtful reviews of new fiction",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The British Library",
+  "topics": [
+   "literature",
+   "history"
+  ],
+  "reason": "Curators on manuscripts and writers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Folger Shakespeare Library",
+  "topics": [
+   "theatre",
+   "literature"
+  ],
+  "reason": "Shakespeare research and performance",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "London Review of Books",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Conversations and lectures",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Academy of American Poets",
+  "topics": [
+   "poetry"
+  ],
+  "reason": "Poets reading and talking about craft",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Philosophize This!",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Podcast introductions to major thinkers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Gregory B. Sadler",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Patient lectures on core philosophy texts",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Wireless Philosophy",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Short lessons by academic philosophers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jeffrey Kaplan",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "A philosophy lecturer at a clear board",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Kane B",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Careful analytic philosophy lectures",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Majesty of Reason",
+  "topics": [
+   "philosophy"
+  ],
+  "reason": "Detailed arguments discussed fairly",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Unsolicited Advice",
+  "topics": [
+   "philosophy",
+   "literature"
+  ],
+  "reason": "Applying philosophers to ordinary life",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Seekers of Unity",
+  "topics": [
+   "philosophy",
+   "anthropology"
+  ],
+  "reason": "Mysticism studied across traditions",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "ESOTERICA",
+  "topics": [
+   "anthropology",
+   "history"
+  ],
+  "reason": "Academic history of esoteric ideas",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "SprouTs",
+  "topics": [
+   "psychology"
+  ],
+  "reason": "Animated learning theory",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "ILoveLanguages!",
+  "topics": [
+   "linguistics"
+  ],
+  "reason": "Samples of the world's languages",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Wikitongues",
+  "topics": [
+   "linguistics",
+   "anthropology"
+  ],
+  "reason": "Speakers of endangered languages",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Money & Macro",
+  "topics": [
+   "economics"
+  ],
+  "reason": "A trained economist explains policy",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Patrick Boyle",
+  "topics": [
+   "economics"
+  ],
+  "reason": "Dry, informed finance and history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Asianometry",
+  "topics": [
+   "economics",
+   "electronics"
+  ],
+  "reason": "Semiconductor and Asian business history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Usagi Electric",
+  "topics": [
+   "electronics",
+   "computing"
+  ],
+  "reason": "Building computers from vacuum tubes",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Adrian's Digital Basement",
+  "topics": [
+   "electronics",
+   "restoration"
+  ],
+  "reason": "Old computers repaired live",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Nostalgia Nerd",
+  "topics": [
+   "computing",
+   "history"
+  ],
+  "reason": "Computer history with dry humour",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Core Dumped",
+  "topics": [
+   "computing"
+  ],
+  "reason": "Operating system ideas explained visually",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Dave's Garage",
+  "topics": [
+   "computing",
+   "electronics"
+  ],
+  "reason": "A retired Windows engineer explains systems",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Skip Intro",
+  "topics": [
+   "film"
+  ],
+  "reason": "Television as social history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Lindsay Ellis",
+  "topics": [
+   "film",
+   "theatre"
+  ],
+  "reason": "Long, well-argued film essays",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Now You See It",
+  "topics": [
+   "film"
+  ],
+  "reason": "Visual storytelling ideas",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Royal Ocean Film Society",
+  "topics": [
+   "film"
+  ],
+  "reason": "Quiet essays on overlooked films",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Accented Cinema",
+  "topics": [
+   "film"
+  ],
+  "reason": "International film discussed with context",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "kaptainkristian",
+  "topics": [
+   "film",
+   "animation"
+  ],
+  "reason": "Beautifully made film essays",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Like Stories of Old",
+  "topics": [
+   "film",
+   "philosophy"
+  ],
+  "reason": "Film and philosophy together",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "CinemaTyler",
+  "topics": [
+   "film"
+  ],
+  "reason": "Deep production histories of great films",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "In Depth Cine",
+  "topics": [
+   "film",
+   "photography"
+  ],
+  "reason": "Cinematographers' choices explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Wolfcrow",
+  "topics": [
+   "film",
+   "photography"
+  ],
+  "reason": "Cinematography explained thoughtfully",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Criterion Collection",
+  "topics": [
+   "film"
+  ],
+  "reason": "Filmmakers on the films they love",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "American Theatre Wing",
+  "topics": [
+   "theatre"
+  ],
+  "reason": "How theatre professionals do their jobs",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Alvin Ailey American Dance Theater",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Performances by a landmark company",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Australian Ballet",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Rehearsal films and performances",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Nederlands Dans Theater",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Contemporary dance performances",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "World Ballet Day",
+  "topics": [
+   "dance"
+  ],
+  "reason": "Company classes from around the world",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jim Henson Company",
+  "topics": [
+   "puppetry",
+   "film"
+  ],
+  "reason": "Puppets and the people who make them",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Little Angel Theatre",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "Puppet making and shows from London",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jamie Windsor",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Photography ideas and essays",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Faizal Westcott",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Street photography in practice",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mark Denney",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Landscape photography teaching",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Nigel Danson",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Landscape photography in the field",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Micael Widell",
+  "topics": [
+   "photography",
+   "insects"
+  ],
+  "reason": "Macro photography of insects",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Morten Hilmer",
+  "topics": [
+   "photography",
+   "wildlife"
+  ],
+  "reason": "Silent wildlife photography in Denmark",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Simon Baxter",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Woodland photography and quiet",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ted Forbes",
+  "topics": [
+   "photography"
+  ],
+  "reason": "Photographers and their work",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Royal Observatory Greenwich",
+  "topics": [
+   "astronomy"
+  ],
+  "reason": "Astronomers explain the night sky",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "AstroBackyard",
+  "topics": [
+   "astronomy",
+   "photography"
+  ],
+  "reason": "Photographing the night sky at home",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Cuiv, The Lazy Geek",
+  "topics": [
+   "astronomy",
+   "photography"
+  ],
+  "reason": "Astrophotography from the city",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Paul Dinning Wildlife",
+  "topics": [
+   "birds",
+   "wildlife"
+  ],
+  "reason": "Long unhurried bird films from Cornwall",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "A Shot of Wildlife",
+  "topics": [
+   "wildlife"
+  ],
+  "reason": "British wildlife species explained",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Natural History Museum",
+  "topics": [
+   "biology",
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Museum scientists on their specimens",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "American Museum of Natural History",
+  "topics": [
+   "biology",
+   "dinosaurs",
+   "astronomy"
+  ],
+  "reason": "Curators explain research and fossils",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Smithsonian National Museum of Natural History",
+  "topics": [
+   "biology",
+   "geology"
+  ],
+  "reason": "Scientists talk about collections",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Woods Hole Oceanographic Institution",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Ocean research from the scientists",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "NOAA Ocean Exploration",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Deep-sea dives with commentary",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Schmidt Ocean",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Live sea-floor exploration",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Jonathan Bird's Blue World",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Underwater films for curious people",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Deep Marine Scenes",
+  "topics": [
+   "oceans"
+  ],
+  "reason": "Sea creatures described with care",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Plant One On Me",
+  "topics": [
+   "botany",
+   "gardening"
+  ],
+  "reason": "Long visits with plant experts",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Royal Botanic Garden Edinburgh",
+  "topics": [
+   "botany",
+   "fungi"
+  ],
+  "reason": "Botanists at work in Edinburgh",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "British Geological Survey",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Geologists explain British rocks",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Royal Tyrrell Museum",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Lectures from a dinosaur museum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Raptor Chatter",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "A palaeontology student explains fossils",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ordnance Survey",
+  "topics": [
+   "geography"
+  ],
+  "reason": "Map reading and mapping",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Royal Geographical Society",
+  "topics": [
+   "geography",
+   "travel"
+  ],
+  "reason": "Explorers and geographers talk",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bald Explorer",
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "reason": "Walking through English local history",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Geowizard",
+  "topics": [
+   "travel",
+   "geography"
+  ],
+  "reason": "Crossing countries in straight lines",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Harmen Hoek",
+  "topics": [
+   "travel",
+   "photography"
+  ],
+  "reason": "Silent hiking films in mountains",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Premodernist",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@premodernist_history"
+ },
+ {
+  "name": "Imparter",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@imparter9337"
+ },
+ {
+  "name": "Peter Dibble",
+  "topics": [
+   "history",
+   "urban-design"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PeterDibble0"
+ },
+ {
+  "name": "Alliterative",
+  "topics": [
+   "linguistics",
+   "history"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@Alliterative"
+ },
+ {
+  "name": "52 Miniatures",
+  "topics": [
+   "painting",
+   "sculpture"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@52Miniatures"
+ },
+ {
+  "name": "Boylei Hobby Time",
+  "topics": [
+   "painting",
+   "sculpture"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@Boylei"
+ },
+ {
+  "name": "Cookin' with Congress",
+  "topics": [
+   "cooking",
+   "history"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@cookinwithcongress"
+ },
+ {
+  "name": "Straybob",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@straybob4488"
+ },
+ {
+  "name": "Greg McCahon",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@GregMcCahon"
+ },
+ {
+  "name": "The Story of B",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@BertBoute"
+ },
+ {
+  "name": "A Film in 3 Minutes",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@MrStillSmiling"
+ },
+ {
+  "name": "meeptop",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@meeptop"
+ },
+ {
+  "name": "Physics for the Birds",
+  "topics": [
+   "physics",
+   "maths"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@physicsforthebirds"
+ },
+ {
+  "name": "Guitar Making with Chris Reynolds",
+  "topics": [
+   "instrument-making",
+   "woodworking"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@chrisreynoldsguitarmaking"
+ },
+ {
+  "name": "Swegle Studios",
+  "topics": [
+   "weather",
+   "history"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mr Volt",
+  "topics": [
+   "engineering",
+   "electronics"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@MrVolt"
+ },
+ {
+  "name": "This Place",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@ThisPlaceChannel"
+ },
+ {
+  "name": "The History Underground",
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@TheHistoryUnderground"
+ },
+ {
+  "name": "bigstackD Casting",
+  "topics": [
+   "metalwork"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ed Pratt",
+  "topics": [
+   "travel"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@EdPratt"
+ },
+ {
+  "name": "Dr. Fatima",
+  "topics": [
+   "physics",
+   "astronomy"
+  ],
+  "reason": "Recommended on Tildes for its small, well-made videos",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@dr.fatima"
+ },
+ {
+  "name": "Study of Antiquity and the Middle Ages",
+  "topics": [
+   "history",
+   "ancient-world"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Elina Charatsidou",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Design Theory",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Fandabi Dozi",
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Atun-Shei Films",
+  "topics": [
+   "history",
+   "film"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Poe's Sketchbook",
+  "topics": [
+   "animation"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Just Have a Think",
+  "topics": [
+   "engineering",
+   "weather"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "James Lee animation",
+  "topics": [
+   "animation"
+  ],
+  "reason": "Recommended on Lemmy among smaller channels",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Dan Carlin",
+  "topics": [
+   "history"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/dancarlinpodcaster"
+ },
+ {
+  "name": "Kyle.Engineers",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/KYLEDRIVES"
+ },
+ {
+  "name": "NightHawkInLight",
+  "topics": [
+   "engineering",
+   "physics"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/Nighthawkinlight"
+ },
+ {
+  "name": "Paul Davids",
+  "topics": [
+   "music-theory"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/PaulDavids"
+ },
+ {
+  "name": "Peter Brown",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/kludge1977"
+ },
+ {
+  "name": "ProjectsInFlight",
+  "topics": [
+   "electronics"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@projectsinflight"
+ },
+ {
+  "name": "Sabine Hossenfelder",
+  "topics": [
+   "physics"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/SabineHossenfelder"
+ },
+ {
+  "name": "Xyla Foxlin",
+  "topics": [
+   "engineering"
+  ],
+  "reason": "Recommended in a public list of educational channels",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@xylafoxlin"
+ },
+ {
+  "name": "Noreen Crone-Findlay",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ashford Wheels and Looms",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Schacht Spindle",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Rebecca Mezoff",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Durham Weaver",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Mirrix Looms",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Marion Verloop",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "weavewithpat",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Heroic acorn",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Weaving Loom",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Yarnworker",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "rigidheddleweaving",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "TheUnusualPear",
+  "topics": [
+   "textiles",
+   "woodworking"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Marie Pedrigal",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Recommended on the Feedspot weaving list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Fiber with Friends",
+  "topics": [
+   "textiles"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCel1BpHai5DeDM3ZQN274Aw"
+ },
+ {
+  "name": "Wildcraft Dyeing",
+  "topics": [
+   "textiles",
+   "botany"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Delphi Glass Creativity Center",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Recommended on the Feedspot glass art list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Revere Glass",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Recommended on the Feedspot glass art list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Torch Talk",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Recommended on the Feedspot glass art list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Glasscraft",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Recommended on the Feedspot glass art list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "LIULI Crystal Art",
+  "topics": [
+   "glass",
+   "sculpture"
+  ],
+  "reason": "Recommended on the Feedspot glass art list",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Glassblowing with Grant Garmezy",
+  "topics": [
+   "glass",
+   "sculpture"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Crazy Glass Lady",
+  "topics": [
+   "glass"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Repivot22",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Chronoglide Watchmaking",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "JD Richard",
+  "topics": [
+   "clocks",
+   "metalwork"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Tommy Jobson",
+  "topics": [
+   "clocks",
+   "restoration"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Richard Perrett Watchmaker",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Al Takatsch",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Red Dead Restoration",
+  "topics": [
+   "clocks",
+   "restoration"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Vintage Watch Services",
+  "topics": [
+   "clocks",
+   "restoration"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": "https://www.youtube.com/c/VintageWatchServices"
+ },
+ {
+  "name": "Magic of Wheels",
+  "topics": [
+   "clocks"
+  ],
+  "reason": "Recommended on the Watch Repair Talk forum",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCvAf6zeSd3lQ3gUvmyV00Ag"
+ },
+ {
+  "name": "DAS Bookbinding",
+  "topics": [
+   "literature",
+   "restoration"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Four Keys Book Arts",
+  "topics": [
+   "literature",
+   "restoration"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Robert O'Brien",
+  "topics": [
+   "instrument-making",
+   "woodworking"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Davide Sora",
+  "topics": [
+   "instrument-making"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "The Art of Lutherie",
+  "topics": [
+   "instrument-making"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Ant Lab",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended on the iNaturalist forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Moth Week",
+  "topics": [
+   "insects"
+  ],
+  "reason": "Recommended on the iNaturalist forum",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCqD5RdgPC-72Ke0KHoTqU1w"
+ },
+ {
+  "name": "Entomology Animated",
+  "topics": [
+   "insects",
+   "animation"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Stephen Axford",
+  "topics": [
+   "fungi",
+   "photography"
+  ],
+  "reason": "Recommended on the iNaturalist forum",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Old Man of the Woods",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "North Spore",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@NorthSpore"
+ },
+ {
+  "name": "Mushroom Wonderland",
+  "topics": [
+   "fungi"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Clint's Reptiles",
+  "topics": [
+   "wildlife",
+   "biology"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "CaverKeith",
+  "topics": [
+   "geology",
+   "travel"
+  ],
+  "reason": "Recommended on the Stump Cross Caverns blog",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@CaverKeith"
+ },
+ {
+  "name": "Derek Bristol",
+  "topics": [
+   "geology",
+   "travel"
+  ],
+  "reason": "Recommended on the Stump Cross Caverns blog",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@DerekBristol"
+ },
+ {
+  "name": "GEO GIRL",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Recommended on the Stump Cross Caverns blog",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@GEOGIRL"
+ },
+ {
+  "name": "The Yorkshire Fossil Hunter",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the Stump Cross Caverns blog",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@TheYorkshireFossilHunter"
+ },
+ {
+  "name": "Lyme Regis Fossils",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the Stump Cross Caverns blog",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@LymeRegisFossils"
+ },
+ {
+  "name": "Yorkshire Fossils",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@YorkshireFossils"
+ },
+ {
+  "name": "TREY the Explainer",
+  "topics": [
+   "dinosaurs",
+   "mythology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@TREYtheExplainer"
+ },
+ {
+  "name": "Mamlambo Fossils",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@MamlamboFossils"
+ },
+ {
+  "name": "Dane Pavitt",
+  "topics": [
+   "dinosaurs",
+   "animation"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@DanePavitt"
+ },
+ {
+  "name": "Paleo Analysis",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@PaleoAnalysis"
+ },
+ {
+  "name": "PaleoCris",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@PaleoCris"
+ },
+ {
+  "name": "Forgotten Fossils",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@ForgottenFossils"
+ },
+ {
+  "name": "Digging Science",
+  "topics": [
+   "dinosaurs",
+   "geology"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@DiggingScience"
+ },
+ {
+  "name": "Henry the PaleoGuy",
+  "topics": [
+   "dinosaurs"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@HenrythePaleoGuy"
+ },
+ {
+  "name": "Nature's Compendium",
+  "topics": [
+   "dinosaurs",
+   "animation"
+  ],
+  "reason": "Recommended on the YTubeInfluencers palaeontology list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@NaturesCompendium"
+ },
+ {
+  "name": "hugefloods",
+  "topics": [
+   "geology"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCJzgDS6e4qCckIywGxCyvgw"
+ },
+ {
+  "name": "Ahya's Cottage",
+  "topics": [
+   "literature",
+   "drawing"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@ahyascottage"
+ },
+ {
+  "name": "Jean's Thoughts",
+  "topics": [
+   "literature",
+   "ancient-world"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@jeansthoughts"
+ },
+ {
+  "name": "Spinster's Library",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@spinsterslibrary"
+ },
+ {
+  "name": "Ben Reads Good",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@benreadsgood"
+ },
+ {
+  "name": "Gem of Books",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@gemofbooks"
+ },
+ {
+  "name": "Supposedly Fun",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@supposedlyfun"
+ },
+ {
+  "name": "Brett's Book Stack",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@brettsbookstack"
+ },
+ {
+  "name": "Hardy's Books",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@hardysbooks"
+ },
+ {
+  "name": "Library of a Viking",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@libraryofaviking"
+ },
+ {
+  "name": "Kalanadi",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@kalanadi"
+ },
+ {
+  "name": "abookolive",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@abookolive"
+ },
+ {
+  "name": "My Reading Life",
+  "topics": [
+   "literature"
+  ],
+  "reason": "Recommended on the Bookishly Delightful newsletter",
+  "tier": "listed",
+  "url": "https://www.youtube.com/@myreadinglife8816"
+ },
+ {
+  "name": "The Lute Society",
+  "topics": [
+   "classical-music",
+   "instrument-making"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Gotham Early Music Scene",
+  "topics": [
+   "classical-music"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Puppet Tears",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Bob Baker Marionette Theater",
+  "topics": [
+   "puppetry"
+  ],
+  "reason": "Found through a search for niche makers",
+  "tier": "listed",
+  "url": null
+ },
+ {
+  "name": "Uri Tuchman",
+  "topics": [
+   "metalwork",
+   "clocks"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCHsqqRjziUaMwZgQZHw-n1w"
+ },
+ {
+  "name": "Illinois EnergyProf",
+  "topics": [
+   "engineering",
+   "physics"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCKH_iLhhkTyt8Dk4dmeCQ9w"
+ },
+ {
+  "name": "Luke Towan",
+  "topics": [
+   "sculpture",
+   "trains"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCjRkUtHQ774mTg1vrQ6uA5A"
+ },
+ {
+  "name": "The Tank Museum",
+  "topics": [
+   "history",
+   "engineering"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UChl-XKVVBAzoEVsnbOfpcqw"
+ },
+ {
+  "name": "Channel Criswell",
+  "topics": [
+   "film"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCL5kBJmBUVFLYBDiSiK1VDw"
+ },
+ {
+  "name": "Ian Hubert",
+  "topics": [
+   "film",
+   "animation"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCbmxZRQk-X0p-TOxd6PEYJA"
+ },
+ {
+  "name": "Dwell",
+  "topics": [
+   "architecture"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCKdTgHHnrxr4idSp99Yo0fQ"
+ },
+ {
+  "name": "Japanology",
+  "topics": [
+   "anthropology",
+   "travel"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCd4V3I7nYybm4nKwONcOSdA"
+ },
+ {
+  "name": "Shango066",
+  "topics": [
+   "electronics",
+   "restoration"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/shango066"
+ },
+ {
+  "name": "Mustie1",
+  "topics": [
+   "restoration",
+   "engineering"
+  ],
+  "reason": "Recommended on the Hacker News channel thread",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/mustie1"
+ },
+ {
+  "name": "Izzy Swan",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended on the Cool Tools maker list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/rusticman1973"
+ },
+ {
+  "name": "Tom Fidgen Unplugged Workshop",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended on the Cool Tools maker list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/tomfidgen"
+ },
+ {
+  "name": "Kyle Toth",
+  "topics": [
+   "woodworking"
+  ],
+  "reason": "Recommended on the Cool Tools maker list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCn_4fr5sKRorFuq479M7Kig"
+ },
+ {
+  "name": "Hamster Miniature Studio 2",
+  "topics": [
+   "sculpture"
+  ],
+  "reason": "Recommended on the Cool Tools maker list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/channel/UCseOe3MfK8d2IjK2NoEpnaA"
+ },
+ {
+  "name": "Kaplamino",
+  "topics": [
+   "physics",
+   "engineering"
+  ],
+  "reason": "Recommended on the Cool Tools maker list",
+  "tier": "listed",
+  "url": "https://www.youtube.com/user/Kaplamino"
+ }
+]

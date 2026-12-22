@@ -9,7 +9,28 @@
       :class="applyHiddenLabels"
     >
       <router-link
-        class="navOption topNavOption mobileShow "
+        class="navOption topNavOption"
+        role="button"
+        to="/today"
+        :title="$t('Picks.Today')"
+      >
+        <div
+          class="thumbnailContainer"
+        >
+          <FontAwesomeIcon
+            :icon="['fas', 'sun']"
+            class="navIcon"
+            :class="applyNavIconExpand"
+          />
+        </div>
+        <p
+          class="navLabel"
+        >
+          {{ $t('Picks.Today') }}
+        </p>
+      </router-link>
+      <router-link
+        class="navOption "
         role="button"
         to="/subscriptions"
         :title="$t('Subscriptions.Subscriptions')"
@@ -26,20 +47,20 @@
         <p
           class="navLabel"
         >
-          {{ $t("Subscriptions.Subscriptions") }}
+          {{ $t('Subscriptions.Subscriptions') }}
         </p>
       </router-link>
       <router-link
-        class="navOption mobileHidden"
+        class="navOption "
         role="button"
-        to="/subscribedchannels"
-        :title="$t('Channels.Channels')"
+        to="/library"
+        :title="$t('Picks.Library')"
       >
         <div
           class="thumbnailContainer"
         >
           <FontAwesomeIcon
-            :icon="['fas', 'user-check']"
+            :icon="['fas', 'book-open']"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -47,100 +68,11 @@
         <p
           class="navLabel"
         >
-          {{ $t("Channels.Channels") }}
+          {{ $t('Picks.Library') }}
         </p>
       </router-link>
       <router-link
-        v-if="SUPPORTS_LOCAL_API && !hideTrendingVideos && (backendFallback || backendPreference === 'local')"
-        class="navOption mobileHidden"
-        role="button"
-        to="/trending"
-        :title="$t('Trending.Trending')"
-      >
-        <div
-          class="thumbnailContainer"
-        >
-          <FontAwesomeIcon
-            :icon="['fas', 'fire']"
-            class="navIcon"
-            :class="applyNavIconExpand"
-          />
-        </div>
-        <p
-          class="navLabel"
-        >
-          {{ $t("Trending.Trending") }}
-        </p>
-      </router-link>
-      <router-link
-        v-if="!hidePopularVideos && (backendFallback || backendPreference === 'invidious')"
-        class="navOption mobileHidden"
-        role="button"
-        to="/popular"
-        :title="$t('Most Popular')"
-      >
-        <div
-          class="thumbnailContainer"
-        >
-          <FontAwesomeIcon
-            :icon="['fas', 'users']"
-            class="navIcon"
-            :class="applyNavIconExpand"
-          />
-        </div>
-        <p
-          class="navLabel"
-        >
-          {{ $t("Most Popular") }}
-        </p>
-      </router-link>
-      <router-link
-        v-if="!hidePlaylists"
-        class="navOption mobileShow"
-        role="button"
-        to="/userplaylists"
-        :title="$t('Playlists')"
-      >
-        <div
-          class="thumbnailContainer"
-        >
-          <FontAwesomeIcon
-            :icon="['fas', 'list']"
-            class="navIcon"
-            :class="applyNavIconExpand"
-          />
-        </div>
-        <p
-          class="navLabel"
-        >
-          {{ $t("Playlists") }}
-        </p>
-      </router-link>
-      <SideNavMoreOptions />
-      <router-link
-        class="navOption mobileShow"
-        role="button"
-        to="/history"
-        :title="historyTitle"
-      >
-        <div
-          class="thumbnailContainer"
-        >
-          <FontAwesomeIcon
-            :icon="['fas', 'history']"
-            class="navIcon"
-            :class="applyNavIconExpand"
-          />
-        </div>
-        <p
-          class="navLabel"
-        >
-          {{ $t("History.History") }}
-        </p>
-      </router-link>
-      <hr>
-      <router-link
-        class="navOption mobileShow smallMobileOnlyHidden"
+        class="navOption lastNavOption"
         role="button"
         to="/settings"
         :title="settingsTitle"
@@ -178,10 +110,10 @@
         <p
           class="navLabel"
         >
-          {{ $t("About.About") }}
+          {{ $t('About.About') }}
         </p>
       </router-link>
-      <hr>
+      <hr v-if="activeSubscriptions.length > 0 && !hideActiveSubscriptions">
       <div
         v-if="!hideActiveSubscriptions"
         class="mobileHidden"
@@ -233,7 +165,6 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
-import SideNavMoreOptions from '../SideNavMoreOptions/SideNavMoreOptions.vue'
 
 import store from '../../store/index'
 
@@ -243,16 +174,9 @@ import { KeyboardShortcuts } from '../../../constants'
 
 const { locale, t } = useI18n()
 
-const SUPPORTS_LOCAL_API = process.env.SUPPORTS_LOCAL_API
-
 /** @type {import('vue').ComputedRef<boolean>} */
 const isOpen = computed(() => {
   return store.getters.getExpandSideBar
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => {
-  return store.getters.getBackendFallback
 })
 
 /** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
@@ -297,21 +221,6 @@ const activeSubscriptions = computed(() => {
 })
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const hidePopularVideos = computed(() => {
-  return store.getters.getHidePopularVideos
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hidePlaylists = computed(() => {
-  return store.getters.getHidePlaylists
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideTrendingVideos = computed(() => {
-  return store.getters.getHideTrendingVideos
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const hideActiveSubscriptions = computed(() => {
   return store.getters.getHideActiveSubscriptions
 })
@@ -331,17 +240,6 @@ const applyHiddenLabels = computed(() => {
   return {
     hiddenLabels: hideText.value
   }
-})
-
-const historyTitle = computed(() => {
-  const shortcut = process.platform === 'darwin'
-    ? KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY_MAC
-    : KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY
-
-  return localizeAndAddKeyboardShortcutToActionTitle(
-    t('History.History'),
-    shortcut
-  )
 })
 
 const settingsTitle = computed(() => {

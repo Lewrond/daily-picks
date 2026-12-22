@@ -3,6 +3,7 @@ import { randomArrayItem } from './utils'
 // When adding new colors here,
 // remember to update the name translations in `src/renderer/composables/colors.js`
 export const colors = [
+  { name: 'ReadingRoom', value: '#0b5d66' },
   { name: 'Red', value: '#d50000' },
   { name: 'Pink', value: '#C51162' },
   { name: 'Purple', value: '#AA00FF' },

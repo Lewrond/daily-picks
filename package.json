@@ -26,6 +26,7 @@
     "build-release:x64": "node _scripts/build.mjs x64",
     "build-release:arm64": "node _scripts/build.mjs arm64",
     "build-release:x64-arm64": "node _scripts/build.mjs x64 arm64",
+    "resolve-channels": "node _scripts/resolveChannels.mjs",
     "clean": "node _scripts/clean.mjs",
     "debug": "node _scripts/dev-runner.js --remote-debug",
     "dev": "node _scripts/dev-runner.js",

@@ -35,10 +35,10 @@ export function translateWindowTitle(title) {
       return i18n.global.t('Subscriptions.Subscriptions')
     case 'Channels':
       return i18n.global.t('Channels.Title')
-    case 'Trending':
-      return i18n.global.t('Trending.Trending')
-    case 'Most Popular':
-      return i18n.global.t('Most Popular')
+    case 'Today':
+      return i18n.global.t('Picks.Today')
+    case 'Library':
+      return i18n.global.t('Picks.Library')
     case 'Your Playlists':
       return i18n.global.t('User Playlists.Your Playlists')
     case 'History':

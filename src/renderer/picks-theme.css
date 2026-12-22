@@ -1,0 +1,121 @@
+/* The Reading room look. Loaded after themes.css, so it replaces FreeTube's own light and dark themes. */
+
+:root {
+  --font-body: libron, georgia, serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 56px;
+  --radius: 8px;
+  --radius-large: 12px;
+}
+
+.system[data-system-theme*='light'],
+.light {
+  --logo-icon: url('../../_icons/iconReadingRoomLight.svg');
+  --logo-text: url('../../_icons/textReadingRoomLight.svg');
+  --logo-primary-color: #0b5d66;
+  --logo-tertiary-color: #15181c;
+  --side-nav-current-color: #0b5d66;
+  --side-nav-current-text-color: #fff;
+  --primary-text-color: #15181c;
+  --secondary-text-color: #3b434b;
+  --tertiary-text-color: #555d66;
+  --primary-shadow-color: transparent;
+  --title-color: #15181c;
+  --bg-color: #fff;
+  --favorite-icon-color: #0b5d66;
+  --card-bg-color: #fff;
+  --secondary-card-bg-color: #f2f4f5;
+  --scrollbar-color: #c3cacf;
+  --scrollbar-color-hover: #98a2aa;
+  --side-nav-color: #f2f4f5;
+  --side-nav-hover-color: #e3e7ea;
+  --side-nav-active-color: #d3dade;
+  --search-bar-color: #f2f4f5;
+  --picks-accent: #0b5d66;
+  --picks-on-accent: #fff;
+  --picks-line: #c3cacf;
+  --picks-panel: #f2f4f5;
+}
+
+.system[data-system-theme*='dark'],
+.dark {
+  --logo-icon: url('../../_icons/iconReadingRoomDark.svg');
+  --logo-text: url('../../_icons/textReadingRoomDark.svg');
+  --logo-primary-color: #83cbd0;
+  --logo-tertiary-color: #eceff1;
+  --side-nav-current-color: #83cbd0;
+  --side-nav-current-text-color: #0f1a1c;
+  --primary-text-color: #eceff1;
+  --secondary-text-color: #cdd4d9;
+  --tertiary-text-color: #a9b2ba;
+  --primary-shadow-color: transparent;
+  --title-color: #eceff1;
+  --bg-color: #14171a;
+  --favorite-icon-color: #83cbd0;
+  --card-bg-color: #14171a;
+  --secondary-card-bg-color: #1f2428;
+  --scrollbar-color: #454d54;
+  --scrollbar-color-hover: #6b757d;
+  --side-nav-color: #1f2428;
+  --side-nav-hover-color: #2a3035;
+  --side-nav-active-color: #353c42;
+  --search-bar-color: #1f2428;
+  --picks-accent: #83cbd0;
+  --picks-on-accent: #0f1a1c;
+  --picks-line: #454d54;
+  --picks-panel: #1f2428;
+}
+
+/* FreeTube's other themes have no picks tokens of their own, so they borrow from their main colors */
+body {
+  --picks-accent: rgb(var(--accent-color-rgb));
+  --picks-on-accent: var(--text-with-accent-color);
+  --picks-line: var(--scrollbar-color);
+  --picks-panel: var(--side-nav-color);
+
+  font-family: var(--font-body);
+}
+
+.mainReadingRoom {
+  --primary-color: var(--picks-accent);
+  --primary-color-hover: var(--picks-accent);
+  --primary-color-active: var(--picks-accent);
+  --text-with-main-color: var(--picks-on-accent);
+  --logo-icon-bar-color: var(--logo-icon);
+  --logo-text-bar-color: var(--logo-text);
+}
+
+.secReadingRoom {
+  --accent-color-rgb: 11 93 102;
+  --accent-color: var(--picks-accent);
+  --accent-color-hover: var(--picks-accent);
+  --accent-color-active: var(--picks-accent);
+  --accent-color-light: var(--picks-panel);
+  --accent-color-visited: var(--tertiary-text-color);
+  --text-with-accent-color: var(--picks-on-accent);
+}
+
+.dark.secReadingRoom,
+.system[data-system-theme*='dark'].secReadingRoom {
+  --accent-color-rgb: 131 203 208;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

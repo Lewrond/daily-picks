@@ -1,3 +1,4 @@
+import PickWorthPrompt from '../../components/PickWorthPrompt/PickWorthPrompt.vue'
 import { defineComponent, shallowRef } from 'vue'
 import { isNavigationFailure, NavigationFailureType } from 'vue-router'
 import { mapActions, mapMutations } from 'vuex'
@@ -73,6 +74,7 @@ export default defineComponent({
     'ft-shaka-video-player': FtShakaVideoPlayer,
     'watch-video-info': WatchVideoInfo,
     'watch-video-chapters': WatchVideoChapters,
+    PickWorthPrompt,
     'watch-video-description': WatchVideoDescription,
     CommentSection,
     'watch-video-live-chat': WatchVideoLiveChat,
@@ -168,6 +170,7 @@ export default defineComponent({
       blockVideoAutoplay: false,
       autoplayInterruptionTimeout: null,
       playabilityStatus: '',
+      playbackProgress: 0,
       totalAdTimeSeconds: 0,
       adEndTimeUnixMs: 0,
 
@@ -435,6 +438,7 @@ export default defineComponent({
       this.vrProjection = null
       this.recommendedVideos = []
       this.playabilityStatus = ''
+      this.playbackProgress = 0
       this.adEndTimeUnixMs = 0
       this.errorMessage = null
       this.thumbnailOnly = false
@@ -526,6 +530,7 @@ export default defineComponent({
           // Private videos cannot be played in FreeTube, as they require to be logged as the owner of the video
           // so there is no point continuing or trying any other backends as it will always fail
           this.errorMessage = this.t('Video.Private')
+          this.$store.dispatch('replaceUnavailablePick', this.videoId)
           this.thumbnailOnly = true
           this.thumbnail = this.getUnavailableVideoThumbnail()
           this.isLoading = false
@@ -706,6 +711,7 @@ export default defineComponent({
             // Members-only videos can only be watched while logged into a Google account that is a paid channel member
             // so there is no point trying any other backends as it will always fail
             this.errorMessage = this.t('Video.MembersOnly')
+            this.$store.dispatch('replaceUnavailablePick', this.videoId)
             this.customErrorIcon = ['fas', 'money-check-dollar']
             this.isLoading = false
             this.updateTitle()
@@ -1231,6 +1237,11 @@ export default defineComponent({
     /**
      * @param {number} currentSeconds
      */
+    handleTimeUpdate: function (currentSeconds) {
+      this.updateCurrentChapter(currentSeconds)
+      this.playbackProgress = currentSeconds / this.videoLengthSeconds
+    },
+
     updateCurrentChapter: function (currentSeconds) {
       const chapters = this.videoChapters
 

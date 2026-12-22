@@ -261,7 +261,8 @@
     inline-size: 100%;
     text-align: center;
     inset-inline-start: 0;
-    font-size: 11px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 
   .moreOption {

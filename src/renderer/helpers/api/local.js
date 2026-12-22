@@ -1078,6 +1078,20 @@ export async function getLocalChannel(id) {
 }
 
 /**
+ * The count only helps daily picks find small creators, so not finding it must never stop a channel from loading.
+ * @param {YT.Channel} channel
+ * @returns {number | null}
+ */
+function readSubscribers(channel) {
+  try {
+    const count = parseLocalSubscriberCount(parseLocalChannelHeader(channel).subscriberText)
+    return Number.isNaN(count) ? null : count
+  } catch {
+    return null
+  }
+}
+
+/**
  * @param {string} id
  */
 export async function getLocalChannelVideos(id) {
@@ -1123,6 +1137,7 @@ export async function getLocalChannelVideos(id) {
     return {
       name,
       thumbnailUrl,
+      subscribers: readSubscribers(videosTab),
       videos
     }
   } catch (error) {

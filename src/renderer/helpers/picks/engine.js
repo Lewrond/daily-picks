@@ -183,7 +183,13 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
       }
     })
 
-    const updated = { _id: doc._id, videos, medianViews: medianViews(videos), fetchedAt: now() }
+    const updated = {
+      _id: doc._id,
+      videos,
+      medianViews: medianViews(videos),
+      subscribers: response.answer?.subscribers ?? doc.subscribers ?? null,
+      fetchedAt: now()
+    }
     channelDocs.set(id, updated)
     await storage.set(updated)
   }
@@ -263,7 +269,7 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
       blocked: context.blocked,
       resting: Object.keys(feedback.resting).filter(topic => feedback.resting[topic] > now()),
       lastUsed: usage.topics,
-      available: [...new Set(channels.flatMap(({ topics }) => topics))]
+      available: [...new Set(channels.filter(({ tier }) => tier !== 'listed').flatMap(({ topics }) => topics))]
         .sort((a, b) => seededOrder(day, a) - seededOrder(day, b))
     })
 
@@ -281,13 +287,13 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
         const doc = await getChannelDoc(channel.id)
         for (const video of doc.videos) {
           if (!video.isUnavailable) {
-            candidates.push({ video, channel: { ...channel, medianViews: doc.medianViews } })
+            candidates.push({ video, channel: { ...channel, medianViews: doc.medianViews, subscribers: doc.subscribers ?? channel.subscribers ?? null } })
           }
         }
       }
 
       const hasSomething = (topic) => candidates.some(({ video, channel }) => {
-        return channel.topics.includes(topic) && !excludedVideoIds.has(video.videoId)
+        return channel.tier !== 'listed' && channel.topics.includes(topic) && !excludedVideoIds.has(video.videoId)
       })
       const wildcardTopics = wildcardOptions.filter(hasSomething).slice(0, slots.wildcards)
       const missing = slots.wildcards - wildcardTopics.length
@@ -315,7 +321,8 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
     let result
     let perTopic = 3
     for (let round = 0; round < CHANNEL_ROUNDS; round++, perTopic *= 3) {
-      await readChannelsFor([...slots.topics, ...wildcardOptions], perTopic, channels, connection, day)
+      await readChannelsFor(slots.topics, perTopic, channels, connection, day)
+      await readChannelsFor(wildcardOptions, perTopic, channels.filter(({ tier }) => tier !== 'listed'), connection, day)
       if (connection.isOffline()) { return false }
       result = await choose()
       if (!result.short) { break }
