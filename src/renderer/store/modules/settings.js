@@ -234,6 +234,7 @@ const state = {
   picksRemovedChannels: '[]',
   picksWildcardShare: 0.2,
   rediscoverDailyLimit: 5,
+  rediscoverRemovedChannels: '[]',
   picksPopularityWeight: 0.2,
   picksSetupDone: false,
   listType: 'grid',

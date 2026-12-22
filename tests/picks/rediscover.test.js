@@ -145,3 +145,16 @@ test('losing the connection halfway is tried again, but running out of videos is
   assert.equal((await few.day({ excludedVideoIds })).videos.length, 2)
   assert.equal((await few.day()).videos.length, 2)
 })
+
+test('a video that is dismissed is replaced and never comes back', async () => {
+  const world = setup()
+  const { videos } = await world.day()
+  await world.create().dismiss(videos[1].videoId)
+  const after = await world.day()
+  assert.equal(after.videos.length, 5)
+  assert.deepEqual(after.videos.slice(0, 4), videos.filter((_, index) => index !== 1))
+  for (let day = 0; day < 5; day++) {
+    world.now += DAY
+    assert.ok(!(await world.day()).videos.some(({ videoId }) => videoId === videos[1].videoId))
+  }
+})

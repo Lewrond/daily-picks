@@ -35,6 +35,8 @@
       />
     </header>
 
+    <PinnedVideos v-if="!isPast" />
+
     <p
       v-if="status === 'stale'"
       class="notice"
@@ -80,7 +82,7 @@
 
     <template v-else>
       <PickCard
-        v-for="(pick, index) in picks"
+        v-for="(pick, index) in listed"
         :key="pick.video.videoId"
         :pick="pick"
         :is-lead="index === 0"
@@ -125,6 +127,7 @@ import { useRoute, useRouter } from 'vue-router'
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
 import PickCalendar from '../../components/PickCalendar/PickCalendar.vue'
 import PickCard from '../../components/PickCard/PickCard.vue'
+import PinnedVideos from '../../components/PinnedVideos/PinnedVideos.vue'
 
 import store from '../../store/index'
 
@@ -138,6 +141,12 @@ const isCalendarOpen = ref(false)
 
 /** @type {import('vue').ComputedRef<import('../../helpers/picks/engine').Pick[]>} */
 const picks = computed(() => store.getters.getTodaysPicks)
+
+/** A pick that is pinned is already at the top of the page. */
+const listed = computed(() => {
+  const pinned = new Set(isPast.value ? [] : store.getters.getPinnedVideos.map(({ videoId }) => videoId))
+  return picks.value.filter(({ video }) => !pinned.has(video.videoId))
+})
 
 /** @type {import('vue').ComputedRef<string>} */
 const status = computed(() => store.getters.getPicksStatus)

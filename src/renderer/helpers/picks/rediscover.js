@@ -127,6 +127,18 @@ export function createRediscover({ storage, fetchArchive, wait, now, random }) {
     find,
 
     /**
+     * Takes a video out of today's set for good. The next `loadDay` finds another in its place.
+     * @param {string} videoId
+     */
+    async dismiss(videoId) {
+      const today = await storage.get(`rediscover:${dayKey(new Date(now()))}`)
+      if (today) {
+        // It stays on the list of videos already offered, so it never comes back
+        await storage.set({ ...today, videos: today.videos.filter(video => video.videoId !== videoId) })
+      }
+    },
+
+    /**
      * The videos for today. They are chosen once and saved, so they stay the same until 4 am.
      * @param {object} options
      * @param {{ id: string, name: string }[]} options.subscriptions

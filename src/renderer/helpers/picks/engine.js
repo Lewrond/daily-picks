@@ -1,4 +1,4 @@
-import { choosePicks } from './choose.js'
+import { choosePicks, isSameVideo, titleKey } from './choose.js'
 import { dayKey, seededOrder } from './day.js'
 import { allocateSlots } from './slots.js'
 import { chooseWildcardTopics } from './topics.js'
@@ -21,6 +21,7 @@ import { chooseWildcardTopics } from './topics.js'
  * @property {Set<string>} hiddenChannelIds
  * @property {Set<string>} watchedIds
  * @property {string[]} recentTopics
+ * @property {Set<string>} [pinnedIds]
  */
 
 const DAY = 24 * 60 * 60 * 1000
@@ -57,6 +58,16 @@ const DETAIL_FIELDS = [
 function medianViews(videos) {
   const views = videos.map(video => video.viewCount).filter(count => count > 0).sort((a, b) => a - b)
   return views.length === 0 ? null : views[Math.floor(views.length / 2)]
+}
+
+/**
+ * Notes that these were offered, so that they never are again.
+ * @param {{ ids: string[], titles?: string[] }} offered
+ * @param {Pick[]} picks
+ */
+function remember(offered, picks) {
+  offered.ids.push(...picks.map(({ video }) => video.videoId))
+  offered.titles = [...(offered.titles ?? []), ...picks.map(({ video }) => titleKey(video.title)).filter(Boolean)]
 }
 
 /**
@@ -313,7 +324,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
 
     const fallbackTopics = context.interests.map(({ topic }) => topic)
       .sort((a, b) => slots.credits[b] - slots.credits[a])
-    const excludedVideoIds = new Set([...context.watchedIds, ...offered.ids])
+    const excludedVideoIds = new Set([...context.watchedIds, ...(context.pinnedIds ?? []), ...offered.ids])
     const usedToday = context.limit > 0 ? dayDoc.picks.map(({ channelId }) => channelId) : []
     const recentChannelIds = new Set(Object.keys(recent.channels).filter(id => {
       return Date.parse(day) - Date.parse(recent.channels[id]) <= RECENT_CHANNEL_DAYS * DAY
@@ -348,6 +359,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
         fallbackTopics,
         blocked: context.blocked,
         excludedVideoIds,
+        excludedTitles: new Set([...(offered.titles ?? []), ...dayDoc.picks.map(({ video }) => titleKey(video.title))].filter(Boolean)),
         subscribedIds: context.subscribedIds,
         hiddenChannelIds: new Set([...context.hiddenChannelIds, ...feedback.hiddenChannels, ...usedToday]),
         recentChannelIds,
@@ -391,7 +403,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       recent.channels[channelId] = day
       usage.topics[topic] = day
     }
-    offered.ids.push(...result.picks.map(({ video }) => video.videoId))
+    remember(offered, result.picks)
 
     await storage.set({ ...credits, topics: slots.credits })
     await storage.set(recent)
@@ -410,7 +422,9 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
    * @returns {Result}
    */
   function show(dayDoc, context, status) {
-    const visible = dayDoc.picks.filter(({ topic }) => !context.blocked.includes(topic))
+    const visible = dayDoc.picks.filter(({ topic, video }, index) => {
+      return !context.blocked.includes(topic) && !dayDoc.picks.slice(0, index).some(other => isSameVideo(other.video, video))
+    })
     const isShort = dayDoc.isShort && (context.limit === 0 || dayDoc.picks.length < context.limit)
 
     return {
@@ -456,6 +470,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
     const old = dayDoc.picks[index]
     const usable = dayDoc.reserves.filter(({ video, channelId }) => {
       return !offered.ids.includes(video.videoId) && !feedback.hiddenChannels.includes(channelId) &&
+        !(offered.titles ?? []).includes(titleKey(video.title)) &&
         channelId !== old.channelId && !dayDoc.picks.some(pick => pick.channelId === channelId)
     })
     const replacement = usable.find(({ topic }) => topic === old.topic) ??
@@ -463,7 +478,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
 
     dayDoc.picks.splice(index, 1, ...(replacement ? [replacement] : []))
     if (replacement) {
-      offered.ids.push(replacement.video.videoId)
+      remember(offered, [replacement])
       await storage.set(offered)
     } else {
       dayDoc.isShort = true

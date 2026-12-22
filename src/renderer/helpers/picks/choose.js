@@ -23,6 +23,26 @@ const RESERVE_COUNT = 10
 const LIKED = 0.65
 const STANDOUT = 0.75
 
+const MINIMUM_TITLE_LENGTH = 8
+
+/**
+ * A title without capitals, spaces and punctuation, to recognise a video that was uploaded again.
+ * @param {string} title
+ * @returns {string | null} null when it is too short to say anything
+ */
+export function titleKey(title) {
+  const key = title.toLowerCase().normalize('NFKD').replaceAll(/[^\p{L}\p{N}]/gu, '')
+  return key.length < MINIMUM_TITLE_LENGTH ? null : key
+}
+
+/**
+ * @param {Video} a
+ * @param {Video} b
+ */
+export function isSameVideo(a, b) {
+  return a.videoId === b.videoId || (titleKey(a.title) !== null && titleKey(a.title) === titleKey(b.title))
+}
+
 const isLong = ({ video }) => video.lengthSeconds > LONG_VIDEO_SECONDS
 
 /**
@@ -48,6 +68,7 @@ const isEstablished = ({ channel }) => isSmall(channel) === false
  * @param {string[]} options.fallbackTopics interests that can take over a slot nobody could fill, best first
  * @param {string[]} options.blocked
  * @param {Set<string>} options.excludedVideoIds watched or already offered
+ * @param {Set<string>} [options.excludedTitles] of videos already offered, from `titleKey`
  * @param {Set<string>} options.subscribedIds
  * @param {Set<string>} options.hiddenChannelIds
  * @param {Set<string>} [options.recentChannelIds] channels offered in the last few days
@@ -72,7 +93,9 @@ export function choosePicks(options) {
 
   /** @type {Scored[]} */
   const chosen = []
-  const isFree = (scored, ignoring) => !chosen.some(other => other !== ignoring && other.channel.id === scored.channel.id)
+  // Two channels can share one video, so a different channel is not enough
+  const clashes = (a, b) => a.channel.id === b.channel.id || isSameVideo(a.video, b.video)
+  const isFree = (scored, ignoring) => !chosen.some(other => other !== ignoring && clashes(other, scored))
 
   const fill = (topic, isWildcard) => {
     const best = rank(topic, isWildcard).find(scored => isFree(scored))
@@ -132,7 +155,7 @@ export function choosePicks(options) {
     .sort(compare(dayKey))
   for (const spare of spares) {
     if (reserves.length === RESERVE_COUNT) { break }
-    if (isFree(spare) && !reserves.some(other => other.channel.id === spare.channel.id)) { reserves.push(spare) }
+    if (isFree(spare) && !reserves.some(other => clashes(other, spare))) { reserves.push(spare) }
   }
 
   return {
@@ -146,10 +169,11 @@ export function choosePicks(options) {
  * @param {{ video: Video, channel: Channel }} candidate
  * @param {Parameters<typeof choosePicks>[0]} options
  */
-function isEligible({ video, channel }, { blocked, excludedVideoIds, subscribedIds, hiddenChannelIds }) {
+function isEligible({ video, channel }, { blocked, excludedVideoIds, excludedTitles, subscribedIds, hiddenChannelIds }) {
   return !subscribedIds.has(channel.id) &&
     !hiddenChannelIds.has(channel.id) &&
     !excludedVideoIds.has(video.videoId) &&
+    !excludedTitles?.has(titleKey(video.title)) &&
     !channel.topics.some(topic => blocked.includes(topic)) &&
     !video.liveNow &&
     !video.isUpcoming &&

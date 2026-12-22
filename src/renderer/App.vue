@@ -148,6 +148,7 @@ onMounted(async () => {
     store.dispatch('grabAllPlaylists')
     store.dispatch('grabAllSubscriptions')
     store.dispatch('grabSearchHistoryEntries')
+    store.dispatch('loadPinnedVideos')
 
     if (process.env.IS_ELECTRON) {
       store.dispatch('setupListenersToSyncWindows')

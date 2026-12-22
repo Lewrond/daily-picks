@@ -3,18 +3,23 @@ import { DBPicksHandlers } from '../../../datastores/handlers/index'
 import { findLocalChannelId, getLocalChannelVideos, getLocalVideoInfo } from '../../helpers/api/local'
 import { buildContext } from '../../helpers/picks/context'
 import { extractDetails } from '../../helpers/picks/details'
+import { togglePinned } from '../../helpers/picks/pins'
 import { createPicksEngine } from '../../helpers/picks/engine'
 
 /** @type {ReturnType<typeof createPicksEngine> | null} */
 let engine = null
 
 const state = {
+  /** @type {import('../../helpers/picks/pins').PinnedVideo[]} */
+  pinnedVideos: [],
   status: 'loading',
   day: null,
   picks: []
 }
 
 const getters = {
+  getPinnedVideos: (state) => state.pinnedVideos,
+
   /** @returns {import('../../helpers/picks/engine').Pick[]} */
   getTodaysPicks: (state) => state.picks,
 
@@ -40,6 +45,7 @@ function getEngine(rootState, rootGetters) {
     getContext: () => buildContext({
       now: Date.now(),
       channels: trustedChannels,
+      pinnedIds: new Set(rootState.picks.pinnedVideos.map(({ videoId }) => videoId)),
       subscribedIds: rootGetters.getSubscribedChannelIdSet,
       history: Object.values(rootState.history.historyCacheById),
       settings: rootState.settings
@@ -49,6 +55,20 @@ function getEngine(rootState, rootGetters) {
 }
 
 const actions = {
+  async loadPinnedVideos({ commit }) {
+    commit('setPinnedVideos', (await DBPicksHandlers.find('pins'))?.videos ?? [])
+  },
+
+  /**
+   * @param {any} context
+   * @param {import('../../helpers/picks/pins').PinnedVideo} video
+   */
+  async togglePinnedVideo({ commit, state }, video) {
+    const videos = togglePinned(state.pinnedVideos, video)
+    commit('setPinnedVideos', videos)
+    await DBPicksHandlers.upsert({ _id: 'pins', videos: videos.map(pin => ({ ...pin })) })
+  },
+
   /** Shows today's picks. Called when the page is opened, so picks never change under the reader. */
   async loadTodaysPicks({ commit, rootState, rootGetters }) {
     const picks = getEngine(rootState, rootGetters)
@@ -127,6 +147,10 @@ const actions = {
 }
 
 const mutations = {
+  setPinnedVideos(state, videos) {
+    state.pinnedVideos = videos
+  },
+
   setPicksStatus(state, status) {
     state.status = status
   },

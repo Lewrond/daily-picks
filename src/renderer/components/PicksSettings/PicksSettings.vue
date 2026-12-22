@@ -31,6 +31,19 @@
         @change="updateRediscoverDailyLimit"
       />
     </div>
+    <p
+      v-if="leftOut.length > 0"
+      class="hint"
+    >
+      {{ t('Picks.Older.Left out', { count: leftOut.length }, leftOut.length) }}
+      <button
+        type="button"
+        class="toggle"
+        @click="store.dispatch('updateRediscoverRemovedChannels', '[]')"
+      >
+        {{ t('Picks.Put back') }}
+      </button>
+    </p>
     <p class="hint">
       {{ t('Picks.Changes tomorrow') }}
     </p>
@@ -90,6 +103,9 @@ const wildcardShare = computed(() => store.getters.getPicksWildcardShare)
 
 /** @type {import('vue').ComputedRef<number>} */
 const rediscoverDailyLimit = computed(() => store.getters.getRediscoverDailyLimit)
+
+/** @type {import('vue').ComputedRef<string[]>} channels left out of the rediscover page */
+const leftOut = computed(() => parseList(store.getters.getRediscoverRemovedChannels))
 
 /** @type {import('vue').ComputedRef<string[]>} */
 const removed = computed(() => parseList(store.getters.getPicksRemovedChannels))

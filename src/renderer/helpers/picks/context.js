@@ -24,9 +24,10 @@ export function parseList(json) {
  * @param {Set<string>} options.subscribedIds
  * @param {{ videoId: string, authorId: string, timeWatched: number }[]} options.history
  * @param {Record<string, any>} options.settings
+ * @param {Set<string>} [options.pinnedIds]
  * @returns {import('./engine.js').Context}
  */
-export function buildContext({ now, channels, subscribedIds, history, settings }) {
+export function buildContext({ now, channels, subscribedIds, history, settings, pinnedIds = new Set() }) {
   const blocked = parseList(settings.picksBlockedTopics).filter(getTopic)
   const limit = Math.round(Number(settings.picksDailyLimit))
   const recentAuthors = new Set(history.filter(({ timeWatched }) => now - timeWatched < FAMILIAR_TIME).map(({ authorId }) => authorId))
@@ -41,6 +42,7 @@ export function buildContext({ now, channels, subscribedIds, history, settings }
     popularityWeight: Number(settings.picksPopularityWeight) || 0,
     channels,
     subscribedIds,
+    pinnedIds,
     hiddenChannelIds: new Set([
       ...parseList(settings.channelsHidden).map(({ name }) => name),
       ...parseList(settings.picksRemovedChannels)

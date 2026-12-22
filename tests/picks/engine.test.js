@@ -67,12 +67,12 @@ function setup(options = {}) {
     },
     fetchChannel: id => request(id, world.channelCalls, () => ({
       videos: Array.from({ length: world.videosPerChannel }, (_, n) => ({
-        videoId: `${id}-${n}`,
-        title: `A quiet look at part ${n}`,
+        videoId: n === 0 && options.shared?.includes(id) ? 'made-together' : `${id}-${n}`,
+        title: n === 1 && options.sameTitle?.includes(id) ? ['How a Cathedral Was Built', 'How a cathedral was built!', 'HOW a cathedral was built'][id.at(-1)] : `${id}: a quiet look at part ${n}`,
         authorId: id,
         author: id,
         lengthSeconds: 600,
-        viewCount: 1000 * (n + 1),
+        viewCount: 1000 * (n < 2 && (options.shared || options.sameTitle) ? 90 : n + 1),
         published: world.now - 400 * DAY,
         liveNow: false,
         isUpcoming: false
@@ -392,4 +392,47 @@ test('channels with a full stop or a dollar sign in their name work too', async 
   world.now += DAY
   await world.create().loadToday()
   assert.equal(new Set(world.lookupCalls).size, world.lookupCalls.length)
+})
+
+const twoOfEach = (extra) => ({
+  channels: ['history', 'history', 'history', 'painting', 'painting', 'robotics', 'weather'].map((topic, index) => ({
+    id: `UC${index}`, name: `Channel ${index}`, topics: [topic], reason: 'Careful work', beginnerFriendly: true
+  })),
+  ...extra
+})
+
+test('a video that two channels made together is only ever offered once', async () => {
+  const world = setup(twoOfEach({ shared: ['UC0', 'UC1', 'UC2', 'UC3'] }))
+  const seen = []
+  for (let day = 0; day < 4; day++) {
+    seen.push(...ids(await world.engine.loadToday()))
+    world.now += DAY
+  }
+  assert.equal(new Set(seen).size, seen.length)
+})
+
+test('the same video uploaded again under a new address is not offered again', async () => {
+  const world = setup(twoOfEach({ sameTitle: ['UC0', 'UC1', 'UC2'] }))
+  const titles = []
+  for (let day = 0; day < 4; day++) {
+    titles.push(...(await world.engine.loadToday()).picks.map(({ video }) => video.title.toLowerCase().replaceAll(/\W/g, '')))
+    world.now += DAY
+  }
+  assert.equal(titles.filter(title => title === 'howacathedralwasbuilt').length, 1)
+})
+
+test('a doubled video saved by an earlier version is shown once', async () => {
+  const world = setup()
+  const { picks } = await world.engine.loadToday()
+  const saved = world.docs.get('day:2026-12-22')
+  saved.picks = [picks[0], picks[1], { ...picks[0], channelId: 'UCother' }]
+  world.context.limit = 3
+  assert.deepEqual(ids(await world.create().loadSaved()), ids({ picks: picks.slice(0, 2) }))
+})
+
+test('pinned videos are not picked as well', async () => {
+  const world = setup({ videosPerChannel: 1 })
+  world.context.pinnedIds = new Set(['UC0-0', 'UC1-0', 'UC2-0'])
+  const got = ids(await world.engine.loadToday())
+  assert.ok(!got.some(id => world.context.pinnedIds.has(id)))
 })

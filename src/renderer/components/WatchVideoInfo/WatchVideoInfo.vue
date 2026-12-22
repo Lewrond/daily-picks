@@ -93,6 +93,13 @@
       <div class="videoOptions">
         <span class="videoOptionsMobileRow">
           <FtIconButton
+            v-if="!isUpcoming && !isLive"
+            :title="isPinned ? t('Picks.Pins.Unpin from home') : t('Picks.Pins.Pin to home')"
+            :icon="['fas', 'thumbtack']"
+            :theme="isPinned ? 'primary' : 'base'"
+            @click="togglePinned"
+          />
+          <FtIconButton
             v-if="showPlaylists && !isUpcoming"
             :title="t('User Playlists.Add to Playlist')"
             :icon="['fas', 'plus']"
@@ -426,6 +433,20 @@ function handleExternalPlayer() {
       showToast(t('Video.Video has been marked as watched'))
     }
   }
+}
+
+const isPinned = computed(() => store.getters.getPinnedVideos.some(({ videoId }) => videoId === props.id))
+
+function togglePinned() {
+  showToast(isPinned.value ? t('Picks.Pins.Unpinned') : t('Picks.Pins.Pinned'))
+  store.dispatch('togglePinnedVideo', {
+    videoId: props.id,
+    title: props.title,
+    author: props.channelName,
+    authorId: props.channelId,
+    lengthSeconds: props.lengthSeconds,
+    published: props.published || null
+  })
 }
 
 onMounted(() => {

@@ -45,6 +45,21 @@
       {{ t('Picks.Older.None left') }}
     </p>
 
+    <p
+      v-if="dismissed"
+      class="notice"
+      role="status"
+    >
+      {{ t('Picks.Older.Wont suggest', { title: dismissed.title }) }}
+      <button
+        type="button"
+        class="textButton"
+        @click="leaveOutChannel"
+      >
+        {{ t('Picks.Older.Leave out channel', { channel: dismissed.author }) }}
+      </button>
+    </p>
+
     <ul
       v-if="videos.length > 0"
       class="videos"
@@ -53,38 +68,20 @@
         v-for="video in videos"
         :key="video.videoId"
       >
-        <RouterLink
-          class="card"
-          :to="`/watch/${video.videoId}`"
-        >
-          <img
-            class="image"
-            :src="`https://i.ytimg.com/vi/${video.videoId}/mqdefault.jpg`"
-            alt=""
+        <VideoTile :video="video">
+          <button
+            type="button"
+            @click="alreadyWatched(video)"
           >
-          <span class="name">{{ video.title }}</span>
-        </RouterLink>
-        <p class="details">
-          <I18nT
-            keypath="Picks.Details"
-            scope="global"
+            {{ t('Picks.Older.Already watched') }}
+          </button>
+          <button
+            type="button"
+            @click="dontSuggest(video)"
           >
-            <template #channel>
-              <RouterLink
-                class="channel"
-                :to="`/channel/${video.authorId}`"
-              >
-                {{ video.author }}
-              </RouterLink>
-            </template>
-            <template #minutes>
-              {{ Math.max(1, Math.round(video.lengthSeconds / 60)) }}
-            </template>
-            <template #topic>
-              {{ yearFormat.format(video.published) }}
-            </template>
-          </I18nT>
-        </p>
+            {{ t('Picks.Older.Dont suggest') }}
+          </button>
+        </VideoTile>
       </li>
     </ul>
 
@@ -105,17 +102,21 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, watch } from 'vue'
-import { I18nT, useI18n } from 'vue-i18n'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import VideoTile from '../../components/VideoTile/VideoTile.vue'
 
 import store from '../../store/index'
 
 import { useRediscover } from '../../composables/rediscover'
+import { showToast } from '../../helpers/utils'
 
-const { t, locale } = useI18n()
-const { videos, status, load, stop } = useRediscover()
+const { t } = useI18n()
+const { videos, status, load, stop, dismiss, removeChannel } = useRediscover()
 
-const yearFormat = computed(() => new Intl.DateTimeFormat(locale.value, { year: 'numeric' }))
+/** @type {import('vue').Ref<import('../../helpers/picks/rediscover').OlderVideo | null>} the last one that was not wanted */
+const dismissed = ref(null)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hasSubscriptions = computed(() => store.getters.getProfileList[0]?.subscriptions.length > 0)
@@ -123,6 +124,49 @@ const hasSubscriptions = computed(() => store.getters.getProfileList[0]?.subscri
 watch(hasSubscriptions, (value) => {
   if (value) { load() }
 }, { immediate: true })
+
+/**
+ * @param {import('../../helpers/picks/rediscover').OlderVideo} video
+ */
+async function alreadyWatched(video) {
+  dismissed.value = null
+  const { videoId, title, author, authorId, published, viewCount, lengthSeconds } = video
+  await store.dispatch('updateHistory', {
+    videoId,
+    title,
+    author,
+    authorId,
+    published,
+    description: '',
+    viewCount,
+    lengthSeconds,
+    watchProgress: 0,
+    timeWatched: Date.now(),
+    isLive: false,
+    isStation: false,
+    isPremiere: false,
+    type: 'video'
+  })
+  showToast(t('Picks.Older.Added to history'))
+  await dismiss(videoId)
+}
+
+/**
+ * @param {import('../../helpers/picks/rediscover').OlderVideo} video
+ */
+async function dontSuggest(video) {
+  dismissed.value = video
+  await dismiss(video.videoId)
+}
+
+async function leaveOutChannel() {
+  const { author, authorId } = dismissed.value
+  dismissed.value = null
+  await removeChannel(authorId)
+  showToast(t('Picks.Older.Channel left out', { channel: author }))
+
+  for (const { videoId } of videos.value.filter(video => video.authorId === authorId)) { await dismiss(videoId) }
+}
 
 onBeforeUnmount(stop)
 </script>
@@ -136,45 +180,5 @@ onBeforeUnmount(stop)
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.image {
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  background-color: var(--picks-panel);
-  object-fit: cover;
-}
-
-.name {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.card:hover .name,
-.channel:hover {
-  text-decoration: underline;
-}
-
-.details {
-  margin-block: 4px 0;
-  color: var(--tertiary-text-color);
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-
-.channel {
-  color: inherit;
-  text-decoration: none;
 }
 </style>
