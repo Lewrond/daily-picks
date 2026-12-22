@@ -5,8 +5,16 @@ import { clickbaitScore, finalScore, popularityScore, qualityScore } from '../..
 
 const NOW = Date.UTC(2026, 11, 22)
 const video = (extra) => ({
-  title: 'How medieval masons cut stone', description: '', viewCount: null, likeCount: null, published: null,
-  hasSources: null, hasChapters: null, hasHumanCaptions: null, sponsorShare: null, ...extra
+  title: 'How medieval masons cut stone',
+  description: '',
+  viewCount: null,
+  likeCount: null,
+  published: null,
+  hasSources: null,
+  hasChapters: null,
+  hasHumanCaptions: null,
+  sponsorShare: null,
+  ...extra
 })
 const channel = (extra) => ({ topics: ['history'], medianViews: null, trusted: true, ...extra })
 const quality = (v, c, topic = 'history', feedback = 0.5) => qualityScore({ video: video(v), channel: channel(c), topic, feedback })

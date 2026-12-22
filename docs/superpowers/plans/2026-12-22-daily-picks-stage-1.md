@@ -23,6 +23,7 @@
 - The daily number limits picks only. Search and subscriptions keep working.
 - Full details are fetched for at most 30 videos a day. Channel requests run one at a time, 1.5 seconds apart.
 - All user data stays on the computer.
+- Typeface: Libron (OFL-1.1, from `@fontsource/libron`), bundled with the app, for headings and text.
 - Every new visible string goes in `static/locales/en-US.yaml`.
 
 ## Review Focus
