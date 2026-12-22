@@ -50,7 +50,6 @@ Global:
     Subscriber Count: 1 subscriber | {count} subscribers
     View Count: 1 view | {count} views
     Like Count: 1 like | {count} likes
-    Comment Count: 1 comment | {count} comments
     Watching Count: 1 watching | {count} watching
 
 # Search Bar
@@ -563,7 +562,6 @@ Settings:
     Hide Video Views: Hide Video Views
     Hide Video Likes And Dislikes: Hide Video Likes And Dislikes
     Hide Channel Subscribers: Hide Channel Subscribers
-    Hide Comment Likes: Hide Comment Likes
     Hide Recommended Videos: Hide Recommended Videos
     Hide Trending Videos: Hide Trending Videos
     Hide Popular Videos: Hide Popular Videos
@@ -571,8 +569,6 @@ Settings:
     Hide Live Chat: Hide Live Chat
     Hide Active Subscriptions: Hide Active Subscriptions
     Hide Video Description: Hide Video Description
-    Hide Comments: Hide Comments
-    Hide Profile Pictures in Comments: Hide Profile Pictures in Comments
     Display Titles Without Excessive Capitalisation: Display Titles Without Excessive Capitalisation And Punctuation
     Hide Live Streams: Hide Live Streams
     Hide Upcoming Premieres: Hide Upcoming Premieres
@@ -1060,29 +1056,6 @@ Chapters:
   Key Moments: Key Moments
 
 Mini Player: Mini Player
-Comments:
-  Comments: Comments
-  Click to View Comments: Click to View Comments
-  There are no more comments for this video: There are no more comments for this video
-  Hide Comments: Hide Comments
-  Top comments: Top comments
-  Newest first: Newest First
-  View {replyCount} replies: View 1 reply | View {replyCount} replies
-  Hide Replies: Hide reply | Hide replies
-  Show Replies: Show replies
-  Loading replies: Loading replies...
-  View 1 reply from {channelName}: View 1 reply from {channelName}
-  View {replyCount} replies from {channelName} and others: View {replyCount} replies from {channelName} and others
-  Show More Replies: Show more replies
-  There are no comments available for this video: There are no comments available
-    for this video
-  There are no comments available for this post: There are no comments available for this post
-  Comments are turned off: Comments are turned off
-  Load More Comments: Load More Comments
-  Pinned by: Pinned by
-  Member: Member
-  Subscribed: Subscribed
-  Hearted: Hearted
 
 Up Next: Up Next
 Description:

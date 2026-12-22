@@ -11,7 +11,6 @@ import {
   escapeHTML,
   extractNumberFromString,
   getChannelPlaylistId,
-  getRelativeTimeFromDate,
 } from '../utils'
 import { parseVideoClipsParams } from './shared'
 
@@ -939,14 +938,6 @@ function extractTotalAdTimeMilliseconds(json) {
   }
 
   return totalAdTimeMilliseconds
-}
-
-/**
- * @param {string} id
- */
-export async function getLocalComments(id) {
-  const innertube = await createInnertube({ generateSessionLocally: false })
-  return innertube.getComments(id)
 }
 
 // I know `type & type` is typescript syntax and not valid jsdoc but I couldn't get @extends or @augments to work
@@ -2586,73 +2577,6 @@ export function mapLocalLegacyFormat(format) {
 }
 
 /**
- * The complete Triforce, or one or more components of the Triforce.
- * @typedef {object} LocalComment
- * @property {string} id
- * @property {'local'} dataType
- * @property {string} author
- * @property {string} authorId
- * @property {string} authorThumb
- * @property {number} likes
- * @property {string} text
- * @property {string} time
- * @property {boolean} isHearted
- * @property {boolean} isMember
- * @property {boolean} isOwner
- * @property {boolean} isPinned
- * @property {boolean} hasOwnerReplied
- * @property {boolean} hasReplyToken
- * @property {(YTNodes.CommentThread | Misc.CommentsContinuation)?} replyToken
- * @property {number} replyLevel
- * @property {string} memberIconUrl
- * @property {number | null} numReplies
- */
-/**
- * @param {import('youtubei.js').YTNodes.CommentView} comment
- * @param {import('youtubei.js').YTNodes.CommentThread | undefined} commentThread
- * @return {LocalComment}
- */
-export function parseLocalComment(comment, commentThread = undefined) {
-  const replyToken = commentThread ?? null
-  let hasOwnerReplied = false
-  let hasReplyToken = false
-  let numReplies = 0
-
-  if (commentThread?.has_replies) {
-    hasOwnerReplied = !!commentThread.comment_replies_data?.has_channel_owner_replied
-    hasReplyToken = true
-    numReplies = parseLocalSubscriberCount(commentThread.comment_replies_data?.view_replies?.text || '0')
-    if (Number.isNaN(numReplies)) {
-      // There are replies, but we don't know how many, YouTube only shows "View replies"
-      numReplies = null
-    }
-  }
-
-  const commentTextRuns = comment.voice_reply_container?.transcript_text?.runs ?? comment.content?.runs ?? []
-
-  return {
-    id: comment.comment_id,
-    dataType: 'local',
-    author: comment.author?.name ?? '',
-    authorId: comment.author?.id ?? '',
-    authorThumb: comment.author?.best_thumbnail?.url ?? '',
-    isPinned: comment.is_pinned,
-    isOwner: !!comment.author_is_channel_owner,
-    isMember: !!comment.is_member,
-    text: Autolinker.link(parseLocalTextRuns(commentTextRuns, 16, { looseChannelNameDetection: true })),
-    isHearted: !!comment.is_hearted,
-    hasOwnerReplied,
-    hasReplyToken,
-    replyToken,
-    replyLevel: comment.reply_level ?? 0,
-    memberIconUrl: comment.member_badge?.url ?? '',
-    time: getRelativeTimeFromDate(calculatePublishedDate((comment.published_time ?? '').replace('(edited)', '').trim()) ?? 0, false),
-    likes: parseLocalSubscriberCount(comment.like_count?.trim() || '0'),
-    numReplies
-  }
-}
-
-/**
  * @param {string} text
  */
 export function parseLocalSubscriberCount(text) {
@@ -2829,16 +2753,6 @@ export async function getLocalCommunityPost(postId, channelId) {
 
   const postPage = await innertube.getPost(postId, channelId)
   return parseLocalCommunityPost(postPage.posts[0])
-}
-
-/**
- * @param {string} postId
- * @param {string} channelId
- */
-export async function getLocalCommunityPostComments(postId, channelId) {
-  const innertube = await createInnertube({ generateSessionLocally: false })
-
-  return await innertube.getPostComments(postId, channelId)
 }
 
 export async function getLocalClip(clipId) {

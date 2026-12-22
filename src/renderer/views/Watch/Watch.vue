@@ -189,16 +189,6 @@
         :class="{ theatreWatchVideo: useTheatreMode }"
         @timestamp-event="changeTimestamp"
       />
-      <CommentSection
-        v-if="!isLoading && !isLive && !hideComments"
-        :id="videoId"
-        class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
-        :channel-thumbnail="channelThumbnail"
-        :channel-name="channelName"
-        :video-player-ready="videoPlayerLoaded"
-        @timestamp-event="changeTimestamp"
-      />
     </div>
     <div
       v-if="(isFamilyFriendly || !showFamilyFriendlyOnly)"

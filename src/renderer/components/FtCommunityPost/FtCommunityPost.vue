@@ -127,37 +127,6 @@
           :icon="['fas', 'thumbs-up']"
           aria-hidden="true"
         /> {{ formattedVoteCount }}</span>
-      <router-link
-        v-if="!singlePost"
-        :to="{
-          path: `/post/${postId}`,
-          query: authorId ? { authorId } : undefined
-        }"
-        class="commentsLink"
-        :aria-label="$t('Channel.Posts.View Full Post')"
-      >
-        <span
-          v-if="!hideComments"
-          class="commentCount"
-          :title="$t('Global.Counts.Comment Count', {count: formattedCommentCount}, commentCount)"
-          :aria-label="$t('Global.Counts.Comment Count', {count: formattedCommentCount}, commentCount)"
-        >
-          <FontAwesomeIcon
-            class="comment-count-icon"
-            :icon="['fas', 'comment']"
-            aria-hidden="true"
-          /> {{ formattedCommentCount }}</span>
-      </router-link>
-      <span
-        v-else-if="commentCount != null && !hideComments"
-        class="commentCount"
-        :title="$t('Global.Counts.Comment Count', {count: formattedCommentCount}, commentCount)"
-        :aria-label="$t('Global.Counts.Comment Count', {count: formattedCommentCount}, commentCount)"
-      >
-        <FontAwesomeIcon
-          class="comment-count-icon"
-          :icon="['fas', 'comment']"
-        /> {{ commentCount }}</span>
       <FtShareButton
         v-if="!hideSharingActions"
         :id="postId"
@@ -230,11 +199,6 @@ const backendPreference = computed(() => {
   return store.getters.getBackendPreference
 })
 
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideComments = computed(() => {
-  return store.getters.getHideComments
-})
-
 let postType = ''
 let postText = ''
 let postId = ''
@@ -244,15 +208,8 @@ let author = ''
 let authorId = ''
 let voteCount = 0
 /** @type {number?} */
-let commentCount = null
 
 parseCommunityData()
-
-const formattedCommentCount = computed(() => {
-  if (commentCount == null) return ''
-  if (props.singlePost) return formatNumber(commentCount)
-  return formatNumber(commentCount, isNumberRounded(commentCount) ? { notation: 'compact' } : undefined)
-})
 
 const formattedVoteCount = computed(() => {
   return formatNumber(voteCount, voteCount != null && isNumberRounded(voteCount) ? { notation: 'compact' } : undefined)
@@ -284,7 +241,6 @@ function parseCommunityData() {
   postContent = props.data.postContent
   postId = props.data.postId
   voteCount = props.data.voteCount
-  commentCount = props.data.commentCount
   postType = props.data.postContent?.type ?? 'text'
   author = props.data.author
   authorId = props.data.authorId

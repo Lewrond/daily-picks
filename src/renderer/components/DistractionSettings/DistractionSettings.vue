@@ -54,12 +54,6 @@
           :default-value="showDistractionFreeTitles"
           @change="updateShowDistractionFreeTitles"
         />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Comments')"
-          :compact="true"
-          :default-value="hideComments"
-          @change="updateHideComments"
-        />
       </div>
     </div>
     <br class="hide-on-mobile">
@@ -259,12 +253,6 @@
           :default-value="hideVideoDescription"
           @change="updateHideVideoDescription"
         />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Comment Likes')"
-          :compact="true"
-          :default-value="hideCommentLikes"
-          @change="updateHideCommentLikes"
-        />
       </div>
       <div class="switchColumn">
         <FtToggleSwitch
@@ -278,12 +266,6 @@
           :compact="true"
           :default-value="hideRecommendedVideos"
           @change="handleHideRecommendedVideos"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Profile Pictures in Comments')"
-          :compact="true"
-          :default-value="hideCommentPhotos"
-          @change="updateHideCommentPhotos"
         />
       </div>
     </div>
@@ -349,16 +331,6 @@ const hideChannelSubscriptions = computed(() => store.getters.getHideChannelSubs
  */
 function updateHideChannelSubscriptions(value) {
   store.dispatch('updateHideChannelSubscriptions', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideCommentLikes = computed(() => store.getters.getHideCommentLikes)
-
-/**
- * @param {boolean} value
- */
-function updateHideCommentLikes(value) {
-  store.dispatch('updateHideCommentLikes', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -436,26 +408,6 @@ const hideVideoDescription = computed(() => store.getters.getHideVideoDescriptio
  */
 function updateHideVideoDescription(value) {
   store.dispatch('updateHideVideoDescription', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideComments = computed(() => store.getters.getHideComments)
-
-/**
- * @param {boolean} value
- */
-function updateHideComments(value) {
-  store.dispatch('updateHideComments', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideCommentPhotos = computed(() => store.getters.getHideCommentPhotos)
-
-/**
- * @param {boolean} value
- */
-function updateHideCommentPhotos(value) {
-  store.dispatch('updateHideCommentPhotos', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

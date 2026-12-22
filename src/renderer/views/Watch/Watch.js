@@ -9,7 +9,6 @@ import FtShakaVideoPlayer from '../../components/FtShakaVideoPlayer/FtShakaVideo
 import WatchVideoInfo from '../../components/WatchVideoInfo/WatchVideoInfo.vue'
 import WatchVideoChapters from '../../components/WatchVideoChapters/WatchVideoChapters.vue'
 import WatchVideoDescription from '../../components/WatchVideoDescription/WatchVideoDescription.vue'
-import CommentSection from '../../components/CommentSection/CommentSection.vue'
 import WatchVideoLiveChat from '../../components/WatchVideoLiveChat/WatchVideoLiveChat.vue'
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
 import WatchVideoRecommendations from '../../components/WatchVideoRecommendations/WatchVideoRecommendations.vue'
@@ -76,7 +75,6 @@ export default defineComponent({
     'watch-video-chapters': WatchVideoChapters,
     PickWorthPrompt,
     'watch-video-description': WatchVideoDescription,
-    CommentSection,
     'watch-video-live-chat': WatchVideoLiveChat,
     'watch-video-playlist': WatchVideoPlaylist,
     'watch-video-recommendations': WatchVideoRecommendations,
@@ -251,9 +249,6 @@ export default defineComponent({
     },
     hideLiveChat: function () {
       return this.$store.getters.getHideLiveChat
-    },
-    hideComments: function () {
-      return this.$store.getters.getHideComments
     },
     hideVideoDescription: function () {
       return this.$store.getters.getHideVideoDescription
