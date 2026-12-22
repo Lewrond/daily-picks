@@ -1,3 +1,4 @@
+import { chooseArchive, takeTurns } from './archive.js'
 import { choosePicks } from './choose.js'
 import { dayKey, seededOrder } from './day.js'
 import { allocateSlots } from './slots.js'
@@ -18,6 +19,8 @@ import { chooseWildcardTopics } from './topics.js'
  * @property {number} popularityWeight
  * @property {import('./score.js').Channel[]} channels
  * @property {Set<string>} subscribedIds
+ * @property {{ id: string, name: string }[]} [subscriptions]
+ * @property {number} [archivePicks] how many picks a day are older videos from subscriptions
  * @property {Set<string>} hiddenChannelIds
  * @property {Set<string>} watchedIds
  * @property {string[]} recentTopics
@@ -30,6 +33,9 @@ const RECENT_CHANNEL_DAYS = 3
 const REQUEST_GAP = 700
 const CHANNELS_PER_DAY = 40
 const LOOKUPS_PER_DAY = 60
+const ARCHIVES_PER_DAY = 10
+const ARCHIVE_CACHE_TIME = 30 * DAY
+const ARCHIVE_ROUNDS = 3
 const LOOKUP_RETRY_TIME = 30 * DAY
 /** Marks a channel whose YouTube id is not known yet. */
 const UNKNOWN = '?'
@@ -57,18 +63,44 @@ function medianViews(videos) {
 }
 
 /**
+ * @param {any} video
+ * @param {string} channelId
+ * @returns {import('./score.js').Video}
+ */
+function toStoredVideo(video, channelId) {
+  return {
+    videoId: video.videoId,
+    title: video.title ?? '',
+    description: video.description ?? '',
+    authorId: channelId,
+    author: video.author ?? '',
+    lengthSeconds: Number(video.lengthSeconds) || 0,
+    viewCount: video.viewCount ?? null,
+    likeCount: null,
+    published: video.published ?? null,
+    hasSources: null,
+    hasChapters: null,
+    hasHumanCaptions: null,
+    sponsorShare: null,
+    liveNow: video.liveNow ?? false,
+    isUpcoming: video.isUpcoming ?? false
+  }
+}
+
+/**
  * Runs the daily picks: reads channels gently, chooses once a day, remembers the result and learns from feedback.
  * Everything it needs from the outside is passed in.
  * @param {object} options
  * @param {{ get: (id: string) => Promise<any>, set: (doc: { _id: string }) => Promise<void> }} options.storage
  * @param {(id: string) => Promise<{ videos: object[] } | null>} options.fetchChannel null when the channel is gone
+ * @param {(id: string) => Promise<{ videos: object[] } | null>} options.fetchArchive a channel's older videos
  * @param {(channel: { name: string, url?: string | null }) => Promise<string | null>} options.findChannelId null when there is no such channel
  * @param {(id: string) => Promise<object | null>} options.fetchDetails null when the video cannot be watched
  * @param {(ms: number) => Promise<void>} options.wait
  * @param {() => number} options.now
  * @param {() => Context} options.getContext
  */
-export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchDetails, wait, now, getContext }) {
+export function createPicksEngine({ storage, fetchChannel, fetchArchive, findChannelId, fetchDetails, wait, now, getContext }) {
   /** @type {Map<string, any>} */
   const channelDocs = new Map()
   let budget = null
@@ -126,7 +158,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       shouldStop: () => failuresInARow >= FAILURES_BEFORE_STOPPING,
       /**
        * @template T
-       * @param {'channels' | 'details' | 'lookups'} kind
+       * @param {'channels' | 'details' | 'lookups' | 'archives'} kind
        * @param {() => Promise<T>} send
        * @returns {Promise<{ answer: T } | null>} null when there was no answer
        */
@@ -192,24 +224,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       const old = known.get(video.videoId)
       const details = old ? Object.fromEntries(DETAIL_FIELDS.filter(field => field in old).map(field => [field, old[field]])) : {}
 
-      return {
-        videoId: video.videoId,
-        title: video.title ?? '',
-        description: video.description ?? '',
-        authorId: id,
-        author: video.author ?? '',
-        lengthSeconds: Number(video.lengthSeconds) || 0,
-        viewCount: video.viewCount ?? null,
-        likeCount: null,
-        published: video.published ?? null,
-        hasSources: null,
-        hasChapters: null,
-        hasHumanCaptions: null,
-        sponsorShare: null,
-        liveNow: video.liveNow ?? false,
-        isUpcoming: video.isUpcoming ?? false,
-        ...details
-      }
+      return { ...toStoredVideo(video, id), ...details }
     })
 
     const updated = {
@@ -279,6 +294,63 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
     }
   }
 
+  async function readArchive(channel, connection) {
+    const doc = await read(`archive:${channel.id}`, { videos: [], medianViews: null, fetchedAt: 0 })
+    if (now() - doc.fetchedAt < ARCHIVE_CACHE_TIME) { return doc }
+    if (connection.shouldStop() || ((await getBudget()).archives ?? 0) >= ARCHIVES_PER_DAY) { return null }
+
+    const response = await connection.ask('archives', () => fetchArchive(channel.id))
+    if (!response) { return null }
+
+    const videos = (response.answer?.videos ?? []).map(video => toStoredVideo({ ...video, author: video.author || channel.name }, channel.id))
+    const updated = { ...doc, videos, medianViews: medianViews(videos), fetchedAt: now() }
+    await storage.set(updated)
+    return updated
+  }
+
+  /**
+   * Finds good older videos in the subscriptions, a few channels at a time. Finding none is fine: other picks fill the day.
+   * @returns {Promise<Pick[]>}
+   */
+  async function findArchivePicks(count, { context, feedback, day, excludedVideoIds, lastOffered }) {
+    if (count <= 0) { return [] }
+
+    const connection = createConnection()
+    const waiting = takeTurns((context.subscriptions ?? []).filter(({ id }) => {
+      return !context.hiddenChannelIds.has(id) && !feedback.hiddenChannels.includes(id)
+    }), day, lastOffered)
+    const excluded = new Set(excludedVideoIds)
+    const channels = []
+    let picks = []
+
+    for (let round = 0; round < ARCHIVE_ROUNDS && picks.length < count; round++) {
+      for (const channel of waiting.splice(0, count + 1)) {
+        const doc = await readArchive(channel, connection)
+        if (doc) { channels.push({ ...channel, videos: doc.videos, medianViews: doc.medianViews }) }
+      }
+
+      picks = chooseArchive({
+        dayKey: day,
+        now: now(),
+        channels,
+        count,
+        excludedVideoIds: excluded,
+        lastOffered,
+        feedbackFor: id => Math.min(1, Math.max(0, 0.5 + (feedback.channels[id] ?? 0))),
+        popularityWeight: context.popularityWeight
+      })
+
+      for (const pick of picks) {
+        if (pick.video.isDetailed || connection.shouldStop()) { continue }
+        const response = await connection.ask('details', () => fetchDetails(pick.video.videoId))
+        if (response?.answer) { Object.assign(pick.video, response.answer, { isDetailed: true }) }
+        if (response && !response.answer) { excluded.add(pick.video.videoId) }
+      }
+      picks = picks.filter(({ video }) => !excluded.has(video.videoId))
+    }
+    return picks
+  }
+
   /**
    * Chooses `count` more picks for a day and saves them.
    * @returns {Promise<boolean>} false when there was no connection
@@ -291,10 +363,15 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
     const recent = await read('recent', { channels: {} })
     const usage = await read('usage', { topics: {} })
 
+    const excludedVideoIds = new Set([...context.watchedIds, ...offered.ids])
+    // At least one pick is always a discovery
+    const wantedArchive = Math.min(count - 1, (context.archivePicks ?? 0) - dayDoc.picks.filter(({ isArchive }) => isArchive).length)
+    const archivePicks = await findArchivePicks(wantedArchive, { context, feedback, day, excludedVideoIds, lastOffered: recent.channels })
+
     const connection = createConnection()
     const channels = await usableChannels(context, feedback)
     const slots = allocateSlots({
-      limit: count, interests: context.interests, wildcardShare: context.wildcardShare, credits: credits.topics
+      limit: count - archivePicks.length, interests: context.interests, wildcardShare: context.wildcardShare, credits: credits.topics
     })
 
     const wildcardOptions = chooseWildcardTopics({
@@ -310,7 +387,6 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
 
     const fallbackTopics = context.interests.map(({ topic }) => topic)
       .sort((a, b) => slots.credits[b] - slots.credits[a])
-    const excludedVideoIds = new Set([...context.watchedIds, ...offered.ids])
     const usedToday = context.limit > 0 ? dayDoc.picks.map(({ channelId }) => channelId) : []
     const recentChannelIds = new Set(Object.keys(recent.channels).filter(id => {
       return Date.parse(day) - Date.parse(recent.channels[id]) <= RECENT_CHANNEL_DAYS * DAY
@@ -379,16 +455,19 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       if (connection.shouldStop() || (await getBudget()).details >= DETAILS_PER_DAY) { break }
     }
 
-    dayDoc.picks.push(...result.picks)
+    // Older videos go between the others, never first
+    const picks = [...result.picks]
+    archivePicks.forEach((pick, index) => picks.splice(2 * index + 2, 0, pick))
+    dayDoc.picks.push(...picks)
     dayDoc.reserves.push(...result.reserves)
     dayDoc.isShort = result.short
     dayDoc.requested = context.limit
 
-    for (const { channelId, topic } of result.picks) {
+    for (const { channelId, topic } of picks) {
       recent.channels[channelId] = day
-      usage.topics[topic] = day
+      if (topic !== null) { usage.topics[topic] = day }
     }
-    offered.ids.push(...result.picks.map(({ video }) => video.videoId))
+    offered.ids.push(...picks.map(({ video }) => video.videoId))
 
     await storage.set({ ...credits, topics: slots.credits })
     await storage.set(recent)
@@ -563,7 +642,9 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
 
       if (change !== 0) {
         feedback.channels[pick.channelId] = (feedback.channels[pick.channelId] ?? 0) + change
-        feedback.topics[pick.topic] = (feedback.topics[pick.topic] ?? 0) + change * TOPIC_FEEDBACK_SHARE
+        if (pick.topic !== null) {
+          feedback.topics[pick.topic] = (feedback.topics[pick.topic] ?? 0) + change * TOPIC_FEEDBACK_SHARE
+        }
       }
       if (pick.isWildcard && field === 'feedback') {
         if (kind === 'less') {

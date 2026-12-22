@@ -24,6 +24,12 @@
       >
         {{ t("Picks.Wildcard label") }}
       </p>
+      <p
+        v-else-if="pick.isArchive"
+        class="label"
+      >
+        {{ t('Picks.Archive label') }}
+      </p>
       <h2 class="pickTitle">
         <RouterLink
           class="titleLink"
@@ -49,7 +55,7 @@
             {{ Math.max(1, Math.round(pick.video.lengthSeconds / 60)) }}
           </template>
           <template #topic>
-            {{ topicName }}
+            {{ pick.isArchive ? year : topicName }}
           </template>
         </I18nT>
       </p>
@@ -132,7 +138,8 @@ const { interests, setInterest } = usePicksSettings()
 
 const watchPath = computed(() => `/watch/${props.pick.video.videoId}`)
 // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
-const topicName = computed(() => t(`Picks.Topics.${props.pick.topic}`))
+const topicName = computed(() => props.pick.topic === null ? '' : t(`Picks.Topics.${props.pick.topic}`))
+const year = computed(() => new Intl.DateTimeFormat(locale.value, { year: 'numeric' }).format(props.pick.video.published))
 
 const useSmallImage = ref(false)
 const imageUrl = computed(() => {
@@ -149,9 +156,15 @@ function checkImage(event) {
 
 const reason = computed(() => {
   const { reasons } = props.pick
-  const sentences = [
-    props.pick.isWildcard ? t('Picks.Reasons.outside-interests') : t('Picks.Reasons.interest', { topic: topicName.value.toLocaleLowerCase(locale.value) })
-  ]
+  const sentences = []
+
+  if (props.pick.isArchive) {
+    sentences.push(t('Picks.Reasons.archive', { year: year.value }))
+  } else if (props.pick.isWildcard) {
+    sentences.push(t('Picks.Reasons.outside-interests'))
+  } else {
+    sentences.push(t('Picks.Reasons.interest', { topic: topicName.value.toLocaleLowerCase(locale.value) }))
+  }
 
   for (const name of ['trusted', 'listed', 'small-creator', 'liked-similar', 'cites-sources', 'channel-standout']) {
     // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys

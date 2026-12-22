@@ -54,3 +54,8 @@ test('topics watched in the last 30 days count as familiar', () => {
   assert.deepEqual(context.recentTopics, ['dance'])
   assert.deepEqual([...context.watchedIds], ['a', 'b'])
 })
+
+test('the number of older videos stays between 0 and 3, whatever was saved', () => {
+  const read = (picksFromArchive) => buildContext({ now: 0, channels: [], subscribedIds: new Set(), history: [], settings: { picksFromArchive } }).archivePicks
+  assert.deepEqual([undefined, 0, 2, 9, -1, 'x'].map(read), [0, 0, 2, 3, 0, 0])
+})

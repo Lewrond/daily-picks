@@ -5,7 +5,7 @@ import { MINIMUM_QUALITY, clickbaitScore, finalScore, popularityScore, qualitySc
  * @typedef {import('./score.js').Video} Video
  * @typedef {import('./score.js').Channel} Channel
  * @typedef {'trusted' | 'listed' | 'small-creator' | 'liked-similar' | 'outside-interests' | 'cites-sources' | 'channel-standout'} Reason
- * @typedef {{ video: Video, channelId: string, topic: string, isWildcard: boolean, reasons: Reason[] }} Pick
+ * @typedef {{ video: Video, channelId: string, topic: string | null, isWildcard: boolean, isArchive?: boolean, reasons: Reason[] }} Pick
  * @typedef {{ video: Video, channel: Channel, topic: string, isWildcard: boolean, score: number, feedback: number, popularity: number }} Scored
  */
 

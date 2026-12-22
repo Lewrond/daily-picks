@@ -1054,6 +1054,36 @@ export async function getLocalChannelId(url, doLogError = false) {
   return null
 }
 
+/**
+ * A channel's most watched and its very first videos, along with the latest ones, to find older videos worth another look.
+ * @param {string} id
+ */
+export async function getLocalChannelArchive(id) {
+  const innertube = await createInnertube()
+  let latest
+  try {
+    latest = await (await innertube.getChannel(id)).getVideos()
+  } catch (error) {
+    // The channel is gone, or it has no videos tab
+    if (error instanceof Utils.ChannelError || error instanceof Utils.InnertubeError) { return null }
+    throw error
+  }
+
+  // The filters are always in the order latest, popular, oldest. Their names depend on the language
+  const [, ...others] = latest.filters
+  const tabs = [latest]
+  for (const filter of others.slice(0, 2)) {
+    try {
+      tabs.push(await latest.applyFilter(filter))
+    } catch (error) {
+      console.warn(`Could not sort the videos of ${id}`, error)
+    }
+  }
+
+  const videos = tabs.flatMap(tab => parseLocalChannelVideos(tab.videos, id))
+  return { videos: [...new Map(videos.map(video => [video.videoId, video])).values()] }
+}
+
 const simplifyName = (name) => name.toLowerCase().normalize('NFKD').replaceAll(/\(.*?\)|[^\p{L}\p{N}]/gu, '')
 
 /**
