@@ -18,7 +18,7 @@ const getters = {
   /** @returns {import('../../helpers/picks/engine').Pick[]} */
   getTodaysPicks: (state) => state.picks,
 
-  /** @returns {'setup' | 'loading' | 'ready' | 'short' | 'stale' | 'error'} */
+  /** @returns {'setup' | 'loading' | 'ready' | 'short' | 'stale' | 'past' | 'error'} */
   getPicksStatus: (state) => state.status,
 
   /** @returns {string | null} */
@@ -67,6 +67,33 @@ const actions = {
     }
   },
 
+  /** Lets the watch page know today's picks when it is opened first, for example after a reload. */
+  async showSavedPicks({ commit, state, rootState, rootGetters }) {
+    if (state.day !== null) { return }
+
+    const saved = await getEngine(rootState, rootGetters).loadSaved()
+    if (saved && state.day === null) { commit('setPicks', saved) }
+  },
+
+  /**
+   * @param {any} context
+   * @param {string} day
+   * @returns {Promise<boolean>} false when nothing was chosen that day
+   */
+  async loadPicksOfDay({ commit, rootState, rootGetters }, day) {
+    const result = await getEngine(rootState, rootGetters).loadDay(day)
+    if (result) { commit('setPicks', result) }
+    return result !== null
+  },
+
+  /**
+   * @param {any} context
+   * @param {string[]} days
+   */
+  countPicksOfDays({ rootState, rootGetters }, days) {
+    return getEngine(rootState, rootGetters).countPicks(days)
+  },
+
   async loadMorePicks({ commit, rootState, rootGetters }) {
     commit('setPicks', await getEngine(rootState, rootGetters).loadMore())
   },
@@ -78,7 +105,7 @@ const actions = {
   async sendPickFeedback({ commit, state, rootState, rootGetters }, { videoId, kind }) {
     const { status, day } = state
     const result = await getEngine(rootState, rootGetters).sendFeedback({ day, videoId, kind })
-    commit('setPicks', status === 'stale' ? { ...result, status } : result)
+    commit('setPicks', status === 'stale' || status === 'past' ? { ...result, status } : result)
   },
 
   /**
@@ -86,7 +113,8 @@ const actions = {
    * @param {string} videoId
    */
   async replaceUnavailablePick({ commit, state, rootState, rootGetters }, videoId) {
-    if (!state.picks.some(({ video }) => video.videoId === videoId)) { return }
+    // Earlier days are a record, so nothing is swapped in
+    if (state.status === 'past' || !state.picks.some(({ video }) => video.videoId === videoId)) { return }
 
     commit('setPicks', await getEngine(rootState, rootGetters).reportUnavailable({ day: state.day, videoId }))
   },

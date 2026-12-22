@@ -57,7 +57,14 @@
           @skip-to-next="handleSkipToNext"
           @skip-to-prev="handleSkipToPrev"
           @player-reload-requested="onSabrReloadRequested"
-        />
+        >
+          <template #ended>
+            <NextPick
+              v-if="isTodaysPick && !watchingPlaylist"
+              :pick="nextPick"
+            />
+          </template>
+        </ft-shaka-video-player>
         <div
           v-if="!isLoading && (isUpcoming || errorMessage)"
           class="videoPlayer"
@@ -213,17 +220,6 @@
         :playlist-item-id="playlistItemId"
         class="watchVideoSideBar watchVideoPlaylist"
         :class="{ theatrePlaylist: useTheatreMode }"
-        @pause-player="pausePlayer"
-      />
-      <watch-video-recommendations
-        v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos"
-        :data="recommendedVideos"
-        class="watchVideoSideBar watchVideoRecommendations"
-        :class="{
-          theatreRecommendations: useTheatreMode,
-          watchVideoRecommendationsLowerCard: watchingPlaylist || isLive,
-          watchVideoRecommendationsNoCard: !watchingPlaylist || !isLive
-        }"
         @pause-player="pausePlayer"
       />
     </div>

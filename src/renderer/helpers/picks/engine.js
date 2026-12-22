@@ -5,7 +5,7 @@ import { chooseWildcardTopics } from './topics.js'
 
 /**
  * @typedef {import('./choose.js').Pick & { feedback?: 'more' | 'less', worth?: 'worth-it' | 'not-worth-it' }} Pick
- * @typedef {{ status: 'setup' | 'ready' | 'short' | 'stale' | 'error', day: string, picks: Pick[] }} Result
+ * @typedef {{ status: 'setup' | 'ready' | 'short' | 'stale' | 'past' | 'error', day: string, picks: Pick[] }} Result
  * @typedef {'more' | 'less' | 'never-channel' | 'worth-it' | 'not-worth-it'} FeedbackKind
  */
 
@@ -413,7 +413,8 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
     return {
       status: status ?? (isShort ? 'short' : 'ready'),
       day: dayDoc._id.slice('day:'.length),
-      picks: context.limit === 0 ? visible : visible.slice(0, context.limit)
+      // Earlier days are shown as they were, whatever the number is now
+      picks: context.limit === 0 || dayDoc._id !== `day:${today()}` ? visible : visible.slice(0, context.limit)
     }
   }
 
@@ -487,6 +488,34 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
   return {
     /** Today's picks. Choosing happens once a day; later calls return what was saved. */
     loadToday: () => exclusively(() => load(false)),
+
+    /**
+     * Today's picks if they were already chosen, for pages other than the picks page.
+     * @returns {Promise<Result | null>}
+     */
+    async loadSaved() {
+      const dayDoc = await storage.get(`day:${today()}`)
+      return dayDoc ? show(dayDoc, getContext()) : null
+    },
+
+    /**
+     * @param {string} day
+     * @returns {Promise<Result | null>} null when nothing was chosen that day
+     */
+    async loadDay(day) {
+      const dayDoc = await storage.get(`day:${day}`)
+      return dayDoc?.picks.length > 0 ? show(dayDoc, getContext(), 'past') : null
+    },
+
+    /**
+     * How many picks each of these days has. Days without any are left out.
+     * @param {string[]} days
+     * @returns {Promise<Record<string, number>>}
+     */
+    async countPicks(days) {
+      const docs = await Promise.all(days.map(day => storage.get(`day:${day}`)))
+      return Object.fromEntries(docs.flatMap((doc, index) => doc?.picks.length > 0 ? [[days[index], doc.picks.length]] : []))
+    },
 
     /** The next batch, when the daily number is unlimited. */
     loadMore: () => exclusively(() => load(true)),

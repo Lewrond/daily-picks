@@ -2,7 +2,7 @@
   <main class="page">
     <header>
       <h1 class="title">
-        {{ t('Picks.Title', { day: dayName }) }}
+        {{ isPast ? t('Picks.Past title', { date: fullDate }) : t('Picks.Title', { day: dayName }) }}
       </h1>
       <p
         v-if="picks.length > 0"
@@ -10,6 +10,29 @@
       >
         {{ summary }}
       </p>
+      <p class="tools">
+        <button
+          type="button"
+          class="textButton"
+          :aria-expanded="isCalendarOpen"
+          @click="isCalendarOpen = !isCalendarOpen"
+        >
+          {{ isCalendarOpen ? t('Picks.Hide calendar') : t('Picks.Previous days') }}
+        </button>
+        <RouterLink
+          v-if="isPast"
+          class="textButton backLink"
+          to="/today"
+        >
+          {{ t('Picks.Back to today') }}
+        </RouterLink>
+      </p>
+      <PickCalendar
+        v-if="isCalendarOpen"
+        :key="day"
+        :selected="day"
+        @choose="chooseDay"
+      />
     </header>
 
     <p
@@ -63,7 +86,10 @@
         :is-lead="index === 0"
       />
 
-      <footer class="ending">
+      <footer
+        v-if="!isPast"
+        class="ending"
+      >
         <p class="endingTitle">
           {{ endingTitle }}
         </p>
@@ -92,11 +118,12 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
+import PickCalendar from '../../components/PickCalendar/PickCalendar.vue'
 import PickCard from '../../components/PickCard/PickCard.vue'
 
 import store from '../../store/index'
@@ -104,7 +131,10 @@ import store from '../../store/index'
 import { dayKey } from '../../helpers/picks/day'
 
 const { t, locale } = useI18n()
+const route = useRoute()
 const router = useRouter()
+
+const isCalendarOpen = ref(false)
 
 /** @type {import('vue').ComputedRef<import('../../helpers/picks/engine').Pick[]>} */
 const picks = computed(() => store.getters.getTodaysPicks)
@@ -114,11 +144,15 @@ const status = computed(() => store.getters.getPicksStatus)
 
 const isUnlimited = computed(() => store.getters.getPicksDailyLimit === 0)
 
-const dayName = computed(() => {
-  // Noon avoids the date slipping to a neighbouring day
-  const date = new Date(`${store.getters.getPicksDay ?? dayKey(new Date())}T12:00:00`)
-  return new Intl.DateTimeFormat(locale.value, { weekday: 'long' }).format(date)
-})
+const isPast = computed(() => status.value === 'past')
+
+/** @type {import('vue').ComputedRef<string>} */
+const day = computed(() => store.getters.getPicksDay ?? dayKey(new Date()))
+
+// Noon avoids the date slipping to a neighbouring day
+const date = computed(() => new Date(`${day.value}T12:00:00`))
+const dayName = computed(() => new Intl.DateTimeFormat(locale.value, { weekday: 'long' }).format(date.value))
+const fullDate = computed(() => new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(date.value))
 
 const summary = computed(() => {
   const minutes = Math.round(picks.value.reduce((total, { video }) => total + video.lengthSeconds, 0) / 60)
@@ -132,9 +166,25 @@ const endingTitle = computed(() => {
     : t('Picks.Only so many were good enough', { count: picks.value.length }, picks.value.length)
 })
 
-function load() {
-  return store.dispatch('loadTodaysPicks')
+/** Shows the day in the address, or else today. */
+async function load() {
+  const wanted = route.query.day
+  if (typeof wanted === 'string' && wanted !== dayKey(new Date()) && await store.dispatch('loadPicksOfDay', wanted)) { return }
+
+  await store.dispatch('loadTodaysPicks')
 }
+
+/**
+ * @param {string} chosen
+ */
+function chooseDay(chosen) {
+  isCalendarOpen.value = false
+  router.push(chosen === dayKey(new Date()) ? '/today' : { path: '/today', query: { day: chosen } })
+}
+
+watch(() => route.query.day, () => {
+  if (route.path === '/today') { load() }
+})
 
 const isLoadingMore = ref(false)
 

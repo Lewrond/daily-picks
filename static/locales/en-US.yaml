@@ -445,7 +445,6 @@ Settings:
         #* Main Color Theme
   Player Settings:
     Player Settings: Player
-    Play Next Video: Autoplay Recommended Videos
     Autoplay Playlists: Autoplay Playlist Videos
     Autoplay Videos: Start Videos Automatically
     Turn on Subtitles by Default: Enable Subtitles by Default
@@ -562,7 +561,6 @@ Settings:
     Hide Video Views: Hide Video Views
     Hide Video Likes And Dislikes: Hide Video Likes And Dislikes
     Hide Channel Subscribers: Hide Channel Subscribers
-    Hide Recommended Videos: Hide Recommended Videos
     Hide Trending Videos: Hide Trending Videos
     Hide Popular Videos: Hide Popular Videos
     Hide Playlists: Hide Playlists
@@ -1242,7 +1240,7 @@ KeyboardShortcutPrompt:
   Skip by Tenths: Skip through video by percentage (3 skips to 30% of duration)
   Home: Seek to the beginning of the video
   End: Seek to the end of the video
-  Skip to Next Video: Skip to the next video in a playlist or next recommended video
+  Skip to Next Video: Skip to the next video in a playlist, or to the next of today's picks
   Skip to Previous Video: Skip to the previous video in a playlist
 
 Picks:
@@ -1274,6 +1272,43 @@ Picks:
   YouTube unreachable: 'Couldn''t reach YouTube'
   Check your connection: 'Check your connection, then try again.'
   Load more: 'Load more'
+  Previous days: 'Previous days'
+  Hide calendar: 'Hide calendar'
+  Previous month: 'Previous month'
+  Next month: 'Next month'
+  No picks that month: 'No picks that month.'
+  Day with picks: '{day}, one pick | {day}, {count} picks'
+  Past title: 'Picks from {date}'
+  Check:
+    Title: 'Check subscriptions'
+    Question: 'You have one channel to check. Shall we see if it matches your interests? You choose what to remove. | Shall we look for any of these {count} channels that don''t match your interests? You choose what to remove.'
+    Check them: 'Check them'
+    Keep them all: 'Keep them all'
+    Progress: 'Looking at recent videos: {done} of {count} channels'
+    Stop: 'Stop'
+    All match: 'We found nothing that clearly doesn''t match your interests.'
+    Nothing removed yet: 'Tick any you want to remove. This is a guess from recent video titles, so check before you remove.'
+    Do not match: 'One channel doesn''t seem to match | {count} channels don''t seem to match'
+    Could not tell: 'One channel we couldn''t judge | {count} channels we couldn''t judge'
+    Select all: 'Select all'
+    Seems about: 'Seems to be about {subject}'
+    Remove selected: 'Remove one channel | Remove {count} channels'
+    Removed: 'Removed one channel | Removed {count} channels'
+    Subjects:
+      gaming: 'Gaming'
+      sport: 'Sport'
+      fitness: 'Fitness'
+      news: 'News and politics'
+      comedy: 'Comedy and challenges'
+      vlogs: 'Vlogs'
+      beauty: 'Beauty and fashion'
+      money: 'Money and investing'
+      true-crime: 'True crime'
+      gadgets: 'Gadgets and reviews'
+      music-videos: 'Music videos'
+  Next pick: 'Next pick'
+  Play next: 'Play next'
+  Back to today: 'Back to today'
   End of picks: 'That''s today''s picks.'
   Nothing good enough: 'Nothing was good enough today.'
   Only so many were good enough: 'Only one video was good enough today. | Only {count} videos were good enough today.'

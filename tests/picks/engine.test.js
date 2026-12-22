@@ -344,3 +344,28 @@ test('a channel you subscribe to is left out once its id is found', async () => 
   const result = await world.engine.loadToday()
   assert.ok(!result.picks.some(({ channelId }) => channelId === 'UCnew0'))
 })
+
+test('saved picks can be shown again without choosing or asking YouTube', async () => {
+  const world = setup()
+  assert.equal(await world.engine.loadSaved(), null)
+  assert.equal(world.channelCalls.length, 0)
+  const chosen = await world.engine.loadToday()
+  const before = world.channelCalls.length
+  assert.deepEqual(ids(await world.create().loadSaved()), ids(chosen))
+  assert.equal(world.channelCalls.length, before)
+})
+
+test('the calendar finds earlier days and shows them in full, even after lowering the number', async () => {
+  const world = setup()
+  const first = await world.engine.loadToday()
+  world.now += DAY
+  await world.engine.loadToday()
+  world.context.limit = 2
+  const calls = world.channelCalls.length
+  assert.deepEqual(await world.engine.countPicks(['2026-12-21', '2026-12-22', '2026-12-23']), { '2026-12-22': 5, '2026-12-23': 5 })
+  const earlier = await world.engine.loadDay('2026-12-22')
+  assert.equal(earlier.day, '2026-12-22')
+  assert.deepEqual(ids(earlier), ids(first))
+  assert.equal(await world.engine.loadDay('2026-12-21'), null)
+  assert.equal(world.channelCalls.length, calls)
+})

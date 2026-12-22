@@ -2384,47 +2384,6 @@ function parseListItem(item, channelId, channelName) {
   }
 }
 
-/**
- * @param {YTNodes.CompactVideo | YTNodes.CompactMovie | YTNodes.LockupView} video
- */
-export function parseLocalWatchNextVideo(video) {
-  if (video.is(YTNodes.CompactMovie)) {
-    return {
-      type: 'video',
-      videoId: video.id,
-      title: video.title.text?.trim(),
-      author: video.author.name,
-      authorId: video.author.id,
-      collaborators: parseLocalCollaborators(video.author.collaborators),
-      lengthSeconds: video.duration.seconds
-    }
-  } else if (video.is(YTNodes.LockupView)) {
-    return parseLockupView(video)
-  } else {
-    let publishedText
-
-    if (video.published != null && !video.published.isEmpty()) {
-      publishedText = video.published.text
-    }
-
-    const published = calculatePublishedDate(publishedText, video.is_live, video.is_premiere)
-
-    return {
-      type: 'video',
-      videoId: video.video_id,
-      title: video.title.text?.trim(),
-      author: video.author.name,
-      authorId: video.author.id,
-      collaborators: parseLocalCollaborators(video.author.collaborators),
-      viewCount: video.view_count == null ? null : extractNumberFromString(video.view_count.text),
-      published,
-      lengthSeconds: isNaN(video.duration.seconds) ? '' : video.duration.seconds,
-      liveNow: video.is_live,
-      isUpcoming: video.is_premiere
-    }
-  }
-}
-
 function convertSearchFilters(filters) {
   const convertedFilters = {}
 

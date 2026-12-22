@@ -17,8 +17,9 @@
   min-inline-size: 0;
 }
 
+/* Only a little larger than the others */
 .lead .picture {
-  flex-basis: 100%;
+  flex: 2 1 400px;
 }
 
 .image {
@@ -36,10 +37,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.lead .words {
-  max-inline-size: 760px;
 }
 
 .words p {
@@ -60,7 +57,7 @@
 }
 
 .lead .pickTitle {
-  font-size: clamp(26px, 4vi, 34px);
+  font-size: 28px;
 }
 
 .details,

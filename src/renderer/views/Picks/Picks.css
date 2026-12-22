@@ -25,6 +25,13 @@
   font-size: 18px;
 }
 
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
+}
+
 .hint {
   margin: 0;
   color: var(--tertiary-text-color);
@@ -73,6 +80,11 @@
   font-size: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
 }
 
 .finish {

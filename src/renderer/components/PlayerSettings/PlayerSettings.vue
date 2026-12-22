@@ -43,13 +43,6 @@
       </div>
       <div class="switchColumn">
         <FtToggleSwitch
-          :label="t('Settings.Player Settings.Play Next Video')"
-          :compact="true"
-          :disabled="hideRecommendedVideos"
-          :default-value="playNextVideo"
-          @change="updatePlayNextVideo"
-        />
-        <FtToggleSwitch
           :label="t('Settings.Player Settings.Autoplay Playlists')"
           :compact="true"
           :default-value="autoplayPlaylists"
@@ -332,19 +325,6 @@ const videoSkipMouseScroll = computed(() => store.getters.getVideoSkipMouseScrol
 function updateVideoSkipMouseScroll(value) {
   store.dispatch('updateVideoSkipMouseScroll', value)
 }
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const playNextVideo = computed(() => store.getters.getPlayNextVideo)
-
-/**
- * @param {boolean} value
- */
-function updatePlayNextVideo(value) {
-  store.dispatch('updatePlayNextVideo', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideRecommendedVideos = computed(() => store.getters.getHideRecommendedVideos)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const autoplayPlaylists = computed(() => store.getters.getAutoplayPlaylists)

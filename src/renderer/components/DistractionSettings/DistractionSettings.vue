@@ -261,12 +261,6 @@
           :default-value="hideLiveChat"
           @change="updateHideLiveChat"
         />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Recommended Videos')"
-          :compact="true"
-          :default-value="hideRecommendedVideos"
-          @change="handleHideRecommendedVideos"
-        />
       </div>
     </div>
   </FtSettingsSection>
@@ -331,20 +325,6 @@ const hideChannelSubscriptions = computed(() => store.getters.getHideChannelSubs
  */
 function updateHideChannelSubscriptions(value) {
   store.dispatch('updateHideChannelSubscriptions', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideRecommendedVideos = computed(() => store.getters.getHideRecommendedVideos)
-
-/**
- * @param {boolean} value
- */
-function handleHideRecommendedVideos(value) {
-  if (value) {
-    store.dispatch('updatePlayNextVideo', false)
-  }
-
-  store.dispatch('updateHideRecommendedVideos', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

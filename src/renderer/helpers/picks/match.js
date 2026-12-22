@@ -1,0 +1,71 @@
+import { TOPICS, topicDistance } from './topics.js'
+
+/** Subjects that are not on the map of interests but that many subscriptions are about. */
+const OTHER_SUBJECTS = {
+  gaming: ['gameplay', 'gaming', 'game', 'minecraft', 'fortnite', 'roblox', 'nintendo', 'xbox', 'playstation', 'ps5', 'speedrun', 'playthrough', 'walkthrough', 'let\'s play', 'pokemon', 'pokémon', 'zelda', 'mario', 'elden ring', 'gta', 'call of duty', 'steam deck'],
+  sport: ['football', 'soccer', 'nba', 'nfl', 'ufc', 'boxing', 'premier league', 'goals', 'highlights', 'cricket', 'golf', 'tennis', 'formula 1', 'f1', 'wrestling'],
+  fitness: ['workout', 'gym', 'fitness', 'muscle', 'weight loss', 'fat loss', 'bodybuild'],
+  news: ['breaking', 'news', 'trump', 'election', 'president', 'minister', 'politic', 'ukraine'],
+  comedy: ['prank', 'funny', 'funniest', 'try not to laugh', 'reacts', 'reaction', 'sketch comedy', 'challenge', 'memes'],
+  vlogs: ['vlog', 'day in my life', 'day in the life', 'q&a', 'haul', 'my morning routine', 'storytime'],
+  beauty: ['makeup', 'skincare', 'hairstyle', 'outfit', 'fashion'],
+  money: ['crypto', 'bitcoin', 'stocks', 'investing', 'passive income', 'side hustle', 'make money'],
+  'true-crime': ['murder', 'true crime', 'killer', 'interrogation', 'missing person'],
+  gadgets: ['iphone', 'samsung', 'unboxing', 'review', 'laptop', 'smartphone', 'macbook', 'gpu'],
+  'music-videos': ['official video', 'official music video', 'lyrics', 'official audio', 'feat.', 'live session']
+}
+
+const ENOUGH = 0.2
+const NAME_WEIGHT = 0.3
+const DESCRIPTION_WEIGHT = 0.5
+const DESCRIPTION_LENGTH = 150
+
+const escape = (text) => text.replaceAll(/[$()*+.?[\\\]^{|}]/g, '\\$&')
+const startsAWord = (keywords) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${keywords.map(escape).join('|')})`, 'iu')
+
+const SUBJECTS = [
+  ...TOPICS.map(({ id, keywords }) => ({ id, isTopic: true, pattern: startsAWord(keywords) })),
+  ...Object.entries(OTHER_SUBJECTS).map(([id, keywords]) => ({ id, isTopic: false, pattern: startsAWord(keywords) }))
+]
+
+const isNear = (topic, interests) => interests.some(interest => topicDistance(topic, interest) <= 1)
+
+/**
+ * Compares what a channel makes with someone's interests. It only suggests: the person decides what to remove.
+ * @param {object} channel
+ * @param {string} channel.name
+ * @param {string[]} [channel.topics] when the channel is on our own list
+ * @param {{ title: string, description?: string }[]} channel.videos recent videos
+ * @param {string[]} interests
+ * @returns {{ result: 'match' | 'mismatch' | 'unclear', about?: string }}
+ */
+export function matchChannel({ name, topics, videos }, interests) {
+  if (topics?.length > 0) {
+    return topics.some(topic => isNear(topic, interests)) ? { result: 'match' } : { result: 'mismatch', about: topics[0] }
+  }
+
+  let matching = 0
+  let other = { id: null, share: 0 }
+
+  for (const { id, isTopic, pattern } of SUBJECTS) {
+    let score = 0
+    for (const { title, description = '' } of videos) {
+      if (pattern.test(title)) {
+        score++
+      } else if (pattern.test(description.slice(0, DESCRIPTION_LENGTH))) {
+        score += DESCRIPTION_WEIGHT
+      }
+    }
+    const share = score / Math.max(1, videos.length) + (pattern.test(name) ? NAME_WEIGHT : 0)
+
+    if (isTopic && isNear(id, interests)) {
+      matching = Math.max(matching, share)
+    } else if (share > other.share) {
+      other = { id, share }
+    }
+  }
+
+  // When in doubt the channel is kept off the list of suggestions
+  if (matching >= ENOUGH && matching >= other.share / 2) { return { result: 'match' } }
+  return other.share >= ENOUGH ? { result: 'mismatch', about: other.id } : { result: 'unclear' }
+}

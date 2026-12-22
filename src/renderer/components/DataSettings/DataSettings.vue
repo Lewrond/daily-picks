@@ -11,6 +11,11 @@
         @click="importSubscriptions"
       />
       <FtButton
+        v-if="hasInterests && profileList[0]?.subscriptions.length > 0"
+        :label="$t('Picks.Check.Title')"
+        @click="checkAllSubscriptions"
+      />
+      <FtButton
         :label="$t('Settings.Data Settings.Manage Subscriptions')"
         @click="openProfileSettings"
       />
@@ -104,11 +109,16 @@
       :option-values="WATCH_SEARCH_HISTORY_PROMPT_VALUES"
       @click="exportSearchHistory"
     />
+    <SubscriptionCheck
+      v-if="channelsToCheck.length > 0"
+      :channels="channelsToCheck"
+      @close="channelsToCheck = []"
+    />
   </FtSettingsSection>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -117,11 +127,13 @@ import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
 import FtSettingsSection from '../FtSettingsSection/FtSettingsSection.vue'
 import FtTooltip from '../FtTooltip/FtTooltip.vue'
+import SubscriptionCheck from '../SubscriptionCheck/SubscriptionCheck.vue'
 
 import store from '../../store/index'
 import { defaultUpdaterId, NON_TRANSFERABLE_SETTINGS } from '../../store/modules/settings'
 
 import { MAIN_PROFILE_ID } from '../../../constants'
+import { usePicksSettings } from '../../composables/picks-settings'
 import { calculateColorLuminance, getRandomColor } from '../../helpers/colors'
 import {
   deepCopy,
@@ -137,6 +149,7 @@ const IMPORT_DIRECTORY_ID = 'data-settings-import'
 const START_IN_DIRECTORY = 'downloads'
 
 const { t } = useI18n()
+const { interests } = usePicksSettings()
 const router = useRouter()
 
 function openProfileSettings() {
@@ -208,7 +221,39 @@ const primaryProfile = computed(() => deepCopy(profileList.value[0]))
 
 // #region subscriptions import
 
+/** @type {Promise<void>[]} */
+let savingProfiles = []
+
+/**
+ * @param {any} profile
+ */
+function saveProfile(profile) {
+  savingProfiles.push(store.dispatch('updateProfile', profile))
+}
+
+/** @type {import('vue').ShallowRef<{ id: string, name: string }[]>} subscriptions being compared with the interests */
+const channelsToCheck = shallowRef([])
+
+const hasInterests = computed(() => interests.value.length > 0)
+
+function checkAllSubscriptions() {
+  channelsToCheck.value = profileList.value[0].subscriptions.map(({ id, name }) => ({ id, name }))
+}
+
 async function importSubscriptions() {
+  const before = new Set(profileList.value[0].subscriptions.map(({ id }) => id))
+  await importSubscriptionFile()
+  await Promise.all(savingProfiles)
+  savingProfiles = []
+
+  if (hasInterests.value) {
+    channelsToCheck.value = profileList.value[0].subscriptions
+      .filter(({ id }) => !before.has(id))
+      .map(({ id, name }) => ({ id, name }))
+  }
+}
+
+async function importSubscriptionFile() {
   let response
   try {
     response = await readFileWithPicker(
@@ -352,7 +397,7 @@ function importFreeTubeSubscriptions(textDecode) {
 
           return profileIndex === index
         })
-        store.dispatch('updateProfile', primaryProfile.value)
+        saveProfile(primaryProfile.value)
       } else {
         const existingProfileIndex = profileList.value.findIndex((profile) => {
           return profile.name.includes(profileObject.name)
@@ -368,9 +413,9 @@ function importFreeTubeSubscriptions(textDecode) {
 
             return profileIndex === index
           })
-          store.dispatch('updateProfile', existingProfile)
+          saveProfile(existingProfile)
         } else {
-          store.dispatch('updateProfile', profileObject)
+          saveProfile(profileObject)
         }
 
         primaryProfile.value.subscriptions = primaryProfile.value.subscriptions.concat(profileObject.subscriptions)
@@ -381,7 +426,7 @@ function importFreeTubeSubscriptions(textDecode) {
 
           return profileIndex === index
         })
-        store.dispatch('updateProfile', primaryProfile.value)
+        saveProfile(primaryProfile.value)
       }
     }
   })
@@ -429,7 +474,7 @@ function importCsvYouTubeSubscriptions(textDecode) { // first row = header, last
   })
 
   primaryProfile.value.subscriptions = primaryProfile.value.subscriptions.concat(subscriptions)
-  store.dispatch('updateProfile', primaryProfile.value)
+  saveProfile(primaryProfile.value)
   showToast(t('Settings.Data Settings.All subscriptions have been successfully imported'))
   store.commit('setShowProgressBar', false)
 }
@@ -468,7 +513,7 @@ function importYouTubeSubscriptions(textDecode) {
   })
 
   primaryProfile.value.subscriptions = primaryProfile.value.subscriptions.concat(subscriptions)
-  store.dispatch('updateProfile', primaryProfile.value)
+  saveProfile(primaryProfile.value)
   showToast(t('Settings.Data Settings.All subscriptions have been successfully imported'))
   store.commit('setShowProgressBar', false)
 }
@@ -545,7 +590,7 @@ function importOpmlYouTubeSubscriptions(data) {
   })
 
   primaryProfile.value.subscriptions = primaryProfile.value.subscriptions.concat(subscriptions)
-  store.dispatch('updateProfile', primaryProfile.value)
+  saveProfile(primaryProfile.value)
   showToast(t('Settings.Data Settings.All subscriptions have been successfully imported'))
   store.commit('setShowProgressBar', false)
 }
@@ -588,7 +633,7 @@ function importNewPipeSubscriptions(newPipeData) {
   })
 
   primaryProfile.value.subscriptions = primaryProfile.value.subscriptions.concat(subscriptions)
-  store.dispatch('updateProfile', primaryProfile.value)
+  saveProfile(primaryProfile.value)
   showToast(t('Settings.Data Settings.All subscriptions have been successfully imported'))
   store.commit('updateShowProgressBar', false)
 }

@@ -19,6 +19,7 @@
       @play="handlePlay"
       @pause="handlePause"
       @ended="handleEnded"
+      @seeking="hasEnded = false"
       @canplay="handleCanPlay"
       @volumechange="updateVolume"
       @timeupdate="handleTimeupdate"
@@ -111,6 +112,10 @@
         </span>
       </p>
     </div>
+    <slot
+      v-if="hasEnded"
+      name="ended"
+    />
     <div
       v-if="sponsorBlockShowSkippedToast && skippedSponsorBlockSegments.length > 0"
       class="skippedSegmentsWrapper"
@@ -1159,7 +1164,12 @@ watch(locale, setLocale)
 
 // #region video event handlers
 
+/** Stays true until the video is played again or moved back. */
+const hasEnded = ref(false)
+
 function handlePlay() {
+  hasEnded.value = false
+
   if (process.env.IS_ELECTRON) {
     window.ftElectron.startPowerSaveBlocker()
   }
@@ -1178,6 +1188,8 @@ function handlePause() {
 }
 
 function handleEnded() {
+  hasEnded.value = true
+
   stopPowerSaveBlocker()
 
   if ('mediaSession' in navigator) {
