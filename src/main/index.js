@@ -324,15 +324,15 @@ function runApp() {
 
   // See: https://stackoverflow.com/questions/45570589/electron-protocol-handler-not-working-on-windows
   // remove so we can register each time as we run the app.
-  app.removeAsDefaultProtocolClient('freetube')
+  app.removeAsDefaultProtocolClient('dailypicks')
 
   // If we are running a non-packaged version of the app && on windows
   if (process.env.NODE_ENV === 'development' && process.platform === 'win32') {
     // Set the path of electron.exe and your app.
     // These two additional parameters are only available on windows.
-    app.setAsDefaultProtocolClient('freetube', process.execPath, [path.resolve(process.argv[1])])
+    app.setAsDefaultProtocolClient('dailypicks', process.execPath, [path.resolve(process.argv[1])])
   } else {
-    app.setAsDefaultProtocolClient('freetube')
+    app.setAsDefaultProtocolClient('dailypicks')
   }
 
   if (process.env.NODE_ENV !== 'development') {
@@ -1110,7 +1110,7 @@ function runApp() {
           tray = new Tray(icon)
 
           tray.setIgnoreDoubleClickEvents(true)
-          tray.setToolTip('FreeTube')
+          tray.setToolTip('Daily Picks')
 
           trayWindows = [window]
           createTrayContextMenu()
@@ -2320,9 +2320,9 @@ function runApp() {
   }
 
   function baseUrl(arg) {
-    let newArg = arg.replace('freetube://', '')
+    let newArg = arg.replace('dailypicks://', '')
     // add support for authority free url
-      .replace('freetube:', '')
+      .replace('dailypicks:', '')
 
     // fix for Qt URL, like `freetube://https//www.youtube.com/watch?v=...`
     // For details see https://github.com/FreeTubeApp/FreeTube/pull/3119

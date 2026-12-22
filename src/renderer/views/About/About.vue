@@ -56,60 +56,14 @@ const versionNumber = `v${packageDetails.version}`
 const chunks = computed(() => [
   {
     icon: ['fab', 'github'],
-    title: t('About.Source code'),
+    title: t('About.Based on FreeTube'),
     content: [
       '<a href="https://github.com/FreeTubeApp/FreeTube" lang="en" dir="ltr">GitHub: FreeTubeApp/FreeTube</a>',
       t('About.Licensed under the {licenseLink}', {
         licenseLink: `<a href="https://www.gnu.org/licenses/agpl-3.0.en.html">${t('About.AGPLv3')}</a>`,
       }),
+      t('About.Not affiliated with FreeTube'),
     ].join('<br>'),
-  },
-  {
-    icon: ['fas', 'file-download'],
-    title: t('About.Downloads / Changelog'),
-    content: `<a href="https://github.com/FreeTubeApp/FreeTube/releases">${t('About.GitHub releases')}</a>`,
-  },
-  {
-    icon: ['fas', 'question-circle'],
-    title: t('About.Help'),
-    content: [
-      `<a href="https://docs.freetubeapp.io/">${t('About.FreeTube Wiki')}</a>`,
-      `<a href="https://docs.freetubeapp.io/faq/">${t('About.FAQ')}</a>`,
-      `<a href="https://github.com/FreeTubeApp/FreeTube/discussions/">${t('About.Discussions')}</a>`
-    ].join(' / '),
-  },
-  {
-    icon: ['fas', 'exclamation-circle'],
-    title: t('About.Report a problem'),
-    content: [
-      `<a href="https://github.com/FreeTubeApp/FreeTube/issues">${t('About.GitHub issues')}</a>`,
-      t('About.Please check for duplicates before posting'),
-    ].join('<br>'),
-  },
-  {
-    icon: ['fas', 'globe'],
-    title: t('About.Website'),
-    content: '<a href="https://freetubeapp.io/">https://freetubeapp.io/</a>',
-  },
-  {
-    icon: ['fab', 'mastodon'],
-    title: t('About.Mastodon'),
-    content: '<a href="https://fosstodon.org/@FreeTube">@FreeTube@fosstodon.org</a>',
-  },
-  {
-    icon: ['fab', 'matrix'],
-    title: t('About.Chat on Matrix'),
-    content: [
-      '<a href="https://matrix.to/#/#freetubeapp:matrix.org">#freetubeapp:matrix.org</a>',
-      t('About.Please read the {roomRulesLink}', {
-        roomRulesLink: `<a href="https://docs.freetubeapp.io/community/matrix/">${t('About.room rules')}</a>`,
-      }),
-    ].join('<br>'),
-  },
-  {
-    icon: ['fas', 'language'],
-    title: t('About.Translate'),
-    content: '<a href="https://hosted.weblate.org/engage/free-tube/">https://hosted.weblate.org/engage/free-tube/</a>',
   },
   {
     icon: ['fas', 'users'],
@@ -120,7 +74,7 @@ const chunks = computed(() => [
   },
   {
     icon: ['fab', 'bitcoin'],
-    title: `${t('About.Donate')} - BTC`,
+    title: `${t('About.Donate to FreeTube')} - BTC`,
     content: `<a href="bitcoin:${ABOUT_BITCOIN_ADDRESS}">${ABOUT_BITCOIN_ADDRESS}</a>`
   }
 ])

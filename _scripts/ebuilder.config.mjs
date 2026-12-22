@@ -2,7 +2,7 @@ import packageDetails from '../package.json' with { type: 'json' }
 
 /** @satisfies {import('electron-builder').Configuration} */
 export default {
-  appId: `io.freetubeapp.${packageDetails.name}`,
+  appId: `app.dailypicks.${packageDetails.name}`,
   copyright: 'Copyleft © 2020-2026',
   // asar: false,
   // compression: 'store',
@@ -12,9 +12,9 @@ export default {
   },
   protocols: [
     {
-      name: 'FreeTube',
+      name: 'Daily Picks',
       schemes: [
-        'freetube'
+        'dailypicks'
       ]
     }
   ],
@@ -110,10 +110,10 @@ export default {
     type: 'distribution',
     extendInfo: {
       CFBundleURLTypes: [
-        'freetube'
+        'dailypicks'
       ],
       CFBundleURLSchemes: [
-        'freetube'
+        'dailypicks'
       ],
 
       // Clear the default usage descriptions in the Info.plist file set by Electron that we don't need

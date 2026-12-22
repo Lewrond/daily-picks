@@ -1,7 +1,7 @@
 {
-  "name": "freetube",
-  "productName": "FreeTube",
-  "description": "A private YouTube client",
+  "name": "daily-picks",
+  "productName": "Daily Picks",
+  "description": "A small daily set of good videos, based on FreeTube",
   "version": "0.26.1",
   "license": "AGPL-3.0-or-later",
   "main": "./dist/main.js",
@@ -19,6 +19,7 @@
     "url": "https://github.com/FreeTubeApp/FreeTube/issues"
   },
   "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
     "build": "pnpm run pack && pnpm run build-release:x64",
     "build:arm64": "pnpm run pack && pnpm run build-release:arm64",
     "build:x64-arm64": "pnpm run pack && pnpm run build-release:x64-arm64",
@@ -60,7 +61,6 @@
     "dompurify": "^3.5.1",
     "electron-context-menu": "^5.1.0",
     "googlevideo": "^5.2.0",
-    "marked": "^18.4.2",
     "process": "^0.11.10",
     "shaka-player": "^5.3.8",
     "swiper": "^14.5.0",
