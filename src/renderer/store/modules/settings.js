@@ -233,6 +233,7 @@ const state = {
   picksBlockedTopics: '[]',
   picksRemovedChannels: '[]',
   picksWildcardShare: 0.2,
+  rediscoverDailyLimit: 5,
   picksPopularityWeight: 0.2,
   picksSetupDone: false,
   listType: 'grid',

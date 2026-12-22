@@ -52,6 +52,13 @@ function setup(count = 20) {
     return world.create().find({ subscriptions: world.subscriptions, excludedVideoIds: new Set(), count: 12, onFound: item => found.push(item), isCancelled: () => false, ...options })
       .then(status => ({ status, found }))
   }
+  world.day = async (options = {}) => {
+    let videos = []
+    const status = await world.create().loadDay({
+      subscriptions: world.subscriptions, excludedVideoIds: new Set(), limit: 5, onChange: list => { videos = list }, isCancelled: () => false, ...options
+    })
+    return { status, videos }
+  }
   return world
 }
 
@@ -89,4 +96,52 @@ test('stops asking when someone leaves the page', async () => {
   const world = setup()
   await world.find({ isCancelled: () => world.calls.length >= 2 })
   assert.equal(world.calls.length, 2)
+})
+
+test('the day\'s set stays the same on every visit and after a restart, until the next day', async () => {
+  const world = setup()
+  const first = await world.day()
+  assert.equal(first.videos.length, 5)
+  const calls = world.calls.length
+  assert.deepEqual((await world.day()).videos, first.videos)
+  world.now += 6 * 60 * 60 * 1000
+  assert.deepEqual((await world.day()).videos, first.videos)
+  assert.equal(world.calls.length, calls)
+
+  world.now += DAY
+  const next = await world.day()
+  assert.equal(next.videos.length, 5)
+  assert.ok(!next.videos.some(({ videoId }) => first.videos.some(other => other.videoId === videoId)))
+})
+
+test('raising the number adds to the end, and lowering it only hides some', async () => {
+  const world = setup()
+  const five = await world.day()
+  const eight = await world.day({ limit: 8 })
+  assert.equal(eight.videos.length, 8)
+  assert.deepEqual(eight.videos.slice(0, 5), five.videos)
+  assert.deepEqual((await world.day({ limit: 3 })).videos, five.videos.slice(0, 3))
+  assert.deepEqual((await world.day({ limit: 8 })).videos, eight.videos)
+})
+
+test('leaving the page early keeps what was found, and the next visit finishes it', async () => {
+  const world = setup()
+  const early = await world.day({ isCancelled: () => world.calls.length >= 3 })
+  assert.equal(early.videos.length, 2)
+  const later = await world.day()
+  assert.equal(later.videos.length, 5)
+  assert.deepEqual(later.videos.slice(0, 2), early.videos)
+})
+
+test('losing the connection halfway is tried again, but running out of videos is not', async () => {
+  const world = setup()
+  world.broken = true
+  assert.equal((await world.day()).status, 'offline')
+  world.broken = false
+  assert.equal((await world.day()).videos.length, 5)
+
+  const few = setup(1)
+  const excludedVideoIds = new Set(['UC0-0', 'UC0-1', 'UC0-2', 'UC0-3', 'UC0-4', 'UC0-5', 'UC0-6', 'UC0-7'])
+  assert.equal((await few.day({ excludedVideoIds })).videos.length, 2)
+  assert.equal((await few.day()).videos.length, 2)
 })

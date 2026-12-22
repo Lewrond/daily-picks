@@ -6,14 +6,10 @@ import { DBPicksHandlers } from '../../datastores/handlers/index'
 import { getLocalChannelArchive } from '../helpers/api/local'
 import { createRediscover } from '../helpers/picks/rediscover'
 
-const BATCH = 12
-
-// Kept outside the page, so that going back from a video shows the same ones
 /** @type {import('vue').ShallowRef<import('../helpers/picks/rediscover').OlderVideo[]>} */
 const videos = shallowRef([])
-/** @type {import('vue').Ref<'new' | 'loading' | 'ready' | 'empty' | 'offline'>} */
-const status = ref('new')
-const shown = new Set()
+/** @type {import('vue').Ref<'loading' | 'ready' | 'empty' | 'offline'>} */
+const status = ref('loading')
 let run = 0
 
 const rediscover = createRediscover({
@@ -24,33 +20,27 @@ const rediscover = createRediscover({
   random: Math.random
 })
 
-/** Replaces what is on the page with another random set. */
-async function shuffle() {
+/** Shows today's videos, looking for more only when the day's number is not complete yet. */
+async function load() {
   const thisRun = ++run
-  videos.value = []
+  const isCancelled = () => thisRun !== run
   status.value = 'loading'
 
-  const result = await rediscover.find({
+  const result = await rediscover.loadDay({
     subscriptions: store.getters.getProfileList[0]?.subscriptions ?? [],
-    excludedVideoIds: new Set([...Object.keys(store.getters.getHistoryCacheById), ...shown]),
-    count: BATCH,
-    onFound: (video) => {
-      shown.add(video.videoId)
-      videos.value = [...videos.value, video]
-    },
-    isCancelled: () => thisRun !== run
+    excludedVideoIds: new Set(Object.keys(store.getters.getHistoryCacheById)),
+    limit: store.getters.getRediscoverDailyLimit,
+    onChange: (list) => { if (!isCancelled()) { videos.value = list } },
+    isCancelled
   })
-  if (thisRun === run) { status.value = result }
+  if (!isCancelled()) { status.value = result }
 }
 
-/** Stops reading channels, keeping what was found so far. */
+/** Stops reading channels. What was found is saved, and the next visit carries on. */
 function stop() {
-  if (status.value !== 'loading') { return }
-
   run++
-  status.value = videos.value.length > 0 ? 'ready' : 'new'
 }
 
 export function useRediscover() {
-  return { videos, status, shuffle, stop }
+  return { videos, status, load, stop }
 }

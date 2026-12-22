@@ -1,23 +1,12 @@
 <template>
   <main class="page">
-    <header class="top">
-      <div>
-        <h1 class="title">
-          {{ t('Picks.Rediscover') }}
-        </h1>
-        <p class="intro">
-          {{ t('Picks.Older.Intro') }}
-        </p>
-      </div>
-      <button
-        v-if="hasSubscriptions"
-        type="button"
-        class="mainButton"
-        :disabled="status === 'loading'"
-        @click="shuffle"
-      >
-        {{ t('Picks.Older.Shuffle') }}
-      </button>
+    <header>
+      <h1 class="title">
+        {{ t('Picks.Rediscover') }}
+      </h1>
+      <p class="intro">
+        {{ t('Picks.Older.Intro') }}
+      </p>
     </header>
 
     <div
@@ -35,12 +24,19 @@
       </p>
     </div>
     <div
-      v-else-if="status === 'offline'"
+      v-else-if="status === 'offline' && videos.length === 0"
       class="message"
       role="alert"
     >
       <h2>{{ t('Picks.YouTube unreachable') }}</h2>
       <p>{{ t('Picks.Check your connection') }}</p>
+      <button
+        type="button"
+        class="mainButton"
+        @click="load"
+      >
+        {{ t('Picks.Retry') }}
+      </button>
     </div>
     <p
       v-else-if="status === 'empty'"
@@ -99,6 +95,12 @@
     >
       {{ t('Picks.Older.Looking') }}
     </p>
+    <p
+      v-else-if="videos.length > 0"
+      class="hint"
+    >
+      {{ t('Picks.More at 4 am') }}
+    </p>
   </main>
 </template>
 
@@ -111,7 +113,7 @@ import store from '../../store/index'
 import { useRediscover } from '../../composables/rediscover'
 
 const { t, locale } = useI18n()
-const { videos, status, shuffle, stop } = useRediscover()
+const { videos, status, load, stop } = useRediscover()
 
 const yearFormat = computed(() => new Intl.DateTimeFormat(locale.value, { year: 'numeric' }))
 
@@ -119,7 +121,7 @@ const yearFormat = computed(() => new Intl.DateTimeFormat(locale.value, { year: 
 const hasSubscriptions = computed(() => store.getters.getProfileList[0]?.subscriptions.length > 0)
 
 watch(hasSubscriptions, (value) => {
-  if (value && status.value === 'new') { shuffle() }
+  if (value) { load() }
 }, { immediate: true })
 
 onBeforeUnmount(stop)
@@ -127,14 +129,6 @@ onBeforeUnmount(stop)
 
 <style scoped src="../Picks/Picks.css" />
 <style scoped>
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
 .videos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));

@@ -49,79 +49,122 @@ export function createRediscover({ storage, fetchArchive, wait, now, random }) {
     return items.map(item => ({ item, order: random() })).sort((a, b) => a.order - b.order).map(({ item }) => item)
   }
 
+  /**
+   * Calls `onFound` for each video as soon as it is known, as reading many channels takes a while.
+   * @param {object} options
+   * @param {{ id: string, name: string }[]} options.subscriptions
+   * @param {Set<string>} options.excludedVideoIds
+   * @param {number} options.count
+   * @param {(video: OlderVideo) => void | Promise<void>} options.onFound
+   * @param {() => boolean} options.isCancelled
+   * @returns {Promise<'ready' | 'empty' | 'offline'>}
+   */
+  async function find({ subscriptions, excludedVideoIds, count, onFound, isCancelled }) {
+    const excluded = new Set(excludedVideoIds)
+    const today = dayKey(new Date(now()))
+    let budget = await storage.get('rediscover-budget')
+    if (budget?.day !== today) { budget = { _id: 'rediscover-budget', day: today, channels: 0 } }
+
+    let failures = 0
+    let hasRequested = false
+    let found = 0
+
+    async function readArchive({ id }) {
+      const saved = await storage.get(`archive:${id}`)
+      if (saved && now() - saved.fetchedAt < CACHE_TIME) { return saved }
+      if (failures >= FAILURES_BEFORE_STOPPING || budget.channels >= CHANNELS_PER_DAY) { return saved ?? null }
+
+      if (hasRequested) { await wait(REQUEST_GAP) }
+      hasRequested = true
+      try {
+        const answer = await fetchArchive(id)
+        failures = 0
+        budget.channels++
+        await storage.set({ ...budget })
+
+        const doc = {
+          _id: `archive:${id}`,
+          fetchedAt: now(),
+          typicalViews: answer?.typicalViews ?? null,
+          videos: (answer?.videos ?? []).map(({ videoId, title, author, lengthSeconds, viewCount, published, liveNow, isUpcoming }) => ({
+            videoId, title, author, lengthSeconds: Number(lengthSeconds) || 0, viewCount: viewCount ?? null, published: published ?? null, liveNow, isUpcoming
+          }))
+        }
+        await storage.set(doc)
+        return doc
+      } catch (error) {
+        console.error('Reading older videos failed', error)
+        failures++
+        return saved ?? null
+      }
+    }
+
+    let channels = shuffle(subscriptions)
+    while (channels.length > 0 && found < count) {
+      const useful = []
+      for (const channel of channels) {
+        if (found >= count || isCancelled()) { break }
+
+        const archive = await readArchive(channel)
+        const video = archive && pickOlderVideo({ ...archive, now: now(), excludedVideoIds: excluded, random })
+        if (video && !isCancelled()) {
+          excluded.add(video.videoId)
+          await onFound({ ...video, authorId: channel.id, author: video.author || channel.name })
+          found++
+          useful.push(channel)
+        }
+      }
+      if (isCancelled()) { break }
+      // With only a few subscriptions, go round again
+      channels = shuffle(useful)
+    }
+
+    if (failures > 0 && found < count) { return 'offline' }
+    return found > 0 ? 'ready' : 'empty'
+  }
+
   return {
+    find,
+
     /**
-     * Calls `onFound` for each video as soon as it is known, as reading many channels takes a while.
+     * The videos for today. They are chosen once and saved, so they stay the same until 4 am.
      * @param {object} options
      * @param {{ id: string, name: string }[]} options.subscriptions
      * @param {Set<string>} options.excludedVideoIds
-     * @param {number} options.count
-     * @param {(video: OlderVideo) => void} options.onFound
+     * @param {number} options.limit
+     * @param {(videos: OlderVideo[]) => void} options.onChange called whenever there is more to show
      * @param {() => boolean} options.isCancelled
      * @returns {Promise<'ready' | 'empty' | 'offline'>}
      */
-    async find({ subscriptions, excludedVideoIds, count, onFound, isCancelled }) {
-      const excluded = new Set(excludedVideoIds)
-      const today = dayKey(new Date(now()))
-      let budget = await storage.get('rediscover-budget')
-      if (budget?.day !== today) { budget = { _id: 'rediscover-budget', day: today, channels: 0 } }
+    async loadDay({ subscriptions, excludedVideoIds, limit, onChange, isCancelled }) {
+      const id = `rediscover:${dayKey(new Date(now()))}`
+      const today = await storage.get(id) ?? { _id: id, videos: [], ranOutAt: 0 }
+      onChange(today.videos.slice(0, limit))
 
-      let failures = 0
-      let hasRequested = false
-      let found = 0
+      // When nothing suitable was left last time, only a larger number is worth another look
+      const missing = limit <= today.ranOutAt ? 0 : limit - today.videos.length
+      if (missing <= 0) { return today.videos.length > 0 ? 'ready' : 'empty' }
 
-      async function readArchive({ id }) {
-        const saved = await storage.get(`archive:${id}`)
-        if (saved && now() - saved.fetchedAt < CACHE_TIME) { return saved }
-        if (failures >= FAILURES_BEFORE_STOPPING || budget.channels >= CHANNELS_PER_DAY) { return saved ?? null }
-
-        if (hasRequested) { await wait(REQUEST_GAP) }
-        hasRequested = true
-        try {
-          const answer = await fetchArchive(id)
-          failures = 0
-          budget.channels++
-          await storage.set({ ...budget })
-
-          const doc = {
-            _id: `archive:${id}`,
-            fetchedAt: now(),
-            typicalViews: answer?.typicalViews ?? null,
-            videos: (answer?.videos ?? []).map(({ videoId, title, author, lengthSeconds, viewCount, published, liveNow, isUpcoming }) => ({
-              videoId, title, author, lengthSeconds: Number(lengthSeconds) || 0, viewCount: viewCount ?? null, published: published ?? null, liveNow, isUpcoming
-            }))
-          }
-          await storage.set(doc)
-          return doc
-        } catch (error) {
-          console.error('Reading older videos failed', error)
-          failures++
-          return saved ?? null
+      const offered = await storage.get('rediscover-offered') ?? { _id: 'rediscover-offered', ids: [] }
+      const result = await find({
+        subscriptions,
+        excludedVideoIds: new Set([...excludedVideoIds, ...offered.ids]),
+        count: missing,
+        isCancelled,
+        onFound: async (video) => {
+          today.videos.push(video)
+          offered.ids.push(video.videoId)
+          await storage.set(today)
+          await storage.set(offered)
+          onChange(today.videos.slice(0, limit))
         }
+      })
+
+      if (!isCancelled() && result !== 'offline' && today.videos.length < limit) {
+        today.ranOutAt = limit
+        await storage.set(today)
       }
-
-      let channels = shuffle(subscriptions)
-      while (channels.length > 0 && found < count) {
-        const useful = []
-        for (const channel of channels) {
-          if (found >= count || isCancelled()) { break }
-
-          const archive = await readArchive(channel)
-          const video = archive && pickOlderVideo({ ...archive, now: now(), excludedVideoIds: excluded, random })
-          if (video && !isCancelled()) {
-            excluded.add(video.videoId)
-            onFound({ ...video, authorId: channel.id, author: video.author || channel.name })
-            found++
-            useful.push(channel)
-          }
-        }
-        if (isCancelled()) { break }
-        // With only a few subscriptions, go round again
-        channels = shuffle(useful)
-      }
-
-      if (found > 0) { return 'ready' }
-      return failures > 0 ? 'offline' : 'empty'
+      return today.videos.length > 0 && result === 'empty' ? 'ready' : result
     }
   }
 }

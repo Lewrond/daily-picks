@@ -22,6 +22,14 @@
         value-extension="%"
         @change="updateWildcardShare"
       />
+      <FtSlider
+        :label="t('Picks.Older.Daily number')"
+        :default-value="rediscoverDailyLimit"
+        :min-value="1"
+        :max-value="20"
+        :step="1"
+        @change="updateRediscoverDailyLimit"
+      />
     </div>
     <p class="hint">
       {{ t('Picks.Changes tomorrow') }}
@@ -80,6 +88,9 @@ const popularityWeight = computed(() => store.getters.getPicksPopularityWeight)
 /** @type {import('vue').ComputedRef<number>} */
 const wildcardShare = computed(() => store.getters.getPicksWildcardShare)
 
+/** @type {import('vue').ComputedRef<number>} */
+const rediscoverDailyLimit = computed(() => store.getters.getRediscoverDailyLimit)
+
 /** @type {import('vue').ComputedRef<string[]>} */
 const removed = computed(() => parseList(store.getters.getPicksRemovedChannels))
 
@@ -95,6 +106,13 @@ function updatePopularityWeight(percent) {
  */
 function updateWildcardShare(percent) {
   store.dispatch('updatePicksWildcardShare', percent / 100)
+}
+
+/**
+ * @param {number} count
+ */
+function updateRediscoverDailyLimit(count) {
+  store.dispatch('updateRediscoverDailyLimit', count)
 }
 
 /**

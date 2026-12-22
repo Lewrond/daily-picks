@@ -1249,10 +1249,10 @@ Picks:
   Library: 'Library'
   Rediscover: 'Rediscover'
   Older:
-    Intro: 'Older videos from channels you follow, picked at random. These don''t count towards your daily number.'
-    Shuffle: 'Show me others'
+    Intro: 'Older videos from channels you follow, picked at random. They change once a day and don''t count towards your picks.'
+    Daily number: 'Rediscover videos a day'
     Looking: 'Looking through your subscriptions. This is slower the first time.'
-    None left: 'We found no older videos you haven''t seen. Try again tomorrow.'
+    None left: 'We found no older videos you haven''t seen today.'
     No subscriptions: 'This page needs some subscriptions'
     Import in settings: 'Import them in Settings, or subscribe to a channel you like'
   Interests: 'Interests'
