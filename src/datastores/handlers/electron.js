@@ -209,6 +209,20 @@ class SubscriptionCache {
   }
 }
 
+class Picks {
+  static find(_id) {
+    return window.ftElectron.dbPicks(DBActions.GENERAL.FIND, _id)
+  }
+
+  static upsert(doc) {
+    return window.ftElectron.dbPicks(DBActions.GENERAL.UPSERT, doc)
+  }
+
+  static deleteAll() {
+    return window.ftElectron.dbPicks(DBActions.GENERAL.DELETE_ALL)
+  }
+}
+
 export {
   Settings as settings,
   History as history,
@@ -216,4 +230,5 @@ export {
   Playlists as playlists,
   SearchHistory as searchHistory,
   SubscriptionCache as subscriptionCache,
+  Picks as picks,
 }

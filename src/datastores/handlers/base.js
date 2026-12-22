@@ -399,6 +399,20 @@ class SubscriptionCache {
   }
 }
 
+class Picks {
+  static find(_id) {
+    return db.picks.findOneAsync({ _id })
+  }
+
+  static upsert(doc) {
+    return db.picks.updateAsync({ _id: doc._id }, doc, { upsert: true })
+  }
+
+  static deleteAll() {
+    return db.picks.removeAsync({}, { multi: true })
+  }
+}
+
 function loadDatastores() {
   return Promise.allSettled([
     db.settings.loadDatabaseAsync(),
@@ -407,6 +421,7 @@ function loadDatastores() {
     db.playlists.loadDatabaseAsync(),
     db.searchHistory.loadDatabaseAsync(),
     db.subscriptionCache.loadDatabaseAsync(),
+    db.picks.loadDatabaseAsync(),
   ])
 }
 
@@ -418,6 +433,7 @@ function compactAllDatastores() {
     db.playlists.compactDatafileAsync(),
     db.searchHistory.compactDatafileAsync(),
     db.subscriptionCache.compactDatafileAsync(),
+    db.picks.compactDatafileAsync(),
   ])
 }
 
@@ -428,6 +444,7 @@ export {
   Playlists as playlists,
   SearchHistory as searchHistory,
   SubscriptionCache as subscriptionCache,
+  Picks as picks,
 
   loadDatastores,
   compactAllDatastores,

@@ -2093,6 +2093,30 @@ function runApp() {
   })
 
   // *********** //
+  // Daily picks
+  ipcMain.handle(IpcChannels.DB_PICKS, async (event, { action, data }) => {
+    if (!isFreeTubeUrl(event.senderFrame.url)) {
+      return
+    }
+
+    switch (action) {
+      case DBActions.GENERAL.FIND:
+        return await baseHandlers.picks.find(data)
+
+      case DBActions.GENERAL.UPSERT:
+        await baseHandlers.picks.upsert(data)
+        return null
+
+      case DBActions.GENERAL.DELETE_ALL:
+        await baseHandlers.picks.deleteAll()
+        return null
+
+      default:
+        throw new Error('invalid picks db action')
+    }
+  })
+
+  // *********** //
   // Profiles
   ipcMain.handle(IpcChannels.DB_SUBSCRIPTION_CACHE, async (event, { action, data }) => {
     if (!isFreeTubeUrl(event.senderFrame.url)) {

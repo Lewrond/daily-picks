@@ -1,0 +1,289 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { createPicksEngine } from '../../src/renderer/helpers/picks/engine.js'
+
+const HOUR = 60 * 60 * 1000
+const DAY = 24 * HOUR
+
+function setup(options = {}) {
+  const channels = options.channels ?? ['history', 'history', 'history', 'history', 'history', 'history', 'painting', 'painting', 'painting',
+    'robotics', 'robotics', 'weather', 'weather'].map((topic, index) => ({
+    id: `UC${index}`, name: `Channel ${index}`, topics: [topic], reason: 'Careful work', beginnerFriendly: true
+  }))
+  const world = {
+    now: new Date(2026, 11, 22, 12).getTime(),
+    offline: false,
+    broken: new Set(),
+    unavailable: new Set(),
+    channelCalls: [],
+    detailCalls: [],
+    waits: [],
+    active: 0,
+    maxActive: 0,
+    videosPerChannel: options.videosPerChannel ?? 12,
+    docs: new Map(),
+    context: {
+      limit: 5,
+      interests: [{ topic: 'history', weight: 2 }, { topic: 'painting', weight: 1 }],
+      blocked: [],
+      wildcardShare: 0.2,
+      popularityWeight: 0.2,
+      channels,
+      subscribedIds: new Set(),
+      hiddenChannelIds: new Set(),
+      watchedIds: new Set(),
+      recentTopics: [],
+      ...options.context
+    }
+  }
+  const request = async (id, list, answer) => {
+    list.push(id)
+    world.active++
+    world.maxActive = Math.max(world.maxActive, world.active)
+    await Promise.resolve()
+    world.active--
+    if (world.offline || world.broken.has(id)) { throw new Error('no connection') }
+    return answer()
+  }
+  world.create = () => createPicksEngine({
+    storage: {
+      get: async (id) => structuredClone(world.docs.get(id)),
+      set: async (doc) => { world.docs.set(doc._id, structuredClone(doc)) }
+    },
+    fetchChannel: id => request(id, world.channelCalls, () => ({
+      videos: Array.from({ length: world.videosPerChannel }, (_, n) => ({
+        videoId: `${id}-${n}`, title: `A quiet look at part ${n}`, authorId: id, author: id, lengthSeconds: 600,
+        viewCount: 1000 * (n + 1), published: world.now - 400 * DAY, liveNow: false, isUpcoming: false
+      }))
+    })),
+    fetchDetails: id => request(id, world.detailCalls, () => world.unavailable.has(id) ? null : { hasSources: true, likeCount: 50 }),
+    wait: async (ms) => { world.waits.push(ms) },
+    now: () => world.now,
+    getContext: () => world.context
+  })
+  world.engine = world.create()
+  return world
+}
+const ids = (result) => result.picks.map(pick => pick.video.videoId)
+
+test('offers the daily number, with one wildcard, from different channels', async () => {
+  const { engine } = setup()
+  const result = await engine.loadToday()
+  assert.equal(result.status, 'ready')
+  assert.equal(result.day, '2026-12-22')
+  assert.equal(result.picks.length, 5)
+  assert.equal(result.picks.filter(pick => pick.isWildcard).length, 1)
+  assert.equal(new Set(result.picks.map(pick => pick.channelId)).size, 5)
+})
+
+test('needs setting up when there are no interests', async () => {
+  const world = setup({ context: { interests: [] } })
+  assert.deepEqual(await world.engine.loadToday(), { status: 'setup', day: '2026-12-22', picks: [] })
+  assert.equal(world.channelCalls.length, 0)
+})
+
+test('the same day gives the saved picks with no requests, even after a restart', async () => {
+  const world = setup()
+  const first = await world.engine.loadToday()
+  const calls = world.channelCalls.length + world.detailCalls.length
+  world.now += 10 * HOUR
+  assert.deepEqual(ids(await world.create().loadToday()), ids(first))
+  assert.equal(world.channelCalls.length + world.detailCalls.length, calls)
+})
+
+test('asking twice at once does the work once', async () => {
+  const world = setup()
+  const [a, b] = await Promise.all([world.engine.loadToday(), world.engine.loadToday()])
+  assert.deepEqual(ids(a), ids(b))
+  assert.equal(new Set(world.channelCalls).size, world.channelCalls.length)
+})
+
+test('requests go one at a time, with pauses', async () => {
+  const world = setup()
+  await world.engine.loadToday()
+  assert.equal(world.maxActive, 1)
+  assert.ok(world.waits.length >= world.channelCalls.length - 1)
+  assert.ok(world.waits.every(ms => ms === 1500))
+})
+
+test('a week of picks never repeats a video', async () => {
+  const world = setup()
+  const seen = []
+  for (let day = 0; day < 7; day++) {
+    seen.push(...ids(await world.engine.loadToday()))
+    world.now += DAY
+  }
+  assert.equal(seen.length, 35)
+  assert.equal(new Set(seen).size, 35)
+})
+
+test('channels are read again only after 3 days', async () => {
+  const world = setup()
+  await world.engine.loadToday()
+  await world.engine.refreshInBackground()
+  assert.equal(world.channelCalls.length, 13)
+  world.now += 2 * DAY
+  await world.engine.loadToday()
+  await world.engine.refreshInBackground()
+  assert.equal(world.channelCalls.length, 13)
+  world.now += 2 * DAY
+  await world.engine.loadToday()
+  await world.engine.refreshInBackground()
+  assert.equal(world.channelCalls.length, 26)
+})
+
+test('no more than 40 channels and 30 videos are looked up in a day', async () => {
+  const channels = Array.from({ length: 90 }, (_, n) => ({
+    id: `UC${n}`, name: `${n}`, topics: [n % 2 ? 'history' : 'painting'], reason: 'Careful', beginnerFriendly: false
+  }))
+  const world = setup({ channels, context: { limit: 0 } })
+  await world.engine.loadToday()
+  for (let i = 0; i < 6; i++) { await world.engine.loadMore() }
+  await world.engine.refreshInBackground()
+  await world.create().refreshInBackground()
+  assert.ok(world.channelCalls.length <= 40, `${world.channelCalls.length} channels`)
+  assert.ok(world.detailCalls.length <= 30, `${world.detailCalls.length} videos`)
+})
+
+test('one failing channel does not stop the rest', async () => {
+  const world = setup()
+  world.broken.add('UC0')
+  const result = await world.engine.loadToday()
+  assert.equal(result.picks.length, 5)
+  assert.ok(!result.picks.some(pick => pick.channelId === 'UC0'))
+})
+
+test('offline with nothing saved is an error, and retry works once back online', async () => {
+  const world = setup()
+  world.offline = true
+  assert.deepEqual(await world.engine.loadToday(), { status: 'error', day: '2026-12-22', picks: [] })
+  world.offline = false
+  assert.equal((await world.engine.loadToday()).status, 'ready')
+})
+
+test('offline on a later day shows the last picks as stale, and recovers', async () => {
+  const world = setup()
+  const first = await world.engine.loadToday()
+  world.now += 5 * DAY
+  world.offline = true
+  const stale = await world.engine.loadToday()
+  assert.equal(stale.status, 'stale')
+  assert.equal(stale.day, '2026-12-22')
+  assert.deepEqual(ids(stale), ids(first))
+  world.offline = false
+  const fresh = await world.engine.loadToday()
+  assert.equal(fresh.status, 'ready')
+  assert.equal(fresh.day, '2026-12-27')
+})
+
+test('raising the number adds to the end; lowering and raising it brings the same picks back', async () => {
+  const world = setup()
+  const five = ids(await world.engine.loadToday())
+  world.context.limit = 7
+  const seven = ids(await world.engine.loadToday())
+  assert.equal(seven.length, 7)
+  assert.deepEqual(seven.slice(0, 5), five)
+  world.context.limit = 3
+  assert.deepEqual(ids(await world.engine.loadToday()), five.slice(0, 3))
+  world.context.limit = 7
+  assert.deepEqual(ids(await world.engine.loadToday()), seven)
+})
+
+test('videos that turn out to be unavailable are not offered', async () => {
+  const world = setup()
+  const usual = ids(await setup().engine.loadToday())
+  usual.slice(0, 2).forEach(id => world.unavailable.add(id))
+  const result = await world.engine.loadToday()
+  assert.equal(result.picks.length, 5)
+  assert.ok(ids(result).every(id => !world.unavailable.has(id)))
+})
+
+test('a pick that disappears later is replaced in the same place', async () => {
+  const world = setup()
+  const before = ids(await world.engine.loadToday())
+  const result = await world.engine.reportUnavailable({ day: '2026-12-22', videoId: before[1] })
+  assert.equal(result.picks.length, 5)
+  assert.ok(!ids(result).includes(before[1]))
+  assert.deepEqual(ids(result).filter((_, index) => index !== 1), before.filter((_, index) => index !== 1))
+  assert.deepEqual(ids(await world.engine.reportUnavailable({ day: '2026-12-22', videoId: before[1] })), ids(result))
+})
+
+test('too few good videos gives a short day, without asking again and again', async () => {
+  const world = setup({ videosPerChannel: 1, context: { limit: 20 } })
+  const result = await world.engine.loadToday()
+  assert.equal(result.status, 'short')
+  assert.ok(result.picks.length > 0 && result.picks.length < 20)
+  const calls = world.channelCalls.length
+  await world.engine.loadToday()
+  assert.equal(world.channelCalls.length, calls)
+})
+
+test('unlimited loads up to 10 at a time and ends when nothing good is left', async () => {
+  const world = setup({ videosPerChannel: 2, context: { limit: 0 } })
+  const first = await world.engine.loadToday()
+  assert.ok(first.picks.length > 5 && first.picks.length <= 10)
+  let last = first
+  for (let i = 0; i < 12 && last.status !== 'short'; i++) { last = await world.engine.loadMore() }
+  assert.equal(last.status, 'short')
+  assert.equal(new Set(ids(last)).size, last.picks.length)
+  assert.ok(last.picks.length > first.picks.length)
+})
+
+test('"less" makes a channel less likely, and changing to "more" undoes it', async () => {
+  const world = setup()
+  const { picks } = await world.engine.loadToday()
+  const pick = picks.find(({ isWildcard }) => !isWildcard)
+  const send = (kind) => world.engine.sendFeedback({ day: '2026-12-22', videoId: pick.video.videoId, kind })
+  const score = () => world.docs.get('feedback').channels[pick.channelId]
+  await send('less')
+  const low = score()
+  assert.ok(low < 0)
+  await send('less')
+  assert.equal(score(), low)
+  await send('more')
+  assert.ok(score() > 0)
+  const shown = await world.engine.loadToday()
+  assert.equal(shown.picks.find(({ video }) => video.videoId === pick.video.videoId).feedback, 'more')
+})
+
+test('"less" on a wildcard rests the topic for 60 days without blaming the channel', async () => {
+  const world = setup()
+  const wildcard = (await world.engine.loadToday()).picks.find(pick => pick.isWildcard)
+  await world.engine.sendFeedback({ day: '2026-12-22', videoId: wildcard.video.videoId, kind: 'less' })
+  assert.equal(world.docs.get('feedback').channels[wildcard.channelId], undefined)
+  for (let day = 1; day < 60; day += 7) {
+    world.now += (day === 1 ? 1 : 7) * DAY
+    const { picks } = await world.engine.loadToday()
+    assert.ok(picks.some(pick => pick.isWildcard))
+    assert.ok(picks.every(pick => pick.topic !== wildcard.topic))
+  }
+})
+
+test('"never this channel" replaces the pick and keeps the channel away', async () => {
+  const world = setup()
+  const { picks } = await world.engine.loadToday()
+  const result = await world.engine.sendFeedback({ day: '2026-12-22', videoId: picks[0].video.videoId, kind: 'never-channel' })
+  assert.equal(result.picks.length, 5)
+  for (let day = 0; day < 8; day++) {
+    assert.ok((await world.engine.loadToday()).picks.every(pick => pick.channelId !== picks[0].channelId))
+    world.now += DAY
+  }
+})
+
+test('feedback given after 4 am applies to the picks still on screen', async () => {
+  const world = setup()
+  const { picks } = await world.engine.loadToday()
+  world.now += DAY
+  const result = await world.engine.sendFeedback({ day: '2026-12-22', videoId: picks[0].video.videoId, kind: 'more' })
+  assert.equal(result.day, '2026-12-22')
+  assert.deepEqual(ids(result), picks.map(pick => pick.video.videoId))
+})
+
+test('a topic blocked during the day disappears straight away', async () => {
+  const world = setup()
+  await world.engine.loadToday()
+  world.context.blocked = ['painting']
+  world.context.interests = [{ topic: 'history', weight: 2 }]
+  assert.ok((await world.engine.loadToday()).picks.every(pick => pick.topic !== 'painting'))
+})
