@@ -53,6 +53,27 @@
       <router-link
         class="navOption "
         role="button"
+        to="/rediscover"
+        :title="$t('Picks.Rediscover')"
+      >
+        <div
+          class="thumbnailContainer"
+        >
+          <FontAwesomeIcon
+            :icon="['fas', 'random']"
+            class="navIcon"
+            :class="applyNavIconExpand"
+          />
+        </div>
+        <p
+          class="navLabel"
+        >
+          {{ $t('Picks.Rediscover') }}
+        </p>
+      </router-link>
+      <router-link
+        class="navOption "
+        role="button"
         to="/library"
         :title="$t('Picks.Library')"
       >

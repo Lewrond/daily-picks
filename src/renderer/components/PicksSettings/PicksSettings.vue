@@ -22,18 +22,7 @@
         value-extension="%"
         @change="updateWildcardShare"
       />
-      <FtSlider
-        :label="t('Picks.Archive slider')"
-        :default-value="fromArchive"
-        :min-value="0"
-        :max-value="3"
-        :step="1"
-        @change="updateFromArchive"
-      />
     </div>
-    <p class="hint">
-      {{ t('Picks.Archive hint') }}
-    </p>
     <p class="hint">
       {{ t('Picks.Changes tomorrow') }}
     </p>
@@ -91,9 +80,6 @@ const popularityWeight = computed(() => store.getters.getPicksPopularityWeight)
 /** @type {import('vue').ComputedRef<number>} */
 const wildcardShare = computed(() => store.getters.getPicksWildcardShare)
 
-/** @type {import('vue').ComputedRef<number>} */
-const fromArchive = computed(() => store.getters.getPicksFromArchive)
-
 /** @type {import('vue').ComputedRef<string[]>} */
 const removed = computed(() => parseList(store.getters.getPicksRemovedChannels))
 
@@ -109,13 +95,6 @@ function updatePopularityWeight(percent) {
  */
 function updateWildcardShare(percent) {
   store.dispatch('updatePicksWildcardShare', percent / 100)
-}
-
-/**
- * @param {number} count
- */
-function updateFromArchive(count) {
-  store.dispatch('updatePicksFromArchive', count)
 }
 
 /**

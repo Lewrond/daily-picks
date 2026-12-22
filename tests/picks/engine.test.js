@@ -6,6 +6,15 @@ import { createPicksEngine } from '../../src/renderer/helpers/picks/engine.js'
 const HOUR = 60 * 60 * 1000
 const DAY = 24 * HOUR
 
+/** The real database refuses these field names too. */
+function refuseDots(value) {
+  if (typeof value !== 'object' || value === null) { return }
+  for (const [key, inner] of Object.entries(value)) {
+    if (!Array.isArray(value) && (key.includes('.') || key.startsWith('$'))) { throw new Error(`Field name ${key}`) }
+    refuseDots(inner)
+  }
+}
+
 function setup(options = {}) {
   const channels = options.channels ?? ['history', 'history', 'history', 'history', 'history', 'history', 'painting', 'painting', 'painting',
     'robotics', 'robotics', 'weather', 'weather'].map((topic, index) => ({
@@ -18,7 +27,6 @@ function setup(options = {}) {
     unavailable: new Set(),
     channelCalls: [],
     lookupCalls: [],
-    archiveCalls: [],
     lookups: options.lookups ?? {},
     detailCalls: [],
     waits: [],
@@ -52,7 +60,10 @@ function setup(options = {}) {
   world.create = () => createPicksEngine({
     storage: {
       get: async (id) => structuredClone(world.docs.get(id)),
-      set: async (doc) => { world.docs.set(doc._id, structuredClone(doc)) }
+      set: async (doc) => {
+        refuseDots(doc)
+        world.docs.set(doc._id, structuredClone(doc))
+      }
     },
     fetchChannel: id => request(id, world.channelCalls, () => ({
       videos: Array.from({ length: world.videosPerChannel }, (_, n) => ({
@@ -65,11 +76,6 @@ function setup(options = {}) {
         published: world.now - 400 * DAY,
         liveNow: false,
         isUpcoming: false
-      }))
-    })),
-    fetchArchive: id => request(id, world.archiveCalls, () => ({
-      videos: Array.from({ length: 6 }, (_, n) => ({
-        videoId: `old-${id}-${n}`, title: `An early look at part ${n}`, authorId: id, author: id, lengthSeconds: 700, viewCount: 900, published: world.now - (n + 2) * 365 * DAY, liveNow: false, isUpcoming: false
       }))
     })),
     findChannelId: ({ name }) => request(name, world.lookupCalls, () => world.lookups[name] ?? null),
@@ -376,64 +382,14 @@ test('the calendar finds earlier days and shows them in full, even after lowerin
   assert.equal(world.channelCalls.length, calls)
 })
 
-const subscriptions = ['UCs1', 'UCs2', 'UCs3', 'UCs4'].map(id => ({ id, name: id }))
-const withArchive = (archivePicks, extra = {}) => setup({
-  context: { archivePicks, subscriptions, subscribedIds: new Set(subscriptions.map(({ id }) => id)), ...extra }
-})
-const archived = (result) => result.picks.filter(({ isArchive }) => isArchive)
-
-test('older videos from subscriptions are off unless asked for', async () => {
-  const world = withArchive(0)
-  assert.equal(archived(await world.engine.loadToday()).length, 0)
-  assert.equal(world.archiveCalls.length, 0)
-})
-
-test('older videos from subscriptions count towards the daily number', async () => {
-  const world = withArchive(2)
-  const result = await world.engine.loadToday()
-  assert.equal(result.picks.length, 5)
-  assert.equal(archived(result).length, 2)
-  assert.equal(new Set(archived(result).map(({ channelId }) => channelId)).size, 2)
-  assert.ok(!result.picks[0].isArchive)
-  assert.deepEqual(ids(await world.create().loadToday()), ids(result))
-})
-
-test('they never take the whole day, and raising the number does not add extra ones', async () => {
-  const world = withArchive(3, { limit: 2 })
-  assert.equal(archived(await world.engine.loadToday()).length, 1)
-  const other = withArchive(1)
-  await other.engine.loadToday()
-  other.context.limit = 8
-  assert.equal(archived(await other.engine.loadToday()).length, 1)
-})
-
-test('an old video that is gone is passed over', async () => {
-  const world = withArchive(1)
-  for (const { id } of subscriptions.slice(0, 3)) { for (let n = 0; n < 6; n++) { world.unavailable.add(`old-${id}-${n}`) } }
-  for (const pick of archived(await world.engine.loadToday())) { assert.ok(!world.unavailable.has(pick.video.videoId)) }
-})
-
-test('without subscriptions, or when their channels cannot be read, the day is still full', async () => {
-  const none = setup({ context: { archivePicks: 2, subscriptions: [] } })
-  assert.equal((await none.engine.loadToday()).picks.length, 5)
-  const world = withArchive(2)
-  for (const { id } of subscriptions) { world.broken.add(id) }
+test('channels with a full stop or a dollar sign in their name work too', async () => {
+  const channels = ['Mr. Volt', '$tudio', 'Dr. No', 'Mr. Paint', 'P. Aint', 'R. Obot', 'W. Eather'].map((name, index) => ({
+    id: null, name, url: null, topics: [['history', 'history', 'history', 'painting', 'painting', 'robotics', 'weather'][index]], reason: 'Careful work', beginnerFriendly: true
+  }))
+  const world = setup({ channels, lookups: Object.fromEntries(channels.filter(({ name }) => name !== 'Dr. No').map(({ name }, index) => [name, `UCnew${index}`])) })
   assert.equal((await world.engine.loadToday()).picks.length, 5)
-})
-
-test('subscriptions take turns over the days, and "never this channel" is respected', async () => {
-  const world = withArchive(1)
-  const seen = []
-  for (let day = 0; day < 4; day++) {
-    seen.push(...archived(await world.engine.loadToday()).map(({ channelId }) => channelId))
-    world.now += DAY
-  }
-  assert.equal(new Set(seen).size, 4)
-  const result = await world.engine.loadToday()
-  const [pick] = archived(result)
-  await world.engine.sendFeedback({ day: result.day, videoId: pick.video.videoId, kind: 'never-channel' })
-  for (let day = 0; day < 5; day++) {
-    world.now += DAY
-    assert.ok(!archived(await world.engine.loadToday()).some(({ channelId }) => channelId === pick.channelId))
-  }
+  await world.engine.refreshInBackground()
+  world.now += DAY
+  await world.create().loadToday()
+  assert.equal(new Set(world.lookupCalls).size, world.lookupCalls.length)
 })

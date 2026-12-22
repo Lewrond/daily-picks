@@ -1055,33 +1055,50 @@ export async function getLocalChannelId(url, doLogError = false) {
 }
 
 /**
- * A channel's most watched and its very first videos, along with the latest ones, to find older videos worth another look.
+ * A sample of everything a channel has made: its latest, most watched and first videos, two pages of each.
  * @param {string} id
+ * @returns {Promise<{ videos: object[], typicalViews: number | null } | null>} null when the channel is gone or has no videos
  */
 export async function getLocalChannelArchive(id) {
   const innertube = await createInnertube()
-  let latest
+  let channel
   try {
-    latest = await (await innertube.getChannel(id)).getVideos()
+    channel = await innertube.getChannel(id)
   } catch (error) {
-    // The channel is gone, or it has no videos tab
-    if (error instanceof Utils.ChannelError || error instanceof Utils.InnertubeError) { return null }
+    if (error instanceof Utils.ChannelError) { return null }
     throw error
   }
+  if (!channel.has_videos) { return null }
 
+  const latest = await channel.getVideos()
   // The filters are always in the order latest, popular, oldest. Their names depend on the language
-  const [, ...others] = latest.filters
-  const tabs = [latest]
-  for (const filter of others.slice(0, 2)) {
+  const [, popular, oldest] = latest.filters
+  const pages = { latest: [latest], popular: [], oldest: [] }
+
+  for (const [name, filter] of Object.entries({ popular, oldest })) {
     try {
-      tabs.push(await latest.applyFilter(filter))
+      if (filter) { pages[name].push(await latest.applyFilter(filter)) }
     } catch (error) {
       console.warn(`Could not sort the videos of ${id}`, error)
     }
   }
+  for (const list of Object.values(pages)) {
+    try {
+      if (list[0]?.has_continuation) { list.push(await list[0].getContinuation()) }
+    } catch (error) {
+      console.warn(`Could not read more videos of ${id}`, error)
+    }
+  }
 
-  const videos = tabs.flatMap(tab => parseLocalChannelVideos(tab.videos, id))
-  return { videos: [...new Map(videos.map(video => [video.videoId, video])).values()] }
+  const parse = (list) => list.flatMap(page => parseLocalChannelVideos(page.videos, id))
+  // The most watched ones would give the wrong idea of what is usual
+  const views = [...parse(pages.latest), ...parse(pages.oldest)].map(({ viewCount }) => viewCount).filter(count => count > 0).sort((a, b) => a - b)
+  const videos = Object.values(pages).flatMap(parse)
+
+  return {
+    videos: [...new Map(videos.map(video => [video.videoId, video])).values()],
+    typicalViews: views[Math.floor(views.length / 2)] ?? null
+  }
 }
 
 const simplifyName = (name) => name.toLowerCase().normalize('NFKD').replaceAll(/\(.*?\)|[^\p{L}\p{N}]/gu, '')

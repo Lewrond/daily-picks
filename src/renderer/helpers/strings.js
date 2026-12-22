@@ -37,6 +37,8 @@ export function translateWindowTitle(title) {
       return i18n.global.t('Channels.Title')
     case 'Today':
       return i18n.global.t('Picks.Today')
+    case 'Rediscover':
+      return i18n.global.t('Picks.Rediscover')
     case 'Library':
       return i18n.global.t('Picks.Library')
     case 'Your Playlists':
