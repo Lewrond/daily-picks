@@ -1,6 +1,6 @@
 import trustedChannels from '../../../../static/trusted-channels.json'
 import { DBPicksHandlers } from '../../../datastores/handlers/index'
-import { getLocalChannelVideos, getLocalVideoInfo } from '../../helpers/api/local'
+import { findLocalChannelId, getLocalChannelVideos, getLocalVideoInfo } from '../../helpers/api/local'
 import { buildContext } from '../../helpers/picks/context'
 import { extractDetails } from '../../helpers/picks/details'
 import { createPicksEngine } from '../../helpers/picks/engine'
@@ -33,6 +33,7 @@ function getEngine(rootState, rootGetters) {
   engine ??= createPicksEngine({
     storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
     fetchChannel: getLocalChannelVideos,
+    findChannelId: findLocalChannelId,
     fetchDetails: async (id) => extractDetails((await getLocalVideoInfo(id)).info),
     wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
     now: Date.now,

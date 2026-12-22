@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Picks: playback check</title>
+    <style>
+      :root { color-scheme: light dark; --accent: light-dark(#0b5d63, #86cbd1); }
+      body { max-width: 640px; margin: 48px auto; padding: 0 24px; font: 17px/1.5 Georgia, serif; }
+      button, input { font: inherit; min-height: 44px; padding: 0 16px; }
+      ul { padding: 0; list-style: none; }
+      li { padding: 10px 0; border-bottom: 1px solid light-dark(#d8dbdf, #3a4148); overflow-wrap: anywhere; }
+      .works { color: var(--accent); }
+      .failed { font-weight: bold; }
+      video { width: 100%; margin-top: 16px; background: #000; }
+    </style>
+  </head>
+  <body>
+    <h1>Playback check</h1>
+    <p>This tries each step of finding and playing a video. If something fails, copy the report and paste it into the chat.</p>
+    <p><label>Video link (optional) <input id="id" size="30"></label></p>
+    <button id="start">Start the check</button>
+    <button id="copy" hidden>Copy the report</button>
+    <ul id="steps" aria-live="polite"></ul>
+    <video id="video" controls muted></video>
+    <iframe id="sigFrame" src="sigFrame.html" height="1" width="1" style="display: none" tabindex="-1"></iframe>
+  </body>
+</html>

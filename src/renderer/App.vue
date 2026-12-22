@@ -135,11 +135,13 @@ onMounted(async () => {
     await store.dispatch('setRandomCurrentInvidiousInstance')
   }
 
-  store.dispatch('fetchInvidiousInstances').then(() => {
-    if (defaultInvidiousInstance.value === '') {
-      store.dispatch('setRandomCurrentInvidiousInstance')
-    }
-  })
+  if (!process.env.IS_EXTENSION) {
+    store.dispatch('fetchInvidiousInstances').then(() => {
+      if (defaultInvidiousInstance.value === '') {
+        store.dispatch('setRandomCurrentInvidiousInstance')
+      }
+    })
+  }
 
   store.dispatch('grabAllProfiles', t('Profile.All Channels')).then(() => {
     store.dispatch('grabHistory')

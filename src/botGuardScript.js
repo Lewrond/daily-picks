@@ -11,8 +11,9 @@ import { WebPoMinter } from 'bgutils-js/webpo'
  * @param {import('youtubei.js').Session['context']} context
  * @param {object} initialAttestationData
  * @param {object} ytConfig
+ * @param {typeof fetch} request
  */
-export default async function (videoId, context, initialAttestationData, ytConfig) {
+export default async function (videoId, context, initialAttestationData, ytConfig, request = fetch) {
   const requestKey = 'O43z0dpjhgX20SCx4KAo'
 
   let challengeData = initialAttestationData.R
@@ -24,7 +25,7 @@ export default async function (videoId, context, initialAttestationData, ytConfi
   let interpreterUrl = challengeData.bgChallenge.interpreterUrl?.privateDoNotAccessOrElseTrustedResourceUrlWrappedValue
 
   if (!interpreterUrl) {
-    const challengeResponse = await fetch(
+    const challengeResponse = await request(
       'https://www.youtube.com/youtubei/v1/att/get?prettyPrint=false&alt=json',
       {
         method: 'POST',
@@ -60,7 +61,7 @@ export default async function (videoId, context, initialAttestationData, ytConfi
     interpreterUrl = `https:${interpreterUrl}`
   }
 
-  const bgScriptResponse = await fetch(interpreterUrl)
+  const bgScriptResponse = await request(interpreterUrl)
   const interpreterJavascript = await bgScriptResponse.text()
 
   if (interpreterJavascript) {
@@ -80,7 +81,7 @@ export default async function (videoId, context, initialAttestationData, ytConfi
   const webPoSignalOutput = []
   const botGuardResponse = await botGuard.snapshot({ webPoSignalOutput }, 10_000)
 
-  const integrityTokenResponse = await fetch(buildURL('GenerateIT', true), {
+  const integrityTokenResponse = await request(buildURL('GenerateIT', true), {
     method: 'POST',
     headers: {
       'content-type': 'application/json+protobuf',

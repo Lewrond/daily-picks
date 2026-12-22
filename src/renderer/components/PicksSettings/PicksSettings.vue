@@ -33,19 +33,23 @@
       <ul class="channels">
         <li
           v-for="channel in channels"
-          :key="channel.id"
+          :key="channel.name"
           class="channel"
         >
           <span class="about">
-            <RouterLink :to="`/channel/${channel.id}`">{{ channel.name }}</RouterLink>
+            <RouterLink
+              v-if="channel.id"
+              :to="`/channel/${channel.id}`"
+            >{{ channel.name }}</RouterLink>
+            <span v-else>{{ channel.name }}</span>
             <span class="hint">{{ channel.reason }}</span>
           </span>
           <button
             type="button"
             class="toggle"
-            @click="toggleChannel(channel.id)"
+            @click="toggleChannel(channel.name)"
           >
-            {{ removed.includes(channel.id) ? t('Picks.Put back') : t('Picks.Remove') }}
+            {{ removed.includes(channel.name) ? t('Picks.Put back') : t('Picks.Remove') }}
           </button>
         </li>
       </ul>
@@ -94,11 +98,11 @@ function updateWildcardShare(percent) {
 }
 
 /**
- * @param {string} id
+ * @param {string} name
  */
-function toggleChannel(id) {
+function toggleChannel(name) {
   store.dispatch('updatePicksRemovedChannels', JSON.stringify(
-    removed.value.includes(id) ? removed.value.filter(other => other !== id) : [...removed.value, id]
+    removed.value.includes(name) ? removed.value.filter(other => other !== name) : [...removed.value, name]
   ))
 }
 </script>

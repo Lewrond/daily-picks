@@ -37,6 +37,13 @@ function getYouTubeRedirectTarget(url) {
   return url.searchParams.get('q')
 }
 
+const CAN_PROVE_BROWSER = process.env.IS_ELECTRON || process.env.IS_EXTENSION
+
+/** @type {(videoId: string, context: string, initialAttestationData: string, ytConfig: string) => Promise<string>} */
+const generatePoToken = (...values) => {
+  return process.env.IS_ELECTRON ? window.ftElectron.generatePoToken(...values) : window.picksExtension.generatePoToken(...values)
+}
+
 if (process.env.SUPPORTS_LOCAL_API) {
   Platform.shim.eval = (data) => {
     return new Promise((resolve, reject) => {
@@ -47,7 +54,7 @@ if (process.env.SUPPORTS_LOCAL_API) {
         ? crypto.randomUUID()
         : `${Date.now()}-${Math.floor(Math.random() * 10000)}`
 
-      if (process.env.IS_ELECTRON) {
+      if (process.env.IS_ELECTRON || process.env.IS_EXTENSION) {
         const iframe = document.getElementById('sigFrame')
 
         /** @param {MessageEvent} event */
@@ -91,7 +98,7 @@ async function createSession({ withPlayer = false, location = undefined, safetyM
     if (process.env.IS_ELECTRON) {
       cache = new PlayerCache()
     } else {
-      cache = new UniversalCache(false)
+      cache = new UniversalCache(process.env.IS_EXTENSION)
     }
   }
 
@@ -657,7 +664,7 @@ export async function getLocalVideoInfo(id) {
   responseTime = Date.now()
 
   const player = await Player.create(
-    process.env.IS_ELECTRON ? new PlayerCache() : new UniversalCache(false),
+    process.env.IS_ELECTRON ? new PlayerCache() : new UniversalCache(process.env.IS_EXTENSION),
     (input, init) => fetch(input, init),
     undefined,
     // If we found the player ID in the HTML we can pass it in to save one request inside Player.create()
@@ -667,9 +674,9 @@ export async function getLocalVideoInfo(id) {
   // based on the videoId
   let contentPoToken
 
-  if (process.env.IS_ELECTRON) {
+  if (CAN_PROVE_BROWSER) {
     try {
-      contentPoToken = await window.ftElectron.generatePoToken(
+      contentPoToken = await generatePoToken(
         id,
         JSON.stringify(htmlExtracts.session.context),
         JSON.stringify(htmlExtracts.initialAttestationData),
@@ -801,9 +808,9 @@ export async function getLocalVideoInfo(id) {
 
     const htmlExtracts = await getWatchHTMLWatchPage(trailerInfo.basic_info.id, fetchFunc, true)
 
-    if (process.env.IS_ELECTRON) {
+    if (CAN_PROVE_BROWSER) {
       try {
-        contentPoToken = await window.ftElectron.generatePoToken(
+        contentPoToken = await generatePoToken(
           trailerInfo.basic_info.id,
           JSON.stringify(htmlExtracts.session.context),
           JSON.stringify(htmlExtracts.initialAttestationData),
@@ -1045,6 +1052,23 @@ export async function getLocalChannelId(url, doLogError = false) {
   }
 
   return null
+}
+
+const simplifyName = (name) => name.toLowerCase().normalize('NFKD').replaceAll(/\(.*?\)|[^\p{L}\p{N}]/gu, '')
+
+/**
+ * Finds the id of a channel from its link, or else from its name.
+ * Only an exact name counts, so that a copycat or a fan channel is never picked by mistake.
+ * @param {{ name: string, url?: string | null }} channel
+ * @returns {Promise<string | null>} null when there is no such channel
+ */
+export async function findLocalChannelId({ name, url }) {
+  const linked = url ? await getLocalChannelId(url) : null
+  if (linked) { return linked }
+
+  const innertube = await createInnertube()
+  const results = await innertube.search(name, { type: 'channel' })
+  return results.channels.find(({ author }) => simplifyName(author.name) === simplifyName(name))?.id ?? null
 }
 
 /**

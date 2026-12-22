@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Daily Picks",
+  "description": "A few good videos a day, chosen for quality. No adverts, no feed.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "124",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsxvITFiPCkq4I+t4RE13c2COV+FjBsL3yCFRb3r66J4JrstWPD3gU14PU1gu4Y3E0/U5VQyIihdS+HSSP4ntm1TUVFwXFFYwSIr/5mLU/rRRGPXHdA5uXQuLEvyhIbmZqeMZTLfqYLNKE2TzAXMZfSpxxy/C1SmMWbJsGw/cuZyNY1By1pOlYB6igK5RwZJUuHK/CylVuk3K9ClhNlYYB9bir2xXtNV6dZPyuo3t/sCqXwEuEXFz8wK3eTyf7LJ2isIbu2l17spKTt8Whx5asKbAA3//yRm/yDvZaJErIuElLkkyYBpsgh5a2uUIihnIFcW+iydj3Tpoai2H0rWshwIDAQAB",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Open Daily Picks", "default_icon": { "16": "icons/16.png", "48": "icons/48.png" } },
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "check.html", "open_in_tab": true },
+  "permissions": ["declarativeNetRequestWithHostAccess", "unlimitedStorage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.googlevideo.com/*",
+    "https://*.ytimg.com/*",
+    "https://*.ggpht.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://www.google.com/js/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/robots.txt*"],
+      "js": ["guardFrame.js"],
+      "all_frames": true,
+      "run_at": "document_end",
+      "world": "MAIN"
+    }
+  ],
+  "sandbox": { "pages": ["guard.html", "sigFrame.html"] },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+  }
+}

@@ -27,8 +27,12 @@ const DAY = 24 * 60 * 60 * 1000
 const CHANNEL_CACHE_TIME = 3 * DAY
 const TOPIC_REST_TIME = 60 * DAY
 const RECENT_CHANNEL_DAYS = 3
-const REQUEST_GAP = 1500
+const REQUEST_GAP = 700
 const CHANNELS_PER_DAY = 40
+const LOOKUPS_PER_DAY = 60
+const LOOKUP_RETRY_TIME = 30 * DAY
+/** Marks a channel whose YouTube id is not known yet. */
+const UNKNOWN = '?'
 const DETAILS_PER_DAY = 30
 const UNLIMITED_BATCH = 10
 const FAILURES_BEFORE_STOPPING = 3
@@ -58,12 +62,13 @@ function medianViews(videos) {
  * @param {object} options
  * @param {{ get: (id: string) => Promise<any>, set: (doc: { _id: string }) => Promise<void> }} options.storage
  * @param {(id: string) => Promise<{ videos: object[] } | null>} options.fetchChannel null when the channel is gone
+ * @param {(channel: { name: string, url?: string | null }) => Promise<string | null>} options.findChannelId null when there is no such channel
  * @param {(id: string) => Promise<object | null>} options.fetchDetails null when the video cannot be watched
  * @param {(ms: number) => Promise<void>} options.wait
  * @param {() => number} options.now
  * @param {() => Context} options.getContext
  */
-export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, now, getContext }) {
+export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchDetails, wait, now, getContext }) {
   /** @type {Map<string, any>} */
   const channelDocs = new Map()
   let budget = null
@@ -103,9 +108,9 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
   }
 
   async function getBudget() {
-    budget ??= await read('budget', { day: today(), channels: 0, details: 0 })
+    budget ??= await read('budget', { day: today(), channels: 0, details: 0, lookups: 0 })
     if (budget.day !== today()) {
-      budget = { _id: 'budget', day: today(), channels: 0, details: 0 }
+      budget = { _id: 'budget', day: today(), channels: 0, details: 0, lookups: 0 }
     }
     return budget
   }
@@ -121,7 +126,7 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
       shouldStop: () => failuresInARow >= FAILURES_BEFORE_STOPPING,
       /**
        * @template T
-       * @param {'channels' | 'details'} kind
+       * @param {'channels' | 'details' | 'lookups'} kind
        * @param {() => Promise<T>} send
        * @returns {Promise<{ answer: T } | null>} null when there was no answer
        */
@@ -131,7 +136,7 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
           answers++
           failuresInARow = 0
           const current = await getBudget()
-          current[kind]++
+          current[kind] = (current[kind] ?? 0) + 1
           await storage.set({ ...current })
           return { answer }
         } catch (error) {
@@ -152,6 +157,30 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
   }
 
   const isFresh = (doc) => now() - doc.fetchedAt < CHANNEL_CACHE_TIME
+
+  const getFoundIds = () => read('channel-ids', { found: {}, missing: {} })
+
+  /**
+   * Finds a channel's YouTube id the first time the channel is needed.
+   * @returns {Promise<boolean>} whether the channel can be used
+   */
+  async function findId(channel, connection) {
+    if (!channel.id.startsWith(UNKNOWN)) { return true }
+    if (((await getBudget()).lookups ?? 0) >= LOOKUPS_PER_DAY) { return false }
+
+    const response = await connection.ask('lookups', () => findChannelId({ name: channel.name, url: channel.url }))
+    if (!response) { return false }
+
+    const ids = await getFoundIds()
+    if (response.answer) {
+      ids.found[channel.name] = response.answer
+      channel.id = response.answer
+    } else {
+      ids.missing[channel.name] = now()
+    }
+    await storage.set(ids)
+    return response.answer != null
+  }
 
   async function refreshChannel(id, connection) {
     const response = await connection.ask('channels', () => fetchChannel(id))
@@ -210,8 +239,13 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
    * @param {Context} context
    * @param {{ hiddenChannels: string[] }} feedback
    */
-  function usableChannels(context, feedback) {
-    return context.channels.filter(({ id, topics }) => {
+  async function usableChannels(context, feedback) {
+    const ids = await getFoundIds()
+    const channels = context.channels
+      .filter(({ name, id }) => !context.hiddenChannelIds.has(name) && (id || ids.found[name] || !(now() - ids.missing[name] < LOOKUP_RETRY_TIME)))
+      .map(channel => ({ ...channel, id: channel.id ?? ids.found[channel.name] ?? UNKNOWN + channel.name }))
+
+    return channels.filter(({ id, topics }) => {
       return !context.subscribedIds.has(id) && !context.hiddenChannelIds.has(id) &&
         !feedback.hiddenChannels.includes(id) && !topics.some(topic => context.blocked.includes(topic))
     })
@@ -235,10 +269,11 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
       const wanted = Math.max(perTopic, topics.filter(other => other === topic).length * 2)
       let ready = matching.filter(({ id }) => isFresh(docs.get(id))).length
 
-      for (const { id } of matching) {
+      for (const channel of matching) {
         if (ready >= wanted || connection.shouldStop() || (await getBudget()).channels >= CHANNELS_PER_DAY) { break }
-        if (isFresh(docs.get(id))) { continue }
-        await refreshChannel(id, connection)
+        if (isFresh(docs.get(channel.id))) { continue }
+        if (!await findId(channel, connection)) { continue }
+        if (!isFresh(await getChannelDoc(channel.id))) { await refreshChannel(channel.id, connection) }
         ready++
       }
     }
@@ -257,7 +292,7 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
     const usage = await read('usage', { topics: {} })
 
     const connection = createConnection()
-    const channels = usableChannels(context, feedback)
+    const channels = await usableChannels(context, feedback)
     const slots = allocateSlots({
       limit: count, interests: context.interests, wildcardShare: context.wildcardShare, credits: credits.topics
     })
@@ -284,6 +319,8 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
     const choose = async () => {
       const candidates = []
       for (const channel of channels) {
+        // Subscriptions can only be recognised once the id is known
+        if (context.subscribedIds.has(channel.id)) { continue }
         const doc = await getChannelDoc(channel.id)
         for (const video of doc.videos) {
           if (!video.isUnavailable) {
@@ -459,14 +496,15 @@ export function createPicksEngine({ storage, fetchChannel, fetchDetails, wait, n
       const context = getContext()
       const connection = createConnection()
       const waiting = []
-      for (const { id } of usableChannels(context, await getFeedback())) {
-        const doc = await getChannelDoc(id)
-        if (!isFresh(doc)) { waiting.push(doc) }
+      for (const channel of await usableChannels(context, await getFeedback())) {
+        const { fetchedAt } = await getChannelDoc(channel.id)
+        if (!isFresh({ fetchedAt })) { waiting.push({ channel, fetchedAt }) }
       }
 
-      for (const doc of waiting.sort((a, b) => a.fetchedAt - b.fetchedAt)) {
+      for (const { channel } of waiting.sort((a, b) => a.fetchedAt - b.fetchedAt)) {
         if (connection.shouldStop() || (await getBudget()).channels >= CHANNELS_PER_DAY) { break }
-        const id = doc._id.slice('channel:'.length)
+        if (!await findId(channel, connection)) { continue }
+        const { id } = channel
         if (!isFresh(await getChannelDoc(id))) { await refreshChannel(id, connection) }
       }
     },

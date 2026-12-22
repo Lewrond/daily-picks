@@ -11,7 +11,7 @@ const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 const simplify = (name) => name.toLowerCase().normalize('NFKD').replaceAll(/\(.*?\)|[^\p{L}\p{N}]/gu, '')
 
 const sources = JSON.parse(await readFile(SOURCES, 'utf8'))
-const found = new Map(JSON.parse(await readFile(RESULT, 'utf8')).map(channel => [channel.name, channel]))
+const found = new Map(JSON.parse(await readFile(RESULT, 'utf8')).filter(({ id }) => id).map(channel => [channel.name, channel]))
 const youtube = await Innertube.create({ retrieve_player: false })
 const problems = []
 
@@ -28,7 +28,7 @@ async function findId({ name, url }) {
 }
 
 async function save() {
-  const channels = sources.map(({ name }) => found.get(name)).filter(Boolean)
+  const channels = sources.map(source => found.get(source.name) ?? { id: null, ...source, beginnerFriendly: false })
   await writeFile(RESULT, JSON.stringify(channels, null, 1) + '\n')
 }
 
@@ -42,8 +42,8 @@ for (const [index, source] of sources.entries()) {
     } else if ([...found.values()].some(channel => channel.id === id)) {
       problems.push(`${source.name}: same channel as another entry`)
     } else {
-      const { name, topics, reason, tier } = source
-      found.set(name, { id, name, topics, reason, tier, beginnerFriendly: false })
+      const { name, url, topics, reason, tier } = source
+      found.set(name, { id, name, url, topics, reason, tier, beginnerFriendly: false })
       await save()
     }
   } catch (error) {

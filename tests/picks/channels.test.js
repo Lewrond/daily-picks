@@ -23,11 +23,10 @@ test('every topic has at least two trusted channels, so any interest and any wil
   }
 })
 
-test('channels the app uses have real, unique ids and come from the list', () => {
-  const names = new Set(sources.map(({ name }) => name))
-  assert.equal(new Set(channels.map(({ id }) => id)).size, channels.length)
-  for (const { id, name } of channels) {
-    assert.match(id, /^UC[\w-]{22}$/, name)
-    assert.ok(names.has(name), name)
-  }
+test('the app has the whole list, and every id it already knows is real and unique', () => {
+  assert.deepEqual(channels.map(({ name }) => name), sources.map(({ name }) => name))
+  const known = channels.filter(({ id }) => id)
+  assert.ok(known.length >= 98)
+  assert.equal(new Set(known.map(({ id }) => id)).size, known.length)
+  for (const { id, name } of known) { assert.match(id, /^UC[\w-]{22}$/, name) }
 })

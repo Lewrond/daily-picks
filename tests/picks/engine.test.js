@@ -17,6 +17,8 @@ function setup(options = {}) {
     broken: new Set(),
     unavailable: new Set(),
     channelCalls: [],
+    lookupCalls: [],
+    lookups: options.lookups ?? {},
     detailCalls: [],
     waits: [],
     active: 0,
@@ -64,6 +66,7 @@ function setup(options = {}) {
         isUpcoming: false
       }))
     })),
+    findChannelId: ({ name }) => request(name, world.lookupCalls, () => world.lookups[name] ?? null),
     fetchDetails: id => request(id, world.detailCalls, () => world.unavailable.has(id) ? null : { hasSources: true, likeCount: 50 }),
     wait: async (ms) => { world.waits.push(ms) },
     now: () => world.now,
@@ -111,7 +114,7 @@ test('requests go one at a time, with pauses', async () => {
   await world.engine.loadToday()
   assert.equal(world.maxActive, 1)
   assert.ok(world.waits.length >= world.channelCalls.length - 1)
-  assert.ok(world.waits.every(ms => ms === 1500))
+  assert.ok(world.waits.every(ms => ms === 700))
 })
 
 test('a week of picks never repeats a video', async () => {
@@ -293,4 +296,51 @@ test('a topic blocked during the day disappears straight away', async () => {
   world.context.blocked = ['painting']
   world.context.interests = [{ topic: 'history', weight: 2 }]
   assert.ok((await world.engine.loadToday()).picks.every(pick => pick.topic !== 'painting'))
+})
+
+const withoutIds = (topics) => topics.map((topic, index) => ({
+  id: null, name: `New ${index}`, url: null, topics: [topic], reason: 'Careful work', beginnerFriendly: true
+}))
+
+test('channels without an id are looked up once, then remembered', async () => {
+  const channels = withoutIds(['history', 'history', 'painting', 'painting', 'robotics', 'weather'])
+  const world = setup({ channels, lookups: Object.fromEntries(channels.map(({ name }, index) => [name, `UCnew${index}`])) })
+  const result = await world.engine.loadToday()
+  assert.equal(result.picks.length, 5)
+  assert.ok(result.picks.every(({ channelId }) => channelId.startsWith('UCnew')))
+  assert.equal(new Set(world.lookupCalls).size, world.lookupCalls.length)
+  const before = world.lookupCalls.length
+  world.now += 4 * DAY
+  await world.create().loadToday()
+  assert.ok(world.lookupCalls.length <= channels.length && before > 0)
+  assert.equal(new Set(world.lookupCalls).size, world.lookupCalls.length)
+})
+
+test('a channel that cannot be found is skipped and not asked for again that month', async () => {
+  const channels = withoutIds(['history', 'history', 'history', 'painting', 'painting', 'robotics', 'weather'])
+  const lookups = Object.fromEntries(channels.slice(1).map(({ name }, index) => [name, `UCnew${index}`]))
+  const world = setup({ channels, lookups })
+  await world.engine.loadToday()
+  await world.engine.refreshInBackground()
+  world.now += DAY
+  await world.create().loadToday()
+  assert.equal(world.lookupCalls.filter(name => name === 'New 0').length, 1)
+  assert.ok(!world.channelCalls.some(id => id.startsWith('?')))
+})
+
+test('a removed channel stays away whether or not its id is known yet', async () => {
+  const channels = withoutIds(['history', 'history', 'painting', 'painting', 'robotics', 'weather'])
+  const lookups = Object.fromEntries(channels.map(({ name }, index) => [name, `UCnew${index}`]))
+  const world = setup({ channels, lookups, context: { hiddenChannelIds: new Set(['New 0']) } })
+  await world.engine.loadToday()
+  await world.engine.refreshInBackground()
+  assert.ok(!world.lookupCalls.includes('New 0'))
+})
+
+test('a channel you subscribe to is left out once its id is found', async () => {
+  const channels = withoutIds(['history', 'history', 'painting', 'painting', 'robotics', 'weather'])
+  const lookups = Object.fromEntries(channels.map(({ name }, index) => [name, `UCnew${index}`]))
+  const world = setup({ channels, lookups, context: { subscribedIds: new Set(['UCnew0']) } })
+  const result = await world.engine.loadToday()
+  assert.ok(!result.picks.some(({ channelId }) => channelId === 'UCnew0'))
 })
