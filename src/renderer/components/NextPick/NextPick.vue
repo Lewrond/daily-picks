@@ -5,7 +5,7 @@
   >
     <template v-if="pick">
       <p class="label">
-        {{ t('Picks.Next pick') }}
+        {{ isMusic ? t('Picks.Music.Next') : t('Picks.Next pick') }}
       </p>
       <p class="name">
         {{ pick.video.title }}
@@ -19,13 +19,13 @@
     </template>
     <template v-else>
       <p class="name">
-        {{ t('Picks.End of picks') }}
+        {{ isMusic ? t('Picks.Music.End') : t('Picks.End of picks') }}
       </p>
       <RouterLink
         class="play"
-        to="/today"
+        :to="isMusic ? '/music' : '/today'"
       >
-        {{ t('Picks.Back to today') }}
+        {{ isMusic ? t('Picks.Music.Back') : t('Picks.Back to today') }}
       </RouterLink>
     </template>
   </section>
@@ -39,6 +39,10 @@ defineProps({
   pick: {
     type: Object,
     default: null
+  },
+  isMusic: {
+    type: Boolean,
+    default: false
   }
 })
 

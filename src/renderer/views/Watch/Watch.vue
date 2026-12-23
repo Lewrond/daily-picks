@@ -60,8 +60,9 @@
         >
           <template #ended>
             <NextPick
-              v-if="isTodaysPick && !watchingPlaylist"
+              v-if="(isTodaysPick || isTodaysMusic) && !watchingPlaylist"
               :pick="nextPick"
+              :is-music="!isTodaysPick"
             />
           </template>
         </ft-shaka-video-player>

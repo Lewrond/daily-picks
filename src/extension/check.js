@@ -79,6 +79,15 @@ async function check() {
       const channel = await api.getLocalChannelVideos(found)
       return { detail: `${channel?.videos.length ?? 0} videos, ${channel?.subscribers ?? 'unknown'} subscribers` }
     })
+    await step('Reading music recommendations', async () => {
+      const { columnAddress, parseArticle, parseColumn } = await import('../renderer/helpers/music/recommendations')
+      const readPage = async (url) => (await fetch(url, { credentials: 'omit' })).text()
+      const articles = parseColumn(await readPage(columnAddress('best-jazz')), 'best-jazz')
+      if (articles.length === 0) { throw new Error('The list of articles looks different from what was expected') }
+      const { writer, recommendations } = parseArticle(await readPage(articles[0]))
+      if (recommendations.length === 0) { throw new Error(`No artists found in ${articles[0]}`) }
+      return { detail: `${articles.length} articles, ${recommendations.length} artists in the latest, by ${writer ?? 'unknown'}` }
+    }).catch(() => {})
     const info = await step('Opening a video', async () => {
       const result = await api.getLocalVideoInfo(id)
       const { status, reason } = result.info.playability_status

@@ -74,6 +74,27 @@
       <router-link
         class="navOption "
         role="button"
+        to="/music"
+        :title="$t('Picks.Music.Title')"
+      >
+        <div
+          class="thumbnailContainer"
+        >
+          <FontAwesomeIcon
+            :icon="['fas', 'music']"
+            class="navIcon"
+            :class="applyNavIconExpand"
+          />
+        </div>
+        <p
+          class="navLabel"
+        >
+          {{ $t('Picks.Music.Title') }}
+        </p>
+      </router-link>
+      <router-link
+        class="navOption "
+        role="button"
         to="/library"
         :title="$t('Picks.Library')"
       >

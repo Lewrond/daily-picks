@@ -1101,6 +1101,28 @@ export async function getLocalChannelArchive(id) {
   }
 }
 
+/**
+ * @param {string} name
+ * @returns {Promise<number | null>} null when there is no channel with exactly this name
+ */
+export async function countLocalSubscribers(name) {
+  const { results } = await getLocalSearchResults(name, { type: 'channel' }, false)
+  const counts = results
+    .filter(result => result.type === 'channel' && simplifyName(result.name ?? '') === simplifyName(name))
+    .map(({ subscribers }) => subscribers)
+    .filter(Number.isFinite)
+  // The largest, so that a well-known artist is never taken for a small one with the same name
+  return counts.length > 0 ? Math.max(...counts) : null
+}
+
+/**
+ * @param {string} query
+ */
+export async function searchLocalVideos(query) {
+  const { results } = await getLocalSearchResults(query, { type: 'video' }, false)
+  return results.filter(({ type }) => type === 'video').map(video => ({ ...video, lengthSeconds: Number(video.lengthSeconds) || 0 }))
+}
+
 const simplifyName = (name) => name.toLowerCase().normalize('NFKD').replaceAll(/\(.*?\)|[^\p{L}\p{N}]/gu, '')
 
 /**

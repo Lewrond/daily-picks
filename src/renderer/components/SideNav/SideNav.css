@@ -270,7 +270,10 @@
   }
 
   .navOption {
-    inline-size: 70px;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    inline-size: auto;
+    max-inline-size: 90px;
     block-size: 40px;
     padding: 0;
     padding-block: 10px;

@@ -39,6 +39,7 @@
         </template>
       </I18nT>
     </p>
+    <slot name="about" />
     <div class="actions">
       <slot />
     </div>

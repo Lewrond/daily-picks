@@ -26,6 +26,6 @@ test('nothing carries the person\'s own YouTube cookies', () => {
 
 test('the extension asks only for YouTube and does not load code from elsewhere', () => {
   assert.deepEqual(manifest.permissions, ['declarativeNetRequestWithHostAccess', 'unlimitedStorage'])
-  assert.ok(manifest.host_permissions.every(host => /youtube|googlevideo|ytimg|ggpht|googleusercontent|google\.com\/js/.test(host)))
+  assert.ok(manifest.host_permissions.every(host => /youtube|googlevideo|ytimg|ggpht|googleusercontent|google\.com\/js|daily\.bandcamp\.com/.test(host)))
   assert.equal(manifest.content_security_policy.extension_pages, 'script-src \'self\'; object-src \'self\'')
 })

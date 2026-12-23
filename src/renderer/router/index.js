@@ -5,6 +5,7 @@ import ProfileSettings from '../views/ProfileSettings/ProfileSettings.vue'
 import Picks from '../views/Picks/Picks.vue'
 import PicksSetup from '../views/PicksSetup/PicksSetup.vue'
 import Rediscover from '../views/Rediscover/Rediscover.vue'
+import Music from '../views/Music/Music.vue'
 import Library from '../views/Library/Library.vue'
 import UserPlaylists from '../views/UserPlaylists/UserPlaylists.vue'
 import History from '../views/History/History.vue'
@@ -51,6 +52,14 @@ const router = createRouter({
         title: 'Rediscover'
       },
       component: Rediscover
+    },
+    {
+      path: '/music',
+      name: 'music',
+      meta: {
+        title: 'Music'
+      },
+      component: Music
     },
     {
       path: '/library',

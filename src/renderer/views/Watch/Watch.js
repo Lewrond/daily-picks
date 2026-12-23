@@ -26,6 +26,7 @@ import {
   getLocalesWithFallback,
   showToast
 } from '../../helpers/utils'
+import { useMusic } from '../../composables/music'
 import { nextPick } from '../../helpers/picks/next'
 import {
   getLocalVideoInfo,
@@ -65,6 +66,8 @@ const UNAVAILABLE_VIDEO_THUMBNAILS = {
   light: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video.png',
   dark: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video_dark_theme.png'
 }
+
+const music = useMusic()
 
 export default defineComponent({
   name: 'Watch',
@@ -278,8 +281,11 @@ export default defineComponent({
     isTodaysPick: function () {
       return this.$store.getters.getTodaysPicks.some(({ video }) => video.videoId === this.videoId)
     },
+    isTodaysMusic: function () {
+      return music.tracks.value.some(({ video }) => video.videoId === this.videoId)
+    },
     nextPick: function () {
-      return nextPick(this.$store.getters.getTodaysPicks, this.videoId, this.isWatched)
+      return nextPick(this.isTodaysPick ? this.$store.getters.getTodaysPicks : music.tracks.value, this.videoId, this.isWatched)
     },
     startTimeSeconds: function () {
       if (this.isLoading || this.isLive) {
