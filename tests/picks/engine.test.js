@@ -29,6 +29,8 @@ function setup(options = {}) {
     lookupCalls: [],
     lookups: options.lookups ?? {},
     detailCalls: [],
+    details: { hasSources: true, likeCount: 50 },
+    progress: [],
     waits: [],
     active: 0,
     maxActive: 0,
@@ -79,9 +81,10 @@ function setup(options = {}) {
       }))
     })),
     findChannelId: ({ name }) => request(name, world.lookupCalls, () => world.lookups[name] ?? null),
-    fetchDetails: id => request(id, world.detailCalls, () => world.unavailable.has(id) ? null : { hasSources: true, likeCount: 50 }),
+    fetchDetails: id => request(id, world.detailCalls, () => world.unavailable.has(id) ? null : world.details),
     wait: async (ms) => { world.waits.push(ms) },
     now: () => world.now,
+    onProgress: (progress) => { world.progress.push(progress) },
     getContext: () => world.context
   })
   world.engine = world.create()
@@ -462,9 +465,9 @@ test('a pick from a channel that a site mentioned says which site', async () => 
   assert.ok(!picks[0].reasons.includes('listed'))
 })
 
-test('when many videos turn out to be age-restricted, it keeps looking until the day is full', async () => {
+test('when the three best videos of every channel are age-restricted, it keeps looking until the day is full', async () => {
   const world = setup()
-  world.unavailable = { has: id => Number(id.split('-')[1]) >= 6 }
+  world.unavailable = { has: id => Number(id.split('-')[1]) >= 9 }
   const { status, picks } = await world.engine.loadToday()
   assert.equal(status, 'ready')
   assert.equal(picks.length, 5)
@@ -476,4 +479,30 @@ test('unlimited is not cut short by checking every video', async () => {
   await world.engine.loadToday()
   for (let i = 0; i < 4; i++) { await world.engine.loadMore() }
   assert.ok((await world.engine.loadToday()).picks.length >= 45)
+})
+
+test('a checked video keeps its place when its page shows it is a little less good, so few are checked', async () => {
+  const world = setup()
+  world.details = { hasSources: false, hasChapters: false, hasHumanCaptions: false, likeCount: 1 }
+  const { status, picks } = await world.engine.loadToday()
+  assert.equal(status, 'ready')
+  assert.equal(picks.length, 5)
+  assert.ok(world.detailCalls.length <= 10, `${world.detailCalls.length} were checked`)
+})
+
+test('says how far it is while choosing', async () => {
+  const world = setup()
+  await world.engine.loadToday()
+  assert.deepEqual(world.progress[0], { step: 'channels', count: 1 })
+  assert.deepEqual(world.progress.filter(({ step }) => step === 'videos').map(({ count }) => count), world.detailCalls.map((_, index) => index + 1))
+})
+
+test('when no video could be checked, it says so instead of showing an empty day', async () => {
+  const world = setup()
+  world.broken = { has: id => world.detailCalls.includes(id) }
+  assert.equal((await world.engine.loadToday()).status, 'error')
+  world.broken = new Set()
+  const later = await world.engine.loadToday()
+  assert.equal(later.status, 'ready')
+  assert.equal(later.picks.length, 5)
 })

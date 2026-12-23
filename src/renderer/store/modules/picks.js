@@ -7,6 +7,7 @@ import { togglePinned } from '../../helpers/picks/pins'
 import { createPicksEngine } from '../../helpers/picks/engine'
 import { SOURCES } from '../../helpers/picks/sources'
 import { fetchPage } from '../../helpers/fetch-page'
+import { withTimeLimit } from '../../helpers/time-limit'
 
 /** @type {ReturnType<typeof createPicksEngine> | null} */
 let engine = null
@@ -16,9 +17,9 @@ const finds = createFinds({
   storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
   sources: SOURCES,
   fetchPage,
-  fetchOrigin: getLocalVideoOrigin,
-  findChannel: getLocalChannelId,
-  fetchChannel: getLocalChannelVideos,
+  fetchOrigin: withTimeLimit(getLocalVideoOrigin),
+  findChannel: withTimeLimit(getLocalChannelId),
+  fetchChannel: withTimeLimit(getLocalChannelVideos),
   wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
   now: Date.now
 })
@@ -31,12 +32,17 @@ const state = {
   /** @type {import('../../helpers/picks/finds').FoundChannel[]} */
   newChannels: [],
   status: 'loading',
+  /** @type {{ step: 'channels' | 'videos', count: number } | null} */
+  progress: null,
   day: null,
   picks: []
 }
 
 const getters = {
   getPinnedVideos: (state) => state.pinnedVideos,
+
+  /** How far choosing today's picks is. */
+  getPicksProgress: (state) => state.progress,
 
   /** Channels that were added from recommendations on other sites. */
   getFoundChannels: (state) => state.foundChannels,
@@ -58,14 +64,15 @@ const getters = {
  * @param {any} rootState
  * @param {any} rootGetters
  */
-function getEngine(rootState, rootGetters) {
+function getEngine(rootState, rootGetters, commit) {
   engine ??= createPicksEngine({
     storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
-    fetchChannel: getLocalChannelVideos,
-    findChannelId: findLocalChannelId,
-    fetchDetails: getLocalVideoDetails,
+    fetchChannel: withTimeLimit(getLocalChannelVideos),
+    findChannelId: withTimeLimit(findLocalChannelId),
+    fetchDetails: withTimeLimit(getLocalVideoDetails),
     wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
     now: Date.now,
+    onProgress: progress => commit('setPicksProgress', progress),
     getContext: () => buildContext({
       now: Date.now(),
       // The first ones are read first when there is time
@@ -119,7 +126,8 @@ const actions = {
 
   /** Shows today's picks. Called when the page is opened, so picks never change under the reader. */
   async loadTodaysPicks({ commit, dispatch, rootState, rootGetters }) {
-    const picks = getEngine(rootState, rootGetters)
+    const picks = getEngine(rootState, rootGetters, commit)
+    commit('setPicksProgress', null)
     commit('setPicksStatus', 'loading')
 
     try {
@@ -140,7 +148,7 @@ const actions = {
   async showSavedPicks({ commit, state, rootState, rootGetters }) {
     if (state.day !== null) { return }
 
-    const saved = await getEngine(rootState, rootGetters).loadSaved()
+    const saved = await getEngine(rootState, rootGetters, commit).loadSaved()
     if (saved && state.day === null) { commit('setPicks', saved) }
   },
 
@@ -150,7 +158,7 @@ const actions = {
    * @returns {Promise<boolean>} false when nothing was chosen that day
    */
   async loadPicksOfDay({ commit, rootState, rootGetters }, day) {
-    const result = await getEngine(rootState, rootGetters).loadDay(day)
+    const result = await getEngine(rootState, rootGetters, commit).loadDay(day)
     if (result) { commit('setPicks', result) }
     return result !== null
   },
@@ -159,12 +167,12 @@ const actions = {
    * @param {any} context
    * @param {string[]} days
    */
-  countPicksOfDays({ rootState, rootGetters }, days) {
-    return getEngine(rootState, rootGetters).countPicks(days)
+  countPicksOfDays({ commit, rootState, rootGetters }, days) {
+    return getEngine(rootState, rootGetters, commit).countPicks(days)
   },
 
   async loadMorePicks({ commit, rootState, rootGetters }) {
-    commit('setPicks', await getEngine(rootState, rootGetters).loadMore())
+    commit('setPicks', await getEngine(rootState, rootGetters, commit).loadMore())
   },
 
   /**
@@ -173,7 +181,7 @@ const actions = {
    */
   async sendPickFeedback({ commit, state, rootState, rootGetters }, { videoId, kind }) {
     const { status, day } = state
-    const result = await getEngine(rootState, rootGetters).sendFeedback({ day, videoId, kind })
+    const result = await getEngine(rootState, rootGetters, commit).sendFeedback({ day, videoId, kind })
     commit('setPicks', status === 'stale' || status === 'past' ? { ...result, status } : result)
   },
 
@@ -185,7 +193,7 @@ const actions = {
     // Earlier days are a record, so nothing is swapped in
     if (state.status === 'past' || !state.picks.some(({ video }) => video.videoId === videoId)) { return }
 
-    commit('setPicks', await getEngine(rootState, rootGetters).reportUnavailable({ day: state.day, videoId }))
+    commit('setPicks', await getEngine(rootState, rootGetters, commit).reportUnavailable({ day: state.day, videoId }))
   },
 
   async forgetPicks({ commit }) {
@@ -204,6 +212,10 @@ const mutations = {
   setFoundChannels(state, { channels, news }) {
     state.foundChannels = channels
     state.newChannels = news
+  },
+
+  setPicksProgress(state, progress) {
+    state.progress = progress
   },
 
   setPicksStatus(state, status) {

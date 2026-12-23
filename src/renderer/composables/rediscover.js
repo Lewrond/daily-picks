@@ -5,6 +5,7 @@ import store from '../store/index'
 import { DBPicksHandlers } from '../../datastores/handlers/index'
 import { getLocalChannelArchive, getLocalVideoDetails } from '../helpers/api/local'
 import { parseList } from '../helpers/picks/context'
+import { withTimeLimit } from '../helpers/time-limit'
 import { createRediscover } from '../helpers/picks/rediscover'
 
 /** @type {import('vue').ShallowRef<import('../helpers/picks/rediscover').OlderVideo[]>} */
@@ -16,8 +17,8 @@ let working = Promise.resolve()
 
 const rediscover = createRediscover({
   storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
-  fetchArchive: getLocalChannelArchive,
-  isWatchable: async id => await getLocalVideoDetails(id) !== null,
+  fetchArchive: withTimeLimit(getLocalChannelArchive),
+  isWatchable: withTimeLimit(async id => await getLocalVideoDetails(id) !== null),
   wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
   now: Date.now,
   random: Math.random

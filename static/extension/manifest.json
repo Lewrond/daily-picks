@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Daily Picks",
   "description": "A few good videos a day, chosen for quality. No adverts, no feed.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "minimum_chrome_version": "124",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsxvITFiPCkq4I+t4RE13c2COV+FjBsL3yCFRb3r66J4JrstWPD3gU14PU1gu4Y3E0/U5VQyIihdS+HSSP4ntm1TUVFwXFFYwSIr/5mLU/rRRGPXHdA5uXQuLEvyhIbmZqeMZTLfqYLNKE2TzAXMZfSpxxy/C1SmMWbJsGw/cuZyNY1By1pOlYB6igK5RwZJUuHK/CylVuk3K9ClhNlYYB9bir2xXtNV6dZPyuo3t/sCqXwEuEXFz8wK3eTyf7LJ2isIbu2l17spKTt8Whx5asKbAA3//yRm/yDvZaJErIuElLkkyYBpsgh5a2uUIihnIFcW+iydj3Tpoai2H0rWshwIDAQAB",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },

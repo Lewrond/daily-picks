@@ -72,6 +72,7 @@ const isEstablished = ({ channel }) => isSmall(channel) === false
  * @param {Set<string>} options.subscribedIds
  * @param {Set<string>} options.hiddenChannelIds
  * @param {Set<string>} [options.recentChannelIds] channels offered in the last few days
+ * @param {Set<string>} [options.checkedVideoIds] just checked for this day, so they go first instead of making room for one that was not
  * @param {(channelId: string, topic: string) => number} options.feedbackFor
  * @param {number} options.popularityWeight
  * @returns {{ picks: Pick[], reserves: Pick[], short: boolean }}
@@ -189,7 +190,7 @@ function isEligible({ video, channel }, { blocked, excludedVideoIds, excludedTit
  * @param {Parameters<typeof choosePicks>[0]} options
  * @returns {Scored[]}
  */
-function rankForTopic(eligible, topic, isWildcard, { dayKey, now, feedbackFor, popularityWeight, recentChannelIds }) {
+function rankForTopic(eligible, topic, isWildcard, { dayKey, now, feedbackFor, popularityWeight, recentChannelIds, checkedVideoIds }) {
   return eligible
     .filter(({ channel }) => channel.topics.includes(topic) && !(isWildcard && channel.tier === 'listed'))
     .map(({ video, channel }) => {
@@ -198,7 +199,7 @@ function rankForTopic(eligible, topic, isWildcard, { dayKey, now, feedbackFor, p
       const popularity = popularityScore(video, channel, now)
       const score = finalScore(quality, popularity, popularityWeight, isWildcard ? WILDCARD_MINIMUM_QUALITY : MINIMUM_QUALITY)
 
-      return { video, channel, topic, isWildcard, score, feedback, popularity, isRecent: recentChannelIds?.has(channel.id) ?? false }
+      return { video, channel, topic, isWildcard, score, feedback, popularity, isRecent: recentChannelIds?.has(channel.id) ?? false, isChecked: checkedVideoIds?.has(video.videoId) ?? false }
     })
     .filter(({ score }) => score != null)
     .sort(compare(dayKey))
@@ -209,7 +210,8 @@ function rankForTopic(eligible, topic, isWildcard, { dayKey, now, feedbackFor, p
  */
 function compare(dayKey) {
   return (a, b) => {
-    return Number(a.isRecent) - Number(b.isRecent) ||
+    return Number(b.isChecked) - Number(a.isChecked) ||
+      Number(a.isRecent) - Number(b.isRecent) ||
       b.score - a.score ||
       Number(b.isWildcard && b.channel.beginnerFriendly) - Number(a.isWildcard && a.channel.beginnerFriendly) ||
       seededOrder(dayKey, a.video.videoId) - seededOrder(dayKey, b.video.videoId)

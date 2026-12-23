@@ -40,9 +40,7 @@ const UNKNOWN = '?'
 const DETAILS_PER_DAY = 120
 const UNLIMITED_BATCH = 10
 const FAILURES_BEFORE_STOPPING = 3
-/** After this many rounds, a full day of videos that were already checked is good enough. */
-const DETAIL_ROUNDS = 4
-const MAXIMUM_DETAIL_ROUNDS = 20
+const DETAIL_ROUNDS = 16
 const CHANNEL_ROUNDS = 3
 const RESERVES_TO_CHECK = 3
 
@@ -83,8 +81,9 @@ function remember(offered, picks) {
  * @param {(ms: number) => Promise<void>} options.wait
  * @param {() => number} options.now
  * @param {() => Context} options.getContext
+ * @param {(progress: { step: 'channels' | 'videos', count: number }) => void} [options.onProgress] called while choosing
  */
-export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchDetails, wait, now, getContext }) {
+export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchDetails, wait, now, getContext, onProgress = () => {} }) {
   /** @type {Map<string, any>} */
   const channelDocs = new Map()
   let budget = null
@@ -132,7 +131,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
   }
 
   /** Keeps track of whether a run is getting any answers at all. */
-  function createConnection() {
+  function createConnection(onAsk = () => {}) {
     let answers = 0
     let failures = 0
     let failuresInARow = 0
@@ -147,6 +146,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
        * @returns {Promise<{ answer: T } | null>} null when there was no answer
        */
       async ask(kind, send) {
+        onAsk(kind)
         try {
           const answer = await request(send)
           answers++
@@ -307,7 +307,12 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
     const recent = await read('recent', { channels: {} })
     const usage = await read('usage', { topics: {} })
 
-    const connection = createConnection()
+    const asked = { channels: 0, details: 0, lookups: 0 }
+    const connection = createConnection((kind) => {
+      asked[kind]++
+      if (kind !== 'lookups') { onProgress({ step: kind === 'details' ? 'videos' : 'channels', count: asked[kind] }) }
+    })
+    const checkedVideoIds = new Set()
     const channels = await usableChannels(context, feedback)
     const slots = allocateSlots({
       limit: count, interests: context.interests, wildcardShare: context.wildcardShare, credits: credits.topics
@@ -366,6 +371,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
         subscribedIds: context.subscribedIds,
         hiddenChannelIds: new Set([...context.hiddenChannelIds, ...feedback.hiddenChannels, ...usedToday]),
         recentChannelIds,
+        checkedVideoIds,
         feedbackFor: (channelId, topic) => {
           return Math.min(1, Math.max(0, 0.5 + (feedback.channels[channelId] ?? 0) + (feedback.topics[topic] ?? 0)))
         },
@@ -383,15 +389,15 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       if (!result.short) { break }
     }
 
-    for (let round = 0; round < MAXIMUM_DETAIL_ROUNDS; round++) {
+    for (let round = 0; round < DETAIL_ROUNDS; round++) {
       const toCheck = [...result.picks, ...(round === 0 ? result.reserves.slice(0, RESERVES_TO_CHECK) : [])]
         .filter(({ video }) => !video.isDetailed)
       if (toCheck.length === 0) { break }
-      if (round >= DETAIL_ROUNDS && !(await choose(true)).short) { break }
 
       for (const pick of toCheck) {
         if (connection.shouldStop() || (await getBudget()).details >= DETAILS_PER_DAY) { break }
         await addDetails(pick, connection)
+        checkedVideoIds.add(pick.video.videoId)
       }
       if (connection.isOffline()) { return false }
       result = await choose()
@@ -400,6 +406,7 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
 
     const isChecked = ({ video }) => video.isDetailed === true
     if (!result.picks.every(isChecked)) { result = await choose(true) }
+    if (result.picks.length === 0 && connection.shouldStop()) { return false }
 
     dayDoc.picks.push(...result.picks)
     dayDoc.reserves.push(...result.reserves.filter(isChecked))

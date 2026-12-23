@@ -1283,6 +1283,8 @@ Picks:
   Refresh failed: 'Couldn''t refresh. Showing your last picks.'
   Retry: 'Try again'
   Choosing: 'Choosing your videos…'
+  Reading channels: 'Looking at what channels have made. {count} channel so far. | Looking at what channels have made. {count} channels so far.'
+  Checking videos: 'Making sure the best ones can be watched. {count} video so far. | Making sure the best ones can be watched. {count} videos so far.'
   Choosing hint: 'The first time can take a minute or two, because channels are read gently, one at a time.'
   YouTube unreachable: 'Couldn''t reach YouTube'
   Check your connection: 'Check your connection, then try again.'

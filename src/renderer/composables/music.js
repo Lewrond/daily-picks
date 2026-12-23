@@ -7,19 +7,20 @@ import { countLocalSubscribers, findLocalChannelId, getLocalChannelVideos, getLo
 import { fetchPage } from '../helpers/fetch-page'
 import { getGenre } from '../helpers/music/genres'
 import { createMusic } from '../helpers/music/music'
+import { withTimeLimit } from '../helpers/time-limit'
 import { parseList } from '../helpers/picks/context'
 
 const music = createMusic({
   storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
   fetchPage,
-  fetchCurator: async (curator) => {
+  fetchCurator: withTimeLimit(async (curator) => {
     const id = await findLocalChannelId(curator)
     const channel = id ? await getLocalChannelVideos(id) : null
     return (channel?.videos ?? []).map(video => ({ ...video, authorId: id, author: video.author || channel.name, lengthSeconds: Number(video.lengthSeconds) || 0 }))
-  },
-  countSubscribers: countLocalSubscribers,
-  searchVideos: searchLocalVideos,
-  isWatchable: async id => await getLocalVideoDetails(id) !== null,
+  }),
+  countSubscribers: withTimeLimit(countLocalSubscribers),
+  searchVideos: withTimeLimit(searchLocalVideos),
+  isWatchable: withTimeLimit(async id => await getLocalVideoDetails(id) !== null),
   wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
   now: Date.now
 })

@@ -62,7 +62,7 @@
       <FtLoader />
       <p>{{ t('Picks.Choosing') }}</p>
       <p class="hint">
-        {{ t('Picks.Choosing hint') }}
+        {{ progress }}
       </p>
     </div>
 
@@ -153,6 +153,16 @@ const listed = computed(() => {
 
 /** @type {import('vue').ComputedRef<string>} */
 const status = computed(() => store.getters.getPicksStatus)
+
+const progress = computed(() => {
+  /** @type {{ step: string, count: number } | null} */
+  const current = store.getters.getPicksProgress
+  if (!current) { return t('Picks.Choosing hint') }
+
+  return current.step === 'videos'
+    ? t('Picks.Checking videos', { count: current.count }, current.count)
+    : t('Picks.Reading channels', { count: current.count }, current.count)
+})
 
 const isUnlimited = computed(() => store.getters.getPicksDailyLimit === 0)
 
