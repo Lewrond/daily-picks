@@ -63,7 +63,13 @@
               :to="`/channel/${channel.id}`"
             >{{ channel.name }}</RouterLink>
             <span v-else>{{ channel.name }}</span>
-            <span class="hint">{{ channel.reason }}</span>
+            <span class="hint">
+              {{ channel.reason }}
+              <FoundOn
+                v-if="channel.source"
+                :source="channel.source"
+              />
+            </span>
           </span>
           <button
             type="button"
@@ -79,9 +85,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import FoundOn from '../FoundOn/FoundOn.vue'
 import FtSettingsSection from '../FtSettingsSection/FtSettingsSection.vue'
 import FtSlider from '../FtSlider/FtSlider.vue'
 import TopicChooser from '../TopicChooser/TopicChooser.vue'
@@ -93,7 +100,11 @@ import { parseList } from '../../helpers/picks/context'
 
 const { t, locale } = useI18n()
 
-const channels = trustedChannels.toSorted((a, b) => a.name.localeCompare(b.name, locale.value))
+const channels = computed(() => {
+  return [...store.getters.getFoundChannels, ...trustedChannels].sort((a, b) => a.name.localeCompare(b.name, locale.value))
+})
+
+onMounted(() => store.dispatch('loadFoundChannels'))
 
 /** @type {import('vue').ComputedRef<number>} */
 const popularityWeight = computed(() => store.getters.getPicksPopularityWeight)

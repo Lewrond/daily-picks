@@ -3,6 +3,7 @@
  */
 
 const COLUMNS_ADDRESS = 'https://daily.bandcamp.com'
+const VARIOUS = /^(?:various|v\/?a\b)/i
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: '\'', nbsp: ' ', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', eacute: 'é' }
 
 /**
@@ -35,6 +36,28 @@ export function parseColumn(html, column) {
   return [...new Set(links)]
 }
 
+/** @param {string} page */
+export const genreAddress = (page) => `${COLUMNS_ADDRESS}/genres/${page}`
+
+const REVIEWS = '/album-of-the-day/'
+
+/**
+ * The reviews of single albums on a genre's page, newest first. Their links read: Artist, "Album".
+ * @param {string} html
+ * @returns {(Recommendation & { url: string })[]}
+ */
+export function parseReviews(html) {
+  const reviews = new Map()
+  for (const [, link, inner] of html.matchAll(/<a\b[^>]*\bhref=["']([^"'#?]+)[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const { origin, pathname, href } = new URL(link, COLUMNS_ADDRESS)
+    const [, artist, album] = toText(inner).match(/^(.+?),\s*["“](.+)["”]$/) ?? []
+    if (origin === COLUMNS_ADDRESS && pathname.startsWith(REVIEWS) && artist && !VARIOUS.test(artist)) {
+      reviews.set(href, { artist, album, url: href })
+    }
+  }
+  return [...reviews.values()]
+}
+
 /**
  * Each record has a heading with the artist's name, then a link to the album.
  * @param {string} html
@@ -49,7 +72,7 @@ export function parseArticle(html) {
 
     const artist = toText(heading.replace(link, '')).replace(/[\s,:–—-]+$/, '')
     const album = toText(link).replaceAll(/^[“"]|[”"]$/g, '')
-    if (artist && album && !/^(?:various|v\/?a\b)/i.test(artist)) { recommendations.push({ artist, album }) }
+    if (artist && album && !VARIOUS.test(artist)) { recommendations.push({ artist, album }) }
   }
 
   const writer = html.match(/>\s*By\s+(?:<[^>]+>\s*)*([^<\n]{3,60}?)\s*[<·]/i)?.[1]

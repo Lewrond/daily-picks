@@ -16,12 +16,17 @@ const OTHER_SUBJECTS = {
 }
 
 const ENOUGH = 0.2
+const MOST_TOPICS = 3
 const NAME_WEIGHT = 0.3
 const DESCRIPTION_WEIGHT = 0.5
 const DESCRIPTION_LENGTH = 150
 
 const escape = (text) => text.replaceAll(/[$()*+.?[\\\]^{|}]/g, '\\$&')
-const startsAWord = (keywords) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${keywords.map(escape).join('|')})`, 'iu')
+/** These begin many unrelated words, such as start, season and booking. */
+const WHOLE_WORDS = new Set(['star', 'light', 'code', 'word', 'book', 'rock', 'cell', 'tree', 'sail', 'myth', 'gene', 'trade', 'house', 'plane'])
+const ALWAYS_WHOLE_LENGTH = 3
+const isWhole = (keyword) => keyword.length <= ALWAYS_WHOLE_LENGTH || WHOLE_WORDS.has(keyword)
+const startsAWord = (keywords) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${keywords.map(keyword => escape(keyword) + (isWhole(keyword) ? 's?(?![\\p{L}\\p{N}])' : '')).join('|')})`, 'iu')
 
 const SUBJECTS = [
   ...TOPICS.map(({ id, keywords }) => ({ id, isTopic: true, pattern: startsAWord(keywords) })),
@@ -29,6 +34,35 @@ const SUBJECTS = [
 ]
 
 const isNear = (topic, interests) => interests.some(interest => topicDistance(topic, interest) <= 1)
+
+/** How much of a channel is about a subject. */
+function shareOf({ pattern }, { name, videos }) {
+  let score = 0
+  for (const { title, description = '' } of videos) {
+    if (pattern.test(title)) {
+      score++
+    } else if (pattern.test(description.slice(0, DESCRIPTION_LENGTH))) {
+      score += DESCRIPTION_WEIGHT
+    }
+  }
+  return score / Math.max(1, videos.length) + (pattern.test(name) ? NAME_WEIGHT : 0)
+}
+
+/**
+ * Works out what a channel that nobody has described is about.
+ * @param {{ name: string, videos: { title: string, description?: string }[] }} channel
+ * @returns {string[]} up to three topics, the main one first, or none when it is unclear or about something else
+ */
+export function topicsOf(channel) {
+  const shares = SUBJECTS.map(subject => ({ ...subject, share: shareOf(subject, channel) }))
+    .filter(({ share }) => share >= ENOUGH)
+    .sort((a, b) => b.share - a.share)
+  const topics = shares.filter(({ isTopic }) => isTopic)
+  const other = shares.find(({ isTopic }) => !isTopic)
+
+  if (topics.length === 0 || other?.share >= topics[0].share) { return [] }
+  return topics.slice(0, MOST_TOPICS).map(({ id }) => id)
+}
 
 /**
  * Compares what a channel makes with someone's interests. It only suggests: the person decides what to remove.
@@ -47,16 +81,9 @@ export function matchChannel({ name, topics, videos }, interests) {
   let matching = 0
   let other = { id: null, share: 0 }
 
-  for (const { id, isTopic, pattern } of SUBJECTS) {
-    let score = 0
-    for (const { title, description = '' } of videos) {
-      if (pattern.test(title)) {
-        score++
-      } else if (pattern.test(description.slice(0, DESCRIPTION_LENGTH))) {
-        score += DESCRIPTION_WEIGHT
-      }
-    }
-    const share = score / Math.max(1, videos.length) + (pattern.test(name) ? NAME_WEIGHT : 0)
+  for (const subject of SUBJECTS) {
+    const { id, isTopic } = subject
+    const share = shareOf(subject, { name, videos })
 
     if (isTopic && isNear(id, interests)) {
       matching = Math.max(matching, share)

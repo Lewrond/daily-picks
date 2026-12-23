@@ -1,14 +1,14 @@
 import { dayKey, seededOrder } from '../picks/day.js'
 import { allocateSlots } from '../picks/slots.js'
 import { CURATORS, GENRES, getGenre } from './genres.js'
-import { artistFromTitle, columnAddress, parseArticle, parseColumn } from './recommendations.js'
+import { artistFromTitle, columnAddress, genreAddress, parseArticle, parseColumn, parseReviews } from './recommendations.js'
 
 const DAY = 24 * 60 * 60 * 1000
 /** An artist with more subscribers than this is not off the beaten track. */
 export const SMALL_ARTIST_SUBSCRIBERS = 25_000
 const SMALL_ARTIST_VIEWS = 100_000
-const COLUMN_CACHE_TIME = 3 * DAY
-const CURATOR_CACHE_TIME = 3 * DAY
+/** Every place is checked for something new once a week. */
+const CHECK_TIME = 7 * DAY
 const ARTICLES_TO_USE = 12
 const ENOUGH_TO_CHOOSE_FROM = 6
 const REQUESTS_PER_DAY = 150
@@ -73,10 +73,11 @@ export function findTrack(videos, { artist, album }, wishes) {
  * @param {(curator: { name: string, url: string | null }) => Promise<Video[]>} options.fetchCurator
  * @param {(artist: string) => Promise<number | null>} options.countSubscribers null when the artist has no channel of that name
  * @param {(query: string) => Promise<Video[]>} options.searchVideos
+ * @param {(videoId: string) => Promise<boolean>} options.isWatchable false when it is gone or age-restricted
  * @param {(ms: number) => Promise<void>} options.wait
  * @param {() => number} options.now
  */
-export function createMusic({ storage, fetchPage, fetchCurator, countSubscribers, searchVideos, wait, now }) {
+export function createMusic({ storage, fetchPage, fetchCurator, countSubscribers, searchVideos, isWatchable, wait, now }) {
   const today = () => dayKey(new Date(now()))
   const read = async (id, fallback) => await storage.get(id) ?? { _id: id, ...fallback }
 
@@ -136,7 +137,7 @@ export function createMusic({ storage, fetchPage, fetchCurator, countSubscribers
 
     const curated = []
     for (const curator of CURATORS.filter(({ genres }) => genres.includes(genre))) {
-      const videos = await remember(`music-curator:${curator.name}`, CURATOR_CACHE_TIME, connection, () => fetchCurator(curator))
+      const videos = await remember(`music-curator:${curator.name}`, CHECK_TIME, connection, () => fetchCurator(curator))
       for (const video of videos ?? []) {
         const artist = artistFromTitle(video.title)
         if (artist && isWanted(video, wishes)) {
@@ -146,9 +147,15 @@ export function createMusic({ storage, fetchPage, fetchCurator, countSubscribers
     }
     found.push(...curated.filter(isNew))
 
-    const { column } = getGenre(genre)
+    const { column, page } = getGenre(genre)
+    if (page) {
+      const reviews = await remember(`music-genre:${page}`, CHECK_TIME, connection, async () => parseReviews(await fetchPage(genreAddress(page))))
+      found.push(...(reviews ?? []).map(({ artist, album, url }) => ({
+        artist, album, source: { name: 'Bandcamp Daily', writer: null, url }
+      })).filter(isNew))
+    }
     if (column) {
-      const articles = await remember(`music-column:${column}`, COLUMN_CACHE_TIME, connection, async () => parseColumn(await fetchPage(columnAddress(column)), column))
+      const articles = await remember(`music-column:${column}`, CHECK_TIME, connection, async () => parseColumn(await fetchPage(columnAddress(column)), column))
       const written = []
       for (const url of (articles ?? []).slice(0, ARTICLES_TO_USE)) {
         if (written.length >= ENOUGH_TO_CHOOSE_FROM) { break }
@@ -176,6 +183,9 @@ export function createMusic({ storage, fetchPage, fetchCurator, countSubscribers
       video = results ? findTrack(results.answer, recommendation, wishes) : null
     }
     if (!video) { return null }
+
+    const check = await connection.ask(() => isWatchable(video.videoId))
+    if (!check?.answer) { return null }
 
     const { videoId, title, author, authorId, lengthSeconds, viewCount, published } = video
     return {

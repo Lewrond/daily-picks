@@ -1,17 +1,35 @@
 import trustedChannels from '../../../../static/trusted-channels.json'
 import { DBPicksHandlers } from '../../../datastores/handlers/index'
-import { findLocalChannelId, getLocalChannelVideos, getLocalVideoInfo } from '../../helpers/api/local'
+import { findLocalChannelId, getLocalChannelId, getLocalChannelVideos, getLocalVideoDetails, getLocalVideoOrigin } from '../../helpers/api/local'
 import { buildContext } from '../../helpers/picks/context'
-import { extractDetails } from '../../helpers/picks/details'
+import { createFinds } from '../../helpers/picks/finds'
 import { togglePinned } from '../../helpers/picks/pins'
 import { createPicksEngine } from '../../helpers/picks/engine'
+import { SOURCES } from '../../helpers/picks/sources'
+import { fetchPage } from '../../helpers/fetch-page'
 
 /** @type {ReturnType<typeof createPicksEngine> | null} */
 let engine = null
+let isChecking = false
+
+const finds = createFinds({
+  storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
+  sources: SOURCES,
+  fetchPage,
+  fetchOrigin: getLocalVideoOrigin,
+  findChannel: getLocalChannelId,
+  fetchChannel: getLocalChannelVideos,
+  wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
+  now: Date.now
+})
 
 const state = {
   /** @type {import('../../helpers/picks/pins').PinnedVideo[]} */
   pinnedVideos: [],
+  /** @type {import('../../helpers/picks/finds').FoundChannel[]} */
+  foundChannels: [],
+  /** @type {import('../../helpers/picks/finds').FoundChannel[]} */
+  newChannels: [],
   status: 'loading',
   day: null,
   picks: []
@@ -19,6 +37,12 @@ const state = {
 
 const getters = {
   getPinnedVideos: (state) => state.pinnedVideos,
+
+  /** Channels that were added from recommendations on other sites. */
+  getFoundChannels: (state) => state.foundChannels,
+
+  /** Those the person has not been told about yet. */
+  getNewChannels: (state) => state.newChannels,
 
   /** @returns {import('../../helpers/picks/engine').Pick[]} */
   getTodaysPicks: (state) => state.picks,
@@ -39,12 +63,13 @@ function getEngine(rootState, rootGetters) {
     storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
     fetchChannel: getLocalChannelVideos,
     findChannelId: findLocalChannelId,
-    fetchDetails: async (id) => extractDetails((await getLocalVideoInfo(id)).info),
+    fetchDetails: getLocalVideoDetails,
     wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
     now: Date.now,
     getContext: () => buildContext({
       now: Date.now(),
-      channels: trustedChannels,
+      // The first ones are read first when there is time
+      channels: [...rootState.picks.foundChannels, ...trustedChannels],
       pinnedIds: new Set(rootState.picks.pinnedVideos.map(({ videoId }) => videoId)),
       subscribedIds: rootGetters.getSubscribedChannelIdSet,
       history: Object.values(rootState.history.historyCacheById),
@@ -69,17 +94,41 @@ const actions = {
     await DBPicksHandlers.upsert({ _id: 'pins', videos: videos.map(pin => ({ ...pin })) })
   },
 
+  async loadFoundChannels({ commit }) {
+    commit('setFoundChannels', { channels: await finds.list(), news: await finds.listNew() })
+  },
+
+  /** Once a week, adds channels that people recommend on other sites. */
+  async checkForNewChannels({ dispatch }) {
+    if (isChecking) { return }
+
+    isChecking = true
+    try {
+      await finds.check(trustedChannels)
+      await dispatch('loadFoundChannels')
+    } finally {
+      isChecking = false
+    }
+  },
+
+  async markNewChannelsRead({ commit, state }) {
+    const ids = state.newChannels.map(({ id }) => id)
+    commit('setFoundChannels', { channels: state.foundChannels, news: [] })
+    await finds.markRead(ids)
+  },
+
   /** Shows today's picks. Called when the page is opened, so picks never change under the reader. */
-  async loadTodaysPicks({ commit, rootState, rootGetters }) {
+  async loadTodaysPicks({ commit, dispatch, rootState, rootGetters }) {
     const picks = getEngine(rootState, rootGetters)
     commit('setPicksStatus', 'loading')
 
     try {
+      await dispatch('loadFoundChannels')
       const result = await picks.loadToday()
       commit('setPicks', result)
 
       if (result.status === 'ready' || result.status === 'short') {
-        picks.refreshInBackground().catch(console.error)
+        dispatch('checkForNewChannels').catch(console.error).then(() => picks.refreshInBackground()).catch(console.error)
       }
     } catch (error) {
       console.error(error)
@@ -142,6 +191,7 @@ const actions = {
   async forgetPicks({ commit }) {
     await DBPicksHandlers.deleteAll()
     engine = null
+    commit('setFoundChannels', { channels: [], news: [] })
     commit('setPicks', { status: 'loading', day: null, picks: [] })
   }
 }
@@ -149,6 +199,11 @@ const actions = {
 const mutations = {
   setPinnedVideos(state, videos) {
     state.pinnedVideos = videos
+  },
+
+  setFoundChannels(state, { channels, news }) {
+    state.foundChannels = channels
+    state.newChannels = news
   },
 
   setPicksStatus(state, status) {

@@ -88,6 +88,16 @@ async function check() {
       if (recommendations.length === 0) { throw new Error(`No artists found in ${articles[0]}`) }
       return { detail: `${articles.length} articles, ${recommendations.length} artists in the latest, by ${writer ?? 'unknown'}` }
     }).catch(() => {})
+    const { SOURCES } = await import('../renderer/helpers/picks/sources')
+    const { fetchPage } = await import('../renderer/helpers/fetch-page')
+    for (const { name, read } of SOURCES) {
+      await step(`Reading ${name}`, async () => {
+        const articles = await read(fetchPage)
+        const count = articles.flatMap(({ mentions }) => mentions).length
+        if (count === 0) { throw new Error(`No videos in ${articles.length} articles`) }
+        return { detail: `${articles.length} articles, ${count} videos or channels` }
+      }).catch(() => {})
+    }
     const info = await step('Opening a video', async () => {
       const result = await api.getLocalVideoInfo(id)
       const { status, reason } = result.info.playability_status

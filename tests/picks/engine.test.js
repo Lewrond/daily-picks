@@ -155,7 +155,7 @@ test('channels are read again only after 3 days', async () => {
   assert.equal(world.channelCalls.length, 26)
 })
 
-test('no more than 40 channels and 30 videos are looked up in a day', async () => {
+test('no more than 40 channels and 120 videos are looked up in a day', async () => {
   const channels = Array.from({ length: 90 }, (_, n) => ({
     id: `UC${n}`, name: `${n}`, topics: [n % 2 ? 'history' : 'painting'], reason: 'Careful', beginnerFriendly: false
   }))
@@ -165,7 +165,7 @@ test('no more than 40 channels and 30 videos are looked up in a day', async () =
   await world.engine.refreshInBackground()
   await world.create().refreshInBackground()
   assert.ok(world.channelCalls.length <= 40, `${world.channelCalls.length} channels`)
-  assert.ok(world.detailCalls.length <= 30, `${world.detailCalls.length} videos`)
+  assert.ok(world.detailCalls.length <= 120, `${world.detailCalls.length} videos`)
 })
 
 test('one failing channel does not stop the rest', async () => {
@@ -435,4 +435,45 @@ test('pinned videos are not picked as well', async () => {
   world.context.pinnedIds = new Set(['UC0-0', 'UC1-0', 'UC2-0'])
   const got = ids(await world.engine.loadToday())
   assert.ok(!got.some(id => world.context.pinnedIds.has(id)))
+})
+
+test('a video that could not be checked is never offered, as it may be age-restricted', async () => {
+  const world = setup()
+  // The connection is lost after the first two videos were checked
+  world.broken = { has: id => world.detailCalls.at(-1) === id && world.detailCalls.length > 2 }
+  const result = await world.engine.loadToday()
+  assert.ok(result.picks.length < 5)
+  assert.ok(result.picks.every(({ video }) => video.isDetailed))
+
+  world.broken = new Set()
+  const later = await world.engine.loadToday()
+  assert.equal(later.status, 'ready')
+  assert.equal(later.picks.length, 5)
+})
+
+test('a pick from a channel that a site mentioned says which site', async () => {
+  const source = { name: 'Site', url: 'https://site.example/a' }
+  const channels = ['history', 'history', 'history', 'painting', 'painting', 'robotics', 'weather'].map((topic, n) => ({
+    id: `UC${n}`, name: `${n}`, topics: [topic], reason: '', tier: 'listed', beginnerFriendly: false, source
+  }))
+  const { picks } = await setup({ channels }).engine.loadToday()
+  assert.deepEqual(picks[0].source, source)
+  assert.ok(picks[0].reasons.includes('found'))
+  assert.ok(!picks[0].reasons.includes('listed'))
+})
+
+test('when many videos turn out to be age-restricted, it keeps looking until the day is full', async () => {
+  const world = setup()
+  world.unavailable = { has: id => Number(id.split('-')[1]) >= 6 }
+  const { status, picks } = await world.engine.loadToday()
+  assert.equal(status, 'ready')
+  assert.equal(picks.length, 5)
+})
+
+test('unlimited is not cut short by checking every video', async () => {
+  const channels = Array.from({ length: 60 }, (_, n) => ({ id: `UC${n}`, name: `${n}`, topics: [n % 2 ? 'history' : 'painting'], reason: 'Careful', beginnerFriendly: false }))
+  const world = setup({ channels, context: { limit: 0 } })
+  await world.engine.loadToday()
+  for (let i = 0; i < 4; i++) { await world.engine.loadMore() }
+  assert.ok((await world.engine.loadToday()).picks.length >= 45)
 })

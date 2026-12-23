@@ -37,10 +37,12 @@ const toField = (name) => name.replaceAll('.', '\u2024').replace(/^\$/, '\uFF04'
 
 /** Marks a channel whose YouTube id is not known yet. */
 const UNKNOWN = '?'
-const DETAILS_PER_DAY = 30
+const DETAILS_PER_DAY = 120
 const UNLIMITED_BATCH = 10
 const FAILURES_BEFORE_STOPPING = 3
+/** After this many rounds, a full day of videos that were already checked is good enough. */
 const DETAIL_ROUNDS = 4
+const MAXIMUM_DETAIL_ROUNDS = 20
 const CHANNEL_ROUNDS = 3
 const RESERVES_TO_CHECK = 3
 
@@ -330,14 +332,15 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       return Date.parse(day) - Date.parse(recent.channels[id]) <= RECENT_CHANNEL_DAYS * DAY
     }))
 
-    const choose = async () => {
+    // One that could not be checked may be age-restricted or gone, so it is never offered
+    const choose = async (isCheckedOnly = false) => {
       const candidates = []
       for (const channel of channels) {
         // Subscriptions can only be recognised once the id is known
         if (context.subscribedIds.has(channel.id)) { continue }
         const doc = await getChannelDoc(channel.id)
         for (const video of doc.videos) {
-          if (!video.isUnavailable) {
+          if (!video.isUnavailable && (video.isDetailed || !isCheckedOnly)) {
             candidates.push({ video, channel: { ...channel, medianViews: doc.medianViews, subscribers: doc.subscribers ?? channel.subscribers ?? null } })
           }
         }
@@ -380,10 +383,11 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       if (!result.short) { break }
     }
 
-    for (let round = 0; round < DETAIL_ROUNDS; round++) {
+    for (let round = 0; round < MAXIMUM_DETAIL_ROUNDS; round++) {
       const toCheck = [...result.picks, ...(round === 0 ? result.reserves.slice(0, RESERVES_TO_CHECK) : [])]
         .filter(({ video }) => !video.isDetailed)
       if (toCheck.length === 0) { break }
+      if (round >= DETAIL_ROUNDS && !(await choose(true)).short) { break }
 
       for (const pick of toCheck) {
         if (connection.shouldStop() || (await getBudget()).details >= DETAILS_PER_DAY) { break }
@@ -394,9 +398,13 @@ export function createPicksEngine({ storage, fetchChannel, findChannelId, fetchD
       if (connection.shouldStop() || (await getBudget()).details >= DETAILS_PER_DAY) { break }
     }
 
+    const isChecked = ({ video }) => video.isDetailed === true
+    if (!result.picks.every(isChecked)) { result = await choose(true) }
+
     dayDoc.picks.push(...result.picks)
-    dayDoc.reserves.push(...result.reserves)
-    dayDoc.isShort = result.short
+    dayDoc.reserves.push(...result.reserves.filter(isChecked))
+    // A day cut off by a lost connection is finished on the next visit
+    dayDoc.isShort = result.short && !connection.shouldStop()
     dayDoc.requested = context.limit
 
     for (const { channelId, topic } of result.picks) {

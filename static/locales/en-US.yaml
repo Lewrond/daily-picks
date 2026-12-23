@@ -1369,6 +1369,12 @@ Picks:
     Unpin: 'Unpin'
     Pinned: 'Pinned to the top of Today.'
     Unpinned: 'Unpinned.'
+  New channels:
+    Title: 'One new channel was added | {count} new channels were added'
+    Explanation: 'We found these in our weekly check of sites where people share good videos. They can now appear in your picks.'
+    Found on: 'Recommended on {site}.'
+    Show all: 'Show all {count}'
+    Done: 'Got it'
   Next pick: 'Next pick'
   Play next: 'Play next'
   Back to today: 'Back to today'

@@ -31,6 +31,8 @@ function setup(count = 20) {
   const world = {
     now,
     calls: [],
+    checks: [],
+    restricted: new Set(),
     docs: new Map(),
     broken: false,
     seed: 7,
@@ -42,6 +44,11 @@ function setup(count = 20) {
       world.calls.push(id)
       if (world.broken) { throw new Error('no connection') }
       return { typicalViews: 1000, videos: Array.from({ length: 10 }, (_, n) => video(`${id}-${n}`, { author: '' })) }
+    },
+    isWatchable: async (id) => {
+      world.checks.push(id)
+      if (world.checksBroken) { throw new Error('no connection') }
+      return !world.restricted.has(id)
     },
     wait: async () => {},
     now: () => world.now,
@@ -157,4 +164,21 @@ test('a video that is dismissed is replaced and never comes back', async () => {
     world.now += DAY
     assert.ok(!(await world.day()).videos.some(({ videoId }) => videoId === videos[1].videoId))
   }
+})
+
+test('age-restricted videos are passed over, and not looked up again', async () => {
+  const world = setup(2)
+  world.restricted = new Set(Array.from({ length: 8 }, (_, n) => [`UC0-${n}`, `UC1-${n}`]).flat())
+  const { videos } = await world.day({ limit: 4 })
+  assert.deepEqual(videos.map(({ videoId }) => videoId).sort(), ['UC0-8', 'UC0-9', 'UC1-8', 'UC1-9'])
+  assert.equal(new Set(world.checks).size, world.checks.length)
+})
+
+test('a video that could not be checked is not shown', async () => {
+  const world = setup()
+  world.checksBroken = true
+  const { status, videos } = await world.day()
+  assert.equal(status, 'offline')
+  assert.equal(videos.length, 0)
+  assert.equal(world.checks.length, 3)
 })

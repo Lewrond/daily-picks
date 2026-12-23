@@ -4,8 +4,8 @@ import { MINIMUM_QUALITY, clickbaitScore, finalScore, popularityScore, qualitySc
 /**
  * @typedef {import('./score.js').Video} Video
  * @typedef {import('./score.js').Channel} Channel
- * @typedef {'trusted' | 'listed' | 'small-creator' | 'liked-similar' | 'outside-interests' | 'cites-sources' | 'channel-standout'} Reason
- * @typedef {{ video: Video, channelId: string, topic: string, isWildcard: boolean, reasons: Reason[] }} Pick
+ * @typedef {'trusted' | 'listed' | 'found' | 'small-creator' | 'liked-similar' | 'outside-interests' | 'cites-sources' | 'channel-standout'} Reason
+ * @typedef {{ video: Video, channelId: string, topic: string, isWildcard: boolean, reasons: Reason[], source?: { name: string, url: string | null } }} Pick
  * @typedef {{ video: Video, channel: Channel, topic: string, isWildcard: boolean, score: number, feedback: number, popularity: number }} Scored
  */
 
@@ -237,11 +237,13 @@ function toPick({ video, channel, topic, isWildcard, feedback, popularity }) {
   /** @type {Reason[]} */
   const reasons = []
   if (isWildcard) { reasons.push('outside-interests') }
-  if (channel.trusted !== false) { reasons.push(channel.tier === 'listed' ? 'listed' : 'trusted') }
+  if (channel.source) {
+    reasons.push('found')
+  } else if (channel.trusted !== false) { reasons.push(channel.tier === 'listed' ? 'listed' : 'trusted') }
   if (isSmall(channel)) { reasons.push('small-creator') }
   if (feedback >= LIKED) { reasons.push('liked-similar') }
   if (video.hasSources) { reasons.push('cites-sources') }
   if (popularity >= STANDOUT) { reasons.push('channel-standout') }
 
-  return { video, channelId: channel.id, topic, isWildcard, reasons }
+  return { video, channelId: channel.id, topic, isWildcard, reasons, ...(channel.source ? { source: channel.source } : {}) }
 }

@@ -16,7 +16,8 @@ export function extractDetails(info) {
     throw new Error(`YouTube asked for a bot check: ${reason}`)
   }
 
-  if (status !== 'OK') { return null }
+  // Age-restricted videos need an account. YouTube marks them even when they would play
+  if (status !== 'OK' || info.basic_info.is_family_safe === false) { return null }
 
   const { short_description: description = '', like_count: likes, view_count: views, duration } = info.basic_info
   const captionTracks = info.captions?.caption_tracks

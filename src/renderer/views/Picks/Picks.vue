@@ -35,6 +35,8 @@
       />
     </header>
 
+    <NewChannels v-if="!isPast" />
+
     <PinnedVideos v-if="!isPast" />
 
     <p
@@ -125,6 +127,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
+import NewChannels from '../../components/NewChannels/NewChannels.vue'
 import PickCalendar from '../../components/PickCalendar/PickCalendar.vue'
 import PickCard from '../../components/PickCard/PickCard.vue'
 import PinnedVideos from '../../components/PinnedVideos/PinnedVideos.vue'

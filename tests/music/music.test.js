@@ -9,7 +9,7 @@ const wishes = { limit: 5, interests: [{ genre: 'jazz', weight: 2 }, { genre: 'a
 const video = (extra = {}) => ({ videoId: 'v', title: 'Slow Tide', author: 'Ada Quill', authorId: 'UCa', lengthSeconds: 240, viewCount: 900, published: 1, ...extra })
 
 function setup(options = {}) {
-  const world = { now: new Date(2026, 11, 22, 12).getTime(), docs: new Map(), pages: [], searches: [], offline: false, famous: new Set(options.famous) }
+  const world = { now: new Date(2026, 11, 22, 12).getTime(), docs: new Map(), pages: [], searches: [], restricted: options.restricted ?? (() => false), offline: false, famous: new Set(options.famous) }
   const guard = () => { if (world.offline) { throw new Error('no connection') } }
   world.create = () => createMusic({
     storage: { get: async id => structuredClone(world.docs.get(id)), set: async doc => { world.docs.set(doc._id, structuredClone(doc)) } },
@@ -17,6 +17,7 @@ function setup(options = {}) {
       guard()
       world.pages.push(url)
       const [, column, month] = url.match(/com\/([\w-]+)(?:\/m(\d))?/)
+      if (column === 'genres') { return options.reviews?.(url) ?? '' }
       if (!month) { return [1, 2, 3].map(n => `<a href="/${column}/m${n}">x</a>`).join('') }
       return `<p>By Jo Writer · </p>${Array.from({ length: 8 }, (_, n) => `<h3>${column} ${month} act ${n} <a href="https://x.bandcamp.com/album/y"><em>Record ${n}</em></a></h3>`).join('')}`
     },
@@ -25,9 +26,10 @@ function setup(options = {}) {
     searchVideos: async (query) => {
       guard()
       world.searches.push(query)
-      const artist = query.replace(/ Record \d$/, '')
+      const artist = query.replace(/ (?:Record \d|Rubbish)$/, '')
       return [video({ videoId: `id ${artist}`, title: `${artist} - ${query.slice(-8)}`, author: artist })]
     },
+    isWatchable: async (id) => { guard(); return !world.restricted(id) },
     wait: async () => {},
     now: () => world.now
   })
@@ -122,4 +124,30 @@ test('albums and live recordings can be left out', () => {
   assert.ok(find({ lengthSeconds: 2400 }, {}))
   assert.equal(find({ lengthSeconds: 2400 }, { withoutAlbums: true }), null)
   assert.equal(find({ title: 'Slow Tide (Live at home)' }, { withoutLive: true }), null)
+})
+
+test('age-restricted music is passed over', async () => {
+  const { tracks } = await setup({ restricted: id => /act [0-3]$/.test(id) }).day()
+  assert.equal(tracks.length, 5)
+  assert.ok(tracks.every(({ artist }) => !/act [0-3]$/.test(artist)))
+})
+
+test('single album reviews count too, so a genre does not wait for its monthly article', async () => {
+  const reviews = url => url.endsWith('/genres/alternative') ? '<a href="/album-of-the-day/x-review">Soup Friends, &ldquo;Rubbish&rdquo;</a>' : ''
+  const world = setup({ reviews })
+  const { tracks } = await world.day({ interests: [{ genre: 'indie', weight: 1 }], limit: 1 })
+  assert.equal(tracks[0].artist, 'Soup Friends')
+  assert.deepEqual(tracks[0].source, { name: 'Bandcamp Daily', writer: null, url: 'https://daily.bandcamp.com/album-of-the-day/x-review' })
+})
+
+test('every site is checked for new music once a week', async () => {
+  const world = setup()
+  await world.day()
+  const listPages = () => world.pages.filter(url => url.endsWith('/best-jazz')).length
+  assert.equal(listPages(), 1)
+  for (let day = 0; day < 6; day++) { world.now += DAY; await world.day() }
+  assert.equal(listPages(), 1)
+  world.now += DAY
+  await world.day()
+  assert.equal(listPages(), 2)
 })

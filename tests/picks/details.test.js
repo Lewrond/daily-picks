@@ -53,3 +53,9 @@ test('a bot check is a connection problem, not a missing video', () => {
     basic_info: {}
   }), /bot/)
 })
+
+test('an age-restricted video counts as one that cannot be watched, even when it would play', () => {
+  assert.equal(extractDetails(info({ is_family_safe: false })), null)
+  assert.notEqual(extractDetails(info({ is_family_safe: true })), null)
+  assert.equal(extractDetails({ playability_status: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm your age' }, basic_info: {} }), null)
+})

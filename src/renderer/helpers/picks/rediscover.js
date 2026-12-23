@@ -36,11 +36,12 @@ export function pickOlderVideo({ videos, typicalViews, now, excludedVideoIds, ra
  * @param {object} options
  * @param {{ get: (id: string) => Promise<any>, set: (doc: { _id: string }) => Promise<void> }} options.storage
  * @param {(id: string) => Promise<{ videos: object[], typicalViews: number | null } | null>} options.fetchArchive
+ * @param {(videoId: string) => Promise<boolean>} options.isWatchable false when it is gone or age-restricted
  * @param {(ms: number) => Promise<void>} options.wait
  * @param {() => number} options.now
  * @param {() => number} options.random
  */
-export function createRediscover({ storage, fetchArchive, wait, now, random }) {
+export function createRediscover({ storage, fetchArchive, isWatchable, wait, now, random }) {
   /**
    * @template T
    * @param {T[]} items
@@ -66,6 +67,7 @@ export function createRediscover({ storage, fetchArchive, wait, now, random }) {
     if (budget?.day !== today) { budget = { _id: 'rediscover-budget', day: today, channels: 0 } }
 
     let failures = 0
+    let failedChecks = 0
     let hasRequested = false
     let found = 0
 
@@ -99,14 +101,37 @@ export function createRediscover({ storage, fetchArchive, wait, now, random }) {
       }
     }
 
+    /** Checks before showing. One that cannot be watched is struck off the saved list. */
+    async function pickWatchable(archive, id) {
+      while (failedChecks < FAILURES_BEFORE_STOPPING && !isCancelled()) {
+        const video = pickOlderVideo({ ...archive, now: now(), excludedVideoIds: excluded, random })
+        if (!video) { return null }
+
+        if (hasRequested) { await wait(REQUEST_GAP) }
+        hasRequested = true
+        try {
+          const canWatch = await isWatchable(video.videoId)
+          failedChecks = 0
+          if (canWatch) { return video }
+          archive.videos = archive.videos.filter(({ videoId }) => videoId !== video.videoId)
+          await storage.set({ ...archive, _id: `archive:${id}` })
+        } catch (error) {
+          console.error('Checking an older video failed', error)
+          failedChecks++
+          return null
+        }
+      }
+      return null
+    }
+
     let channels = shuffle(subscriptions)
     while (channels.length > 0 && found < count) {
       const useful = []
       for (const channel of channels) {
-        if (found >= count || isCancelled()) { break }
+        if (found >= count || failedChecks >= FAILURES_BEFORE_STOPPING || isCancelled()) { break }
 
         const archive = await readArchive(channel)
-        const video = archive && pickOlderVideo({ ...archive, now: now(), excludedVideoIds: excluded, random })
+        const video = archive && await pickWatchable(archive, channel.id)
         if (video && !isCancelled()) {
           excluded.add(video.videoId)
           await onFound({ ...video, authorId: channel.id, author: video.author || channel.name })
@@ -119,7 +144,7 @@ export function createRediscover({ storage, fetchArchive, wait, now, random }) {
       channels = shuffle(useful)
     }
 
-    if (failures > 0 && found < count) { return 'offline' }
+    if (failures + failedChecks > 0 && found < count) { return 'offline' }
     return found > 0 ? 'ready' : 'empty'
   }
 

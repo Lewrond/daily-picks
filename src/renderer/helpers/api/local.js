@@ -12,6 +12,7 @@ import {
   extractNumberFromString,
   getChannelPlaylistId,
 } from '../utils'
+import { extractDetails } from '../picks/details'
 import { parseVideoClipsParams } from './shared'
 
 const TRACKING_PARAM_NAMES = [
@@ -1113,6 +1114,24 @@ export async function countLocalSubscribers(name) {
     .filter(Number.isFinite)
   // The largest, so that a well-known artist is never taken for a small one with the same name
   return counts.length > 0 ? Math.max(...counts) : null
+}
+
+/**
+ * @param {string} id
+ * @returns {ReturnType<typeof extractDetails>} null when the video cannot be watched without an account, or at all
+ */
+export async function getLocalVideoDetails(id) {
+  return extractDetails((await getLocalVideoInfo(id)).info)
+}
+
+/**
+ * @param {string} id
+ * @returns {Promise<{ channelId: string, category: string | null } | null>} null when the video cannot be watched
+ */
+export async function getLocalVideoOrigin(id) {
+  const { info } = await getLocalVideoInfo(id)
+  const { channel_id: channelId, category } = info.basic_info
+  return extractDetails(info) && channelId ? { channelId, category: category ?? null } : null
 }
 
 /**

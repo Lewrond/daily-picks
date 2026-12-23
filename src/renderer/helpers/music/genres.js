@@ -1,25 +1,26 @@
 /**
  * The genres with people who recommend small artists in them.
  * `column` is a monthly column on Bandcamp Daily, written by a named person.
- * @type {{ id: string, column?: string }[]}
+ * `page` lists everything it writes about a genre, including reviews of single albums.
+ * @type {{ id: string, column?: string, page?: string }[]}
  */
 export const GENRES = [
-  { id: 'ambient', column: 'best-ambient' },
+  { id: 'ambient', column: 'best-ambient', page: 'ambient' },
   { id: 'beats', column: 'best-beat-tapes' },
-  { id: 'classical', column: 'best-contemporary-classical' },
+  { id: 'classical', column: 'best-contemporary-classical', page: 'classical' },
   { id: 'club', column: 'best-club-music' },
-  { id: 'country', column: 'best-country' },
-  { id: 'electronic', column: 'best-electronic' },
-  { id: 'experimental', column: 'best-experimental' },
+  { id: 'country', column: 'best-country', page: 'country' },
+  { id: 'electronic', column: 'best-electronic', page: 'electronic' },
+  { id: 'experimental', column: 'best-experimental', page: 'experimental' },
   { id: 'field-recordings', column: 'best-field-recordings' },
-  { id: 'folk', column: 'best-folk' },
-  { id: 'hip-hop', column: 'best-hip-hop' },
-  { id: 'indie' },
-  { id: 'jazz', column: 'best-jazz' },
-  { id: 'latin', column: 'best-latin' },
-  { id: 'metal', column: 'best-metal' },
-  { id: 'punk', column: 'best-punk' },
-  { id: 'soul', column: 'best-soul' }
+  { id: 'folk', column: 'best-folk', page: 'folk' },
+  { id: 'hip-hop', column: 'best-hip-hop', page: 'hip-hop-rap' },
+  { id: 'indie', page: 'alternative' },
+  { id: 'jazz', column: 'best-jazz', page: 'jazz' },
+  { id: 'latin', column: 'best-latin', page: 'latin' },
+  { id: 'metal', column: 'best-metal', page: 'metal' },
+  { id: 'punk', column: 'best-punk', page: 'punk' },
+  { id: 'soul', column: 'best-soul', page: 'r-b-soul' }
 ]
 
 /**

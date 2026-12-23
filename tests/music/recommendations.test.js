@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { artistFromTitle, parseArticle, parseColumn } from '../../src/renderer/helpers/music/recommendations.js'
+import { artistFromTitle, parseArticle, parseColumn, parseReviews } from '../../src/renderer/helpers/music/recommendations.js'
 
 test('finds each month\'s article on a column page, newest first and once each', () => {
   const html = `<a href="https://daily.bandcamp.com/best-jazz">BEST JAZZ</a>
@@ -37,4 +37,17 @@ test('reads the artist from the usual ways of naming a session', () => {
   assert.equal(artistFromTitle('Ada Quill | A Take Away Show'), 'Ada Quill')
   assert.equal(artistFromTitle('Our ten favourite sessions'), null)
   assert.equal(artistFromTitle('Ada Quill - Interview about the new album'), null)
+})
+
+test('reads artist and album from the list of reviews, once each', () => {
+  const html = `<a href="/album-of-the-day/a-review"><img alt=""></a>
+    <a class="title" href="/album-of-the-day/a-review"> Damon Locks &amp; D-Composed, &ldquo;Dawning&rdquo; </a>
+    <a href="https://daily.bandcamp.com/album-of-the-day/b-review">Anna Webber, "it's easier, they said"</a>
+    <a href="/album-of-the-day/c-review">Various Artists, “Compilation”</a>
+    <a href="/lists/bill-evans-album-guide">The Legacy of Bill Evans, “Pianist”</a>
+    <a href="/album-of-the-day">ALBUM OF THE DAY</a>`
+  assert.deepEqual(parseReviews(html), [
+    { artist: 'Damon Locks & D-Composed', album: 'Dawning', url: 'https://daily.bandcamp.com/album-of-the-day/a-review' },
+    { artist: 'Anna Webber', album: 'it\'s easier, they said', url: 'https://daily.bandcamp.com/album-of-the-day/b-review' }
+  ])
 })

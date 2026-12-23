@@ -55,6 +55,10 @@
       </p>
       <p class="reason">
         {{ reason }}
+        <FoundOn
+          v-if="pick.source"
+          :source="pick.source"
+        />
       </p>
       <div class="actions">
         <RouterLink
@@ -110,6 +114,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { I18nT, useI18n } from 'vue-i18n'
+
+import FoundOn from '../FoundOn/FoundOn.vue'
 
 import store from '../../store/index'
 

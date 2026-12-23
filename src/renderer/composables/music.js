@@ -3,20 +3,15 @@ import { computed, ref, shallowRef } from 'vue'
 import store from '../store/index'
 
 import { DBPicksHandlers } from '../../datastores/handlers/index'
-import { countLocalSubscribers, findLocalChannelId, getLocalChannelVideos, searchLocalVideos } from '../helpers/api/local'
+import { countLocalSubscribers, findLocalChannelId, getLocalChannelVideos, getLocalVideoDetails, searchLocalVideos } from '../helpers/api/local'
+import { fetchPage } from '../helpers/fetch-page'
 import { getGenre } from '../helpers/music/genres'
 import { createMusic } from '../helpers/music/music'
 import { parseList } from '../helpers/picks/context'
 
-const PAGE_TIME = 15_000
-
 const music = createMusic({
   storage: { get: id => DBPicksHandlers.find(id), set: doc => DBPicksHandlers.upsert(doc) },
-  fetchPage: async (url) => {
-    const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(PAGE_TIME) })
-    if (!response.ok) { throw new Error(`${url} answered ${response.status}`) }
-    return await response.text()
-  },
+  fetchPage,
   fetchCurator: async (curator) => {
     const id = await findLocalChannelId(curator)
     const channel = id ? await getLocalChannelVideos(id) : null
@@ -24,6 +19,7 @@ const music = createMusic({
   },
   countSubscribers: countLocalSubscribers,
   searchVideos: searchLocalVideos,
+  isWatchable: async id => await getLocalVideoDetails(id) !== null,
   wait: ms => new Promise(resolve => setTimeout(resolve, ms)),
   now: Date.now
 })

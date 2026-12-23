@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { matchChannel } from '../../src/renderer/helpers/picks/match.js'
+import { matchChannel, topicsOf } from '../../src/renderer/helpers/picks/match.js'
 
 const videos = (...titles) => titles.map(title => ({ title, description: '' }))
 const gaming = videos('Minecraft but it gets harder', 'My best Fortnite win', 'Elden Ring gameplay part 4', 'Speedrun world record', 'New Nintendo game', 'I tried Roblox')
@@ -33,4 +33,19 @@ test('when there is too little to go on it says so instead of guessing', () => {
 test('one stray word is not enough to call a gaming channel a history channel', () => {
   const mixed = [...gaming, ...videos('God of War gameplay')]
   assert.equal(matchChannel({ name: 'PixelDan', videos: mixed }, ['history']).result, 'mismatch')
+})
+
+const about = (name, ...titles) => topicsOf({ name, videos: titles.map(title => ({ title })) })
+
+test('works out what an unknown channel is about, from most to least', () => {
+  assert.deepEqual(about('Old Mill', 'Forging a hinge as a blacksmith', 'Blacksmith tongs', 'Welding a gate', 'A Roman nail', 'Thanks'), ['metalwork', 'ancient-world'])
+})
+
+test('gives no topics when a channel is about something else, or nothing clear', () => {
+  assert.deepEqual(about('A', 'Minecraft gameplay', 'Minecraft castle', 'Fortnite win', 'Roblox', 'Roblox again'), [])
+  assert.deepEqual(about('A', 'Hello', 'Part two', 'Again', 'More', 'Thanks'), [])
+})
+
+test('words that only begin like a keyword do not count', () => {
+  assert.deepEqual(about('A', 'Starting over', 'Season two', 'Anti everything', 'Searching for it', 'Booking a room', 'Warm and lightly toasted', 'Getting started'), [])
 })
