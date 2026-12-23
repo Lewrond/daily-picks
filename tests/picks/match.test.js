@@ -49,3 +49,9 @@ test('gives no topics when a channel is about something else, or nothing clear',
 test('words that only begin like a keyword do not count', () => {
   assert.deepEqual(about('A', 'Starting over', 'Season two', 'Anti everything', 'Searching for it', 'Booking a room', 'Warm and lightly toasted', 'Getting started'), [])
 })
+
+test('a phrase that a channel puts under every video does not decide what it is about', () => {
+  const videos = ['Pottery on a kick wheel', 'Mending pottery with gold', 'Glazing a stoneware bowl', 'Firing a kiln', 'Pottery for a small kitchen']
+    .map(title => ({ title, description: 'Sources and further reading below.' }))
+  assert.deepEqual(topicsOf({ name: 'The Slow Kiln', videos }), ['ceramics'])
+})

@@ -16,6 +16,7 @@ const OTHER_SUBJECTS = {
 }
 
 const ENOUGH = 0.2
+const ENOUGH_TITLES = 0.15
 const MOST_TOPICS = 3
 const NAME_WEIGHT = 0.3
 const DESCRIPTION_WEIGHT = 0.5
@@ -54,7 +55,11 @@ function shareOf({ pattern }, { name, videos }) {
  * @returns {string[]} up to three topics, the main one first, or none when it is unclear or about something else
  */
 export function topicsOf(channel) {
-  const shares = SUBJECTS.map(subject => ({ ...subject, share: shareOf(subject, channel) }))
+  // Many channels put the same words under every video, such as "further reading", so descriptions alone say too little
+  const isInTitles = ({ pattern }) => pattern.test(channel.name) ||
+    channel.videos.filter(({ title }) => pattern.test(title)).length >= channel.videos.length * ENOUGH_TITLES
+
+  const shares = SUBJECTS.filter(isInTitles).map(subject => ({ ...subject, share: shareOf(subject, channel) }))
     .filter(({ share }) => share >= ENOUGH)
     .sort((a, b) => b.share - a.share)
   const topics = shares.filter(({ isTopic }) => isTopic)
