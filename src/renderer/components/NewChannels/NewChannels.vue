@@ -31,7 +31,7 @@
             :to="`/channel/${channel.id}`"
           >{{ channel.name }}</RouterLink>
           <span class="hint">
-            {{ topicNames(channel) }}
+            {{ `${topicNames(channel)} ·` }}
             <FoundOn :source="channel.source" />
           </span>
         </span>
